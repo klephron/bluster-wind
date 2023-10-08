@@ -20,6 +20,7 @@
     <modules>
         <module>modules</module>
         <module>application</module>
+        <module>calculation-service</module>
     </modules>
 
     <properties>
