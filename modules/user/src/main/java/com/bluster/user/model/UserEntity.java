@@ -4,6 +4,7 @@ import java.sql.Date;
 import java.util.Set;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.GenerationType;
@@ -28,6 +29,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @EqualsAndHashCode
 @Builder
+@Entity
 @Table(name = "`user`")
 public class UserEntity {
   @Id
@@ -55,8 +57,7 @@ public class UserEntity {
   @Column(name = "location")
   private String location;
 
-  @Column
   @ManyToOne
-  @JoinColumn(name = "account_type_id", nullable = false)
+  @JoinColumn(name = "account_type_id")
   private AccountTypeEntity accountTypeId;
 }

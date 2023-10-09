@@ -19,10 +19,10 @@ import lombok.Setter;
 /**
  * FolloweringEntity
  */
-@Entity
 @Getter
 @Setter
 @NoArgsConstructor
+@Entity
 @Table(name = "`followering`")
 public class FolloweringEntity {
 
