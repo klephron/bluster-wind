@@ -28,7 +28,7 @@ public class UserRepositoryTest {
   @Test
   public void test() {
     var accountType = AccountTypeEntity.builder()
-      .name(AccountType.PUBLIC.name())
+      .name(AccountType.PUBLIC)
       .build();
 
     accountTypeRepository.save(accountType);

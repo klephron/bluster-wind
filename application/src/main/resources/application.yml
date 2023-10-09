@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${BL_SERVER_DATASOURCE_PORT}/${BL_SERVER_DATASOURCE_DATABASE}
+    username: ${BL_SERVER_DATASOURCE_USERNAME}
+    password: ${BL_SERVER_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate.ddl-auto: none
+    show-sql: true
+  liquibase:
+    change-log: db/changelog/db.changelog-user.yaml
+
+springdoc:
+  api-docs:
+    path: "/api-docs"
+  swagger-ui:
+    # disable-swagger-default-url: true
+    path: "/swagger-ui"
+    # operationsSorter : method
+
+hs-server:
+  security:
+    jwt:
+      secret-key: ${BL_SERVER_JWT_SECRET_KEY}
+      expiration: ${BL_SERVER_JWT_EXPIRATION}
+      refresh-expiration: ${BL_SERVER_JWT_REFRESH_EXPIRATION}
+
+server:
+  port: ${BL_SERVER_PORT}

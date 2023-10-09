@@ -30,7 +30,7 @@ public class DiscussionData {
     @Column(name = "text")
     private String text;
 
-    @OneToOne(mappedBy = "user", fetch = FetchType.EAGER)
+    @OneToOne(mappedBy = "discussion", fetch = FetchType.EAGER)
     private PollData poll;
 
 }

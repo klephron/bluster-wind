@@ -16,9 +16,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * FolloweringEntity
- */
 @Getter
 @Setter
 @NoArgsConstructor
