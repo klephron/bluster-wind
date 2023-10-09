@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:${HS_SERVER_DATASOURCE_PORT}/${HS_SERVER_DATASOURCE_DATABASE}
-    username: ${HS_SERVER_DATASOURCE_USERNAME}
-    password: ${HS_SERVER_DATASOURCE_PASSWORD}
+    url: jdbc:postgresql://localhost:${BL_SERVER_DATASOURCE_PORT}/${BL_SERVER_DATASOURCE_DATABASE}
+    username: ${BL_SERVER_DATASOURCE_USERNAME}
+    password: ${BL_SERVER_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
@@ -25,9 +25,9 @@ springdoc:
 hs-server:
   security:
     jwt:
-      secret-key: ${HS_SERVER_JWT_SECRET_KEY}
-      expiration: ${HS_SERVER_JWT_EXPIRATION}
-      refresh-expiration: ${HS_SERVER_JWT_REFRESH_EXPIRATION}
+      secret-key: ${BL_SERVER_JWT_SECRET_KEY}
+      expiration: ${BL_SERVER_JWT_EXPIRATION}
+      refresh-expiration: ${BL_SERVER_JWT_REFRESH_EXPIRATION}
 
 server:
-  port: ${HS_SERVER_PORT}
+  port: ${BL_SERVER_PORT}
