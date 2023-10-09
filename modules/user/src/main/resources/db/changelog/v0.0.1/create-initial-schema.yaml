@@ -4,7 +4,7 @@ databaseChangeLog:
       author: zubrailx
       objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
       changes:
-         - createTable:
+        - createTable:
             tableName: user
             columns:
               - column:
@@ -39,25 +39,52 @@ databaseChangeLog:
                   type: INTEGER
                   constraints:
                     nullable: false
-         - createTable:
-             tableName: account_type
-             columns:
-               - column:
-                   constraints:
-                     nullable: false
-                     primaryKey: true
-                   name: id
-                   type: SERIAL
-               - column:
-                   name: name
-                   type: VARCHAR(32)
-                   constraints:
-                     nullable: false
-                     unique: true
-                     uniqueConstraintName: uc_user_name
-         - addForeignKeyConstraint:
-             baseColumnNames: account_type_id
-             baseTableName: user
-             constraintName: fk_user_on_account_type
-             referencedColumnNames: id
-             referencedTableName: account_type
+        - createTable:
+            tableName: account_type
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                  name: id
+                  type: SERIAL
+              - column:
+                  name: name
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uc_account_type_name
+        # M-O (user - account_type)
+        - addForeignKeyConstraint:
+            baseColumnNames: account_type_id
+            baseTableName: user
+            constraintName: fk_user_on_account_type
+            referencedColumnNames: id
+            referencedTableName: account_type
+        - createTable:
+            tableName: followering
+            columns:
+              - column:
+                  name: follower_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: following_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        # M-M (follower user - following user)
+        - addForeignKeyConstraint:
+            baseColumnNames: follower_id
+            baseTableName: followering
+            constraintName: fk_followering_on_follower_id
+            referencedColumnNames: id
+            referencedTableName: user
+        - addForeignKeyConstraint:
+            baseColumnNames: following_id
+            baseTableName: followering
+            constraintName: fk_followering_on_following_id
+            referencedColumnNames: id
+            referencedTableName: user

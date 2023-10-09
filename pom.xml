@@ -30,6 +30,9 @@
         <lombok.version>1.18.20</lombok.version>
         <mapstruct.version>1.5.0.RC1</mapstruct.version>
         <log4j.version>2.12.1</log4j.version>
+        <springdoc.version>2.2.0</springdoc.version>
+        <postgres.version>42.6.0</postgres.version>
+        <liquibase.version>4.24.0</liquibase.version>
     </properties>
 
     <dependencies>
