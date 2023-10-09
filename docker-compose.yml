@@ -6,7 +6,7 @@ services:
     container_name: postgresql-db
     environment:
       POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "54321"
+      POSTGRES_PASSWORD: "1234"
     ports:
       - "5432:5432"
     volumes:
