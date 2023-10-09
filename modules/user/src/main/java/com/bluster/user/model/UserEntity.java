@@ -39,10 +39,10 @@ public class UserEntity {
   @OneToMany(mappedBy = "following")
   Set<FolloweringEntity> following_by;
 
-  @Column(name = "username")
+  @Column(name = "username", nullable = false)
   private String username;
 
-  @Column(name = "password")
+  @Column(name = "password", nullable = false)
   private String password;
 
   @Column(name = "email")
