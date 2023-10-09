@@ -48,6 +48,9 @@ public class UserEntity {
   @Column(name = "email")
   private String email;
 
+  @Column(name = "phone")
+  private String phone;
+
   @Column(name = "birthDate")
   private Date birthDate;
 
