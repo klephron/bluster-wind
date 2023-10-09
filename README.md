@@ -30,6 +30,8 @@ psql -U postgres
 > create database "bluster";
 ```
 
+> Connection to running container could be done with `docker exec -it <container_id> bash`
+
 Start an application with envvars set:
 
 ```bash
