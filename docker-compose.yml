@@ -21,8 +21,8 @@ services:
       LIQUIBASE_COMMAND_URL : jdbc:postgresql://postgres:5432/${BL_SERVER_POSTGRES_DATABASE}
     volumes:
       - ${PWD}/liquibase/changelog:/liquibase/changelog
-      - ${PWD}/liquibase/liquibase.properties:/liquibase/liquibase.properties
-    command: --defaults-file=/liquibase/liquibase.properties update
+      - ${PWD}/liquibase/config:/liquibase/config
+    command: --defaults-file=/liquibase/config/liquibase.properties update
 
   clickhouse:
     image: clickhouse/clickhouse-server:23.9-alpine
