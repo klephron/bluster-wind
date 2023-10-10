@@ -20,8 +20,8 @@ services:
       LIQUIBASE_COMMAND_PASSWORD: ${BL_SERVER_POSTGRES_PASSWORD}
       LIQUIBASE_COMMAND_URL : jdbc:postgresql://postgres:5432/${BL_SERVER_POSTGRES_DATABASE}
     volumes:
-      - ${PWD}/liquibase/changelog:/liquibase/changelog
-      - ${PWD}/liquibase/config:/liquibase/config
+      - ./liquibase/changelog:/liquibase/changelog
+      - ./liquibase/config:/liquibase/config
     command: --defaults-file=/liquibase/config/liquibase.properties update
 
   clickhouse:
@@ -30,7 +30,7 @@ services:
       - "${BL_SERVER_CLICKHOUSE_PORT}:8123"
     volumes:
       - clickhouse-data:/var/lib/clickhouse
-      - ${PWD}/clickhouse/entrypoint:/docker-entrypoint-initdb.d/
+      - ./clickhouse/entrypoint:/docker-entrypoint-initdb.d/
 
   redis:
     image: redis:7.2.1-alpine
