@@ -2,28 +2,45 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:latest
+    image: postgres:16.0-alpine
     environment:
-      POSTGRES_USER: ${BL_SERVER_DATASOURCE_USERNAME}
-      POSTGRES_PASSWORD: ${BL_SERVER_DATASOURCE_PASSWORD}
+      POSTGRES_USER: ${BL_SERVER_POSTGRES_USERNAME}
+      POSTGRES_PASSWORD: ${BL_SERVER_POSTGRES_PASSWORD}
     ports:
-      - "${BL_SERVER_DATASOURCE_PORT}:5432"
+      - "${BL_SERVER_POSTGRES_PORT}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
   liquibase:
-    image: liquibase/liquibase:latest
+    image: liquibase/liquibase:4.24-alpine
     depends_on:
       - postgres
     environment:
-      LIQUIBASE_COMMAND_USERNAME: ${BL_SERVER_DATASOURCE_USERNAME}
-      LIQUIBASE_COMMAND_PASSWORD: ${BL_SERVER_DATASOURCE_PASSWORD}
-      LIQUIBASE_COMMAND_URL : jdbc:postgresql://postgres:5432/${BL_SERVER_DATASOURCE_DATABASE}
+      LIQUIBASE_COMMAND_USERNAME: ${BL_SERVER_POSTGRES_USERNAME}
+      LIQUIBASE_COMMAND_PASSWORD: ${BL_SERVER_POSTGRES_PASSWORD}
+      LIQUIBASE_COMMAND_URL : jdbc:postgresql://postgres:5432/${BL_SERVER_POSTGRES_DATABASE}
     volumes:
-      - ./liquibase/changelog:/liquibase/changelog
-      - ./liquibase/liquibase.properties:/liquibase/liquibase.properties
+      - ${PWD}/liquibase/changelog:/liquibase/changelog
+      - ${PWD}/liquibase/liquibase.properties:/liquibase/liquibase.properties
     command: --defaults-file=/liquibase/liquibase.properties update
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:23.9-alpine
+    ports:
+      - "${BL_SERVER_CLICKHOUSE_PORT}:8123"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ${PWD}/clickhouse/entrypoint:/docker-entrypoint-initdb.d/
+
+  redis:
+    image: redis:7.2.1-alpine
+    ports:
+      - "${BL_SERVER_REDIS_PORT}:6379"
+    volumes:
+      - redis-data:/data
 
 
 volumes:
   postgres-data:
+  clickhouse-data:
+  redis-data:
