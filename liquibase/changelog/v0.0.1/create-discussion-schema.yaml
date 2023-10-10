@@ -1,0 +1,86 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: gmotrich
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            tableName: discussion
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                  name: id
+                  type: BIGSERIAL
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: text
+                  type: VARCHAR(255)
+              - column:
+                  name: poll_id
+                  type: BIGINT
+        - createTable:
+          tableName: poll
+          columns:
+            - column:
+              constraints:
+                nullable: false
+                primaryKey: true
+              name: id
+              type: BIGSERIAL
+            - column:
+              name: title
+              type: VARCHAR(255)
+              constraints:
+                nullable: false
+            - column:
+                name: discussion_id
+                type: BIGINT
+            - addForeignKeyConstraint:
+                baseColumnNames: discussion_id
+                baseTableName: poll
+                constraintName: fk_poll_on_discussion
+                referencedColumnNames: id
+                referencedTableName: discussion
+        - createTable:
+            tableName: poll_option
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                  name: id
+                  type: BIGSERIAL
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: poll_id
+                  type: BIGINT
+        - addForeignKeyConstraint:
+            baseColumnNames: poll_id
+            baseTableName: poll_option
+            constraintName: fk_poll_option_on_poll
+            referencedColumnNames: id
+            referencedTableName: poll
+        - createTable:
+            tableName: tag
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                  name: id
+                  type: BIGSERIAL
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
