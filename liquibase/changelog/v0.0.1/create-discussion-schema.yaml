@@ -28,16 +28,16 @@ databaseChangeLog:
             tableName: poll
             columns:
               - column:
-                constraints:
-                  nullable: false
-                  primaryKey: true
-                name: id
-                type: BIGSERIAL
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                  name: id
+                  type: BIGSERIAL
               - column:
-                name: title
-                type: VARCHAR(255)
-                constraints:
-                  nullable: false
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
               - column:
                   name: discussion_id
                   type: BIGINT
