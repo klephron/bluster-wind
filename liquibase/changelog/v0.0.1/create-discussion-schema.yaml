@@ -25,28 +25,28 @@ databaseChangeLog:
                   name: poll_id
                   type: BIGINT
         - createTable:
-          tableName: poll
-          columns:
-            - column:
-              constraints:
-                nullable: false
-                primaryKey: true
-              name: id
-              type: BIGSERIAL
-            - column:
-              name: title
-              type: VARCHAR(255)
-              constraints:
-                nullable: false
-            - column:
-                name: discussion_id
-                type: BIGINT
-            - addForeignKeyConstraint:
-                baseColumnNames: discussion_id
-                baseTableName: poll
-                constraintName: fk_poll_on_discussion
-                referencedColumnNames: id
-                referencedTableName: discussion
+            tableName: poll
+            columns:
+              - column:
+                constraints:
+                  nullable: false
+                  primaryKey: true
+                name: id
+                type: BIGSERIAL
+              - column:
+                name: title
+                type: VARCHAR(255)
+                constraints:
+                  nullable: false
+              - column:
+                  name: discussion_id
+                  type: BIGINT
+        - addForeignKeyConstraint:
+            baseColumnNames: discussion_id
+            baseTableName: poll
+            constraintName: fk_poll_on_discussion
+            referencedColumnNames: id
+            referencedTableName: discussion
         - createTable:
             tableName: poll_option
             columns:
