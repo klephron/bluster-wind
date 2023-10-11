@@ -29,13 +29,6 @@ Start `docker-compose.yml`:
 docker compose up [-d]
 ```
 
-Create database as set in environment variable `BL_SERVER_POSTGRES_DATABASE` for `postgres`:
-
-```bash
-psql -U postgres
-> create database "bluster";
-```
-
 > Connection to running postgres container could be done with `docker exec -it <container_id> bash`
 
 Start an application with envvars set:
