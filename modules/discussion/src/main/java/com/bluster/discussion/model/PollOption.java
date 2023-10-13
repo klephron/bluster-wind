@@ -1,5 +1,6 @@
 package com.bluster.discussion.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -30,5 +31,6 @@ public class PollOption {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poll_id")
+    @JsonIgnore
     private PollData poll;
 }

@@ -11,7 +11,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                  name: id
+                  name: discussion_id
                   type: BIGSERIAL
               - column:
                   name: title
@@ -24,9 +24,6 @@ databaseChangeLog:
               - column:
                   name: poll_id
                   type: BIGINT
-              - column:
-                  name: discussion_id
-                  type: BIGINT
         - createTable:
             tableName: poll
             columns:
@@ -34,7 +31,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                  name: id
+                  name: poll_id
                   type: BIGSERIAL
               - column:
                   name: title
@@ -57,7 +54,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                  name: id
+                  name: poll_option_id
                   type: BIGSERIAL
               - column:
                   name: title
@@ -80,7 +77,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                  name: id
+                  name: tag_id
                   type: BIGSERIAL
               - column:
                   name: title

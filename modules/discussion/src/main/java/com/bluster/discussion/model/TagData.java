@@ -1,5 +1,6 @@
 package com.bluster.discussion.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,5 +23,6 @@ public class TagData {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "discussion_id")
+    @JsonBackReference
     private DiscussionData discussion;
 }

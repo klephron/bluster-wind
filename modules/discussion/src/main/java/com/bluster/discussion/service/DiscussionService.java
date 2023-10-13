@@ -24,37 +24,28 @@ public class DiscussionService {
 
 
   public DiscussionData createDiscussionWithPoll(DiscussionRequest request) {
-    DiscussionData discussion = new DiscussionData();
-    discussion.setTitle(request.getDiscussionTitle());
-    discussion.setText(request.getDiscussionText());
+    DiscussionData discussionData = new DiscussionData();
+    discussionData.setTitle(request.getDiscussionTitle());
+    discussionData.setText(request.getDiscussionText());
 
-    PollData poll = new PollData();
-    poll.setTitle(request.getPollTitle());
+    PollData pollData = new PollData();
+    pollData.setTitle(request.getPollTitle());
+    pollData.setDiscussion(discussionData);
 
-    Set<PollOption> pollOptions = new HashSet<>();
-    for (String pollOptionTitle : request.getPollOptions()) {
+    for (String optionTitle : request.getPollOptions()) {
       PollOption pollOption = new PollOption();
-      pollOption.setTitle(pollOptionTitle);
-
-      pollOptions.add(pollOption);
+      pollOption.setTitle(optionTitle);
+      pollOption.setPoll(pollData);
+      pollData.getPollOptions().add(pollOption);
     }
 
-    poll.setPollOptions(pollOptions);
-    poll.setDiscussion(discussion);
-    discussion.setPoll(poll);
-
-    pollService.savePoll(poll);
-    Set<TagData> tags = new HashSet<>();
     for (String tagTitle : request.getTags()) {
-      TagData tag = new TagData();
-      tag.setTitle(tagTitle);
-      tag.setDiscussion(discussion);
-      tagService.saveTag(tag);
-      tags.add(tag);
+      TagData tagData = tagService.findByTitle(tagTitle);
+      discussionData.getTags().add(tagData);
     }
-    discussion.setTags(tags);
-    discussionRepository.save(discussion);
+    discussionData.setPoll(pollData);
+    pollService.savePoll(pollData);
 
-    return discussion;
+    return discussionRepository.save(discussionData);
   }
 }

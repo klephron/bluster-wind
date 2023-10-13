@@ -1,11 +1,14 @@
 package com.bluster.discussion.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -28,8 +31,11 @@ public class DiscussionData {
 
     @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "poll_id")
+    @JsonIgnore
     private PollData poll;
 
-    @OneToMany(mappedBy = "discussion", fetch = FetchType.LAZY)
-    private Set<TagData> tags;
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "discussion_id")
+    @JsonManagedReference
+    private Set<TagData> tags = new HashSet<>();
 }
