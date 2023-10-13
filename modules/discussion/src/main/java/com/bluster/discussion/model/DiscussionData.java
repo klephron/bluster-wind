@@ -16,7 +16,7 @@ import java.util.Set;
 public class DiscussionData {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "discussion_id")
     private Long id;
 
