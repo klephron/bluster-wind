@@ -26,9 +26,10 @@ public class DiscussionData {
     @Column(name = "text")
     private String text;
 
-    @OneToOne(mappedBy = "discussion", fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id")
     private PollData poll;
 
-    @OneToMany(mappedBy = "discussion", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "discussion", fetch = FetchType.LAZY)
     private Set<TagData> tags = new HashSet<>();
 }

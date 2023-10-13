@@ -6,8 +6,6 @@ import com.bluster.discussion.model.PollData;
 import com.bluster.discussion.model.PollOption;
 import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.repository.DiscussionRepository;
-import com.bluster.discussion.repository.PollRepository;
-import com.bluster.discussion.repository.TagRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,7 +49,7 @@ public class DiscussionService {
     for (String tagTitle : request.getTags()) {
       TagData tag = new TagData();
       tag.setTitle(tagTitle);
-
+      tag.setDiscussion(discussion);
       tagService.saveTag(tag);
       discussion.getTags().add(tag);
     }
