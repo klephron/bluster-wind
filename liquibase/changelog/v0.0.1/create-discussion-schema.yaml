@@ -24,6 +24,9 @@ databaseChangeLog:
               - column:
                   name: poll_id
                   type: BIGINT
+              - column:
+                  name: discussion_id
+                  type: BIGINT
         - createTable:
             tableName: poll
             columns:

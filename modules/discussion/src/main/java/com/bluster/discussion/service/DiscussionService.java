@@ -43,17 +43,16 @@ public class DiscussionService {
     poll.setDiscussion(discussion);
     discussion.setPoll(poll);
 
-    discussionRepository.save(discussion);
     pollService.savePoll(poll);
-
+    Set<TagData> tags = new HashSet<>();
     for (String tagTitle : request.getTags()) {
       TagData tag = new TagData();
       tag.setTitle(tagTitle);
       tag.setDiscussion(discussion);
       tagService.saveTag(tag);
-      discussion.getTags().add(tag);
+      tags.add(tag);
     }
-
+    discussion.setTags(tags);
     discussionRepository.save(discussion);
 
     return discussion;

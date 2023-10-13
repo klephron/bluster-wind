@@ -16,7 +16,7 @@ import java.util.Set;
 public class DiscussionData {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "discussion_id")
     private Long id;
 
@@ -27,9 +27,9 @@ public class DiscussionData {
     private String text;
 
     @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id")
+    @JoinColumn(name = "poll_id")
     private PollData poll;
 
     @OneToMany(mappedBy = "discussion", fetch = FetchType.LAZY)
-    private Set<TagData> tags = new HashSet<>();
+    private Set<TagData> tags;
 }

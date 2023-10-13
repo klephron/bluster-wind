@@ -17,7 +17,6 @@ public class DiscussionController {
   @PostMapping("/create")
   public ResponseEntity<DiscussionData> createDiscussionWithPoll(@RequestBody DiscussionRequest request) {
 
-    DiscussionData discussion = discussionService.createDiscussionWithPoll(request);
-    return ResponseEntity.ok().body(discussion);
+    return ResponseEntity.ok().body(discussionService.createDiscussionWithPoll(request));
   }
 }

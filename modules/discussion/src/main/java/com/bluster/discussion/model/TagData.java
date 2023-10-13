@@ -21,6 +21,6 @@ public class TagData {
     private String title;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "discussion_id", nullable = false)
+    @JoinColumn(name = "discussion_id")
     private DiscussionData discussion;
 }
