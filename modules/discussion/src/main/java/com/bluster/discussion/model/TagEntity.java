@@ -2,16 +2,15 @@ package com.bluster.discussion.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "tag")
+@Data
+@AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
-public class TagData {
+@Builder
+public class TagEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,10 +18,12 @@ public class TagData {
     private Long id;
 
     @Column(name = "title")
+    @NonNull
     private String title;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "discussion_id")
     @JsonBackReference
-    private DiscussionData discussion;
+    @NonNull
+    private DiscussionEntity discussion;
 }

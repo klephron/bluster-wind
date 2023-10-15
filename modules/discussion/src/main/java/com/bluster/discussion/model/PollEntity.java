@@ -1,19 +1,19 @@
 package com.bluster.discussion.model;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @Table(name = "poll")
+@Data
+@AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
-public class PollData {
+@Builder
+public class PollEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,12 +21,15 @@ public class PollData {
     private Long id;
 
     @Column(name = "title")
+    @Nullable
     private String title;
 
     @OneToMany(mappedBy = "poll", fetch = FetchType.LAZY)
-    private Set<PollOption> pollOptions = new HashSet<>();
+    @NonNull
+    private Set<PollOptionEntity> pollOptionEntities = new HashSet<>();
 
     @OneToOne(mappedBy = "poll", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private DiscussionData discussion;
+    @NonNull
+    private DiscussionEntity discussion;
 
 }

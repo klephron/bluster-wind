@@ -1,20 +1,23 @@
 package com.bluster.discussion.service;
 
-import com.bluster.discussion.model.TagData;
+import com.bluster.discussion.model.TagEntity;
 import com.bluster.discussion.repository.TagRepository;
+import com.bluster.discussion.service.api.TagServiceApi;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class TagService {
+public class TagService implements TagServiceApi {
   private final TagRepository tagRepository;
 
-  public TagData findByTitle(String title) {
-    return tagRepository.findByTitle(title);
+  @Override
+  public TagEntity findByTitle(TagEntity title) {
+    return tagRepository.findByTitle(title.getTitle());
   }
 
-  public void saveTag(TagData tagData) {
-    tagRepository.save(tagData);
+  @Override
+  public void saveTag(TagEntity tagEntity) {
+    tagRepository.save(tagEntity);
   }
 }
