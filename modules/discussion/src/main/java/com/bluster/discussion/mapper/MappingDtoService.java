@@ -10,7 +10,5 @@ import org.springframework.stereotype.Component;
 public class MappingDtoService extends ModelMapper {
 
   public DiscussionDTO mapToDiscussionDTO(DiscussionEntity discussionEntity) {return map(discussionEntity, DiscussionDTO.class);}
-  public DiscussionData mapFromDiscussionDTO(DiscussionDTO discussionDTO) {
-    return map(discussionDTO, DiscussionData.class);
-  }
+  public DiscussionData mapFromDiscussionDTO(DiscussionDTO discussionDTO) {return map(discussionDTO, DiscussionData.class);}
 }

@@ -2,14 +2,23 @@ package com.bluster.discussion.controller.api;
 
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.DiscussionEntity;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @RequestMapping("/api/v1/discussion")
+@Tag(
+  name = "Дискуссии",
+  description = "DiscussionApi"
+)
 public interface DiscussionApi {
 
   @PostMapping("/create")
+  @Operation(
+    summary = "Метод создания дискуссии с прикрепленным опросом"
+  )
   ResponseEntity<DiscussionEntity> createDiscussionWithPoll(@RequestBody DiscussionDTO request);
 }
