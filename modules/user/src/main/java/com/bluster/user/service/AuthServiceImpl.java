@@ -1,16 +1,16 @@
-package com.bluster.services;
+package com.bluster.user.service;
 
-import com.bluster.requests.LoginRequest;
-import com.bluster.requests.RegisterRequest;
-import com.bluster.responses.LoginResponse;
+import com.bluster.user.request.LoginRequest;
+import com.bluster.user.request.RegisterRequest;
+import com.bluster.user.response.LoginResponse;
 import com.bluster.security.UserAlreadyExistsException;
 import com.bluster.security.UserDetailsImpl;
-import com.bluster.security.services.JwtService;
-import com.bluster.services.api.AuthServiceApi;
-import com.bluster.user.DTO.UserDTO;
-import com.bluster.user.SexEnum;
+import com.bluster.security.service.JwtService;
+import com.bluster.user.service.api.AuthServiceApi;
+import com.bluster.user.model.dto.UserDTO;
+import com.bluster.user.model.Sex;
 import com.bluster.user.mapper.UserMapper;
-import com.bluster.user.model.UserEntity;
+import com.bluster.user.model.UserData;
 import com.bluster.user.repository.AccountTypeRepository;
 import com.bluster.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -42,10 +42,10 @@ public class AuthServiceImpl implements AuthServiceApi {
       throw new UserAlreadyExistsException();
     }
 
-    var user = UserEntity.builder()
+    var user = UserData.builder()
       .username(request.getUsername())
       .birthDate(Date.valueOf(request.getBirthDate()))
-      .sex(SexEnum.fromString(request.getSex()))
+      .sex(Sex.fromString(request.getSex()))
       .password(passwordEncoder.encode(request.getPassword()))
       .accountTypeId(accountTypeRepository.findById(1L).get())
       .location(request.getLocation())
@@ -64,7 +64,7 @@ public class AuthServiceImpl implements AuthServiceApi {
       )
     );
 
-    UserEntity user = userRepository.findByUsername(request.getUsername())
+    UserData user = userRepository.findByUsername(request.getUsername())
       .orElseThrow(() -> new UsernameNotFoundException("User with username " + request.getUsername() + " not found"));
 
     String jwtToken = jwtService.generateToken(new UserDetailsImpl(user));

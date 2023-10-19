@@ -1,17 +1,17 @@
-package com.bluster.user;
+package com.bluster.user.model;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum SexEnum {
+public enum Sex {
   MALE("male"), FEMALE("female");
 
   private final String stringValue;
 
-  public static SexEnum fromString(String text) {
-    for (SexEnum sex : SexEnum.values()) {
+  public static Sex fromString(String text) {
+    for (Sex sex : Sex.values()) {
       if (sex.stringValue.equalsIgnoreCase(text)) {
         return sex;
       }

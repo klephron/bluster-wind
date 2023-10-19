@@ -1,4 +1,4 @@
-package com.bluster.responses;
+package com.bluster.user.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,7 +10,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import static com.bluster.responses.LoginResponse.*;
+import static com.bluster.user.response.LoginResponse.*;
 
 @Data
 @Builder

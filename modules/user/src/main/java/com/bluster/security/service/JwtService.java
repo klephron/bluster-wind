@@ -1,4 +1,4 @@
-package com.bluster.security.services;
+package com.bluster.security.service;
 
 import com.bluster.security.UserDetailsImpl;
 import io.jsonwebtoken.Claims;

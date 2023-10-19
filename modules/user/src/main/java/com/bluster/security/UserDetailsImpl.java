@@ -1,7 +1,7 @@
 package com.bluster.security;
 
 
-import com.bluster.user.model.UserEntity;
+import com.bluster.user.model.UserData;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.GrantedAuthority;
 
@@ -10,9 +10,9 @@ import java.util.Collection;
 
 public class UserDetailsImpl implements UserDetails {
 
-  private final UserEntity user;
+  private final UserData user;
 
-  public UserDetailsImpl(UserEntity user) {
+  public UserDetailsImpl(UserData user) {
     this.user = user;
   }
 
@@ -51,7 +51,7 @@ public class UserDetailsImpl implements UserDetails {
     return true;
   }
 
-  public UserEntity getUser() {
+  public UserData getUser() {
     return this.user;
   }
 }

@@ -1,11 +1,11 @@
 package com.bluster.discussion.repository;
 
-import com.bluster.discussion.model.TagEntity;
+import com.bluster.discussion.model.TagData;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface TagRepository extends JpaRepository<TagEntity, Long> {
+public interface TagRepository extends JpaRepository<TagData, Long> {
 
-  TagEntity findByTitle(String title);
+  TagData findByTitle(String title);
 }

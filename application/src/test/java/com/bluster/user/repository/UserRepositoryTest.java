@@ -9,8 +9,8 @@ import org.springframework.test.context.ContextConfiguration;
 
 import com.bluster.user.TestConfiguration;
 import com.bluster.user.model.AccountType;
-import com.bluster.user.model.AccountTypeEntity;
-import com.bluster.user.model.UserEntity;
+import com.bluster.user.model.AccountTypeData;
+import com.bluster.user.model.UserData;
 
 /**
  * UserRepositoryTest
@@ -27,13 +27,13 @@ public class UserRepositoryTest {
 
   @Test
   public void test() {
-    var accountType = AccountTypeEntity.builder()
+    var accountType = AccountTypeData.builder()
       .name(AccountType.PUBLIC)
       .build();
 
     accountTypeRepository.save(accountType);
 
-    var userEntity = UserEntity.builder()
+    var userEntity = UserData.builder()
       .username("alex")
       .password("alex2")
       .email("alex3")

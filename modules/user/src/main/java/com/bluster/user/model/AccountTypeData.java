@@ -24,7 +24,7 @@ import java.util.Objects;
 @Builder
 @Entity
 @Table(name = "`account_type`")
-public class AccountTypeEntity {
+public class AccountTypeData {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,7 +38,7 @@ public class AccountTypeEntity {
   public boolean equals(Object o) {
     if (this == o) return true;
     if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
-    AccountTypeEntity that = (AccountTypeEntity) o;
+    AccountTypeData that = (AccountTypeData) o;
     return id != null && Objects.equals(id, that.id);
   }
 

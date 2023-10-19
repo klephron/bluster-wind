@@ -35,5 +35,5 @@ public class DiscussionEntity {
         joinColumns = {@JoinColumn(name = "discussion_id")},
         inverseJoinColumns = {@JoinColumn(name = "tag_id")}
     )
-    private Set<TagEntity> tags;
+    private Set<TagData> tags;
 }

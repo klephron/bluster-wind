@@ -1,11 +1,11 @@
-package com.bluster.controllers;
+package com.bluster.user.controller;
 
-import com.bluster.controllers.api.AuthApi;
-import com.bluster.requests.LoginRequest;
-import com.bluster.requests.RegisterRequest;
-import com.bluster.responses.LoginResponse;
-import com.bluster.services.AuthServiceImpl;
-import com.bluster.user.DTO.UserDTO;
+import com.bluster.user.controller.api.AuthApi;
+import com.bluster.user.request.LoginRequest;
+import com.bluster.user.request.RegisterRequest;
+import com.bluster.user.response.LoginResponse;
+import com.bluster.user.service.AuthServiceImpl;
+import com.bluster.user.model.dto.UserDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,12 +19,12 @@ public class AuthController implements AuthApi {
   private final AuthServiceImpl authService;
 
   @PostMapping("/register")
-  ResponseEntity<UserDTO> register(@RequestBody RegisterRequest request) {
+  public ResponseEntity<UserDTO> register(@RequestBody RegisterRequest request) {
     return ResponseEntity.ok(authService.register(request));
   }
 
   @PostMapping("/login")
-  ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
+  public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
     return ResponseEntity.ok(authService.login(request));
   }
 

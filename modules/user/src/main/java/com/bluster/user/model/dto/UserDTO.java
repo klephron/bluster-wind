@@ -1,4 +1,4 @@
-package com.bluster.user.DTO;
+package com.bluster.user.model.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,7 +10,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import static com.bluster.user.DTO.UserDTO.*;
+import static com.bluster.user.model.dto.UserDTO.*;
 
 @Data
 @Builder

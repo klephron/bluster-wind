@@ -1,4 +1,4 @@
-package com.bluster.requests;
+package com.bluster.user.request;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,7 +10,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import static com.bluster.requests.RegisterRequest.*;
+import static com.bluster.user.request.RegisterRequest.*;
 
 @Data
 @Builder

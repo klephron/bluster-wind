@@ -1,6 +1,5 @@
 package com.bluster.user.model;
 
-import com.bluster.user.SexEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -20,17 +19,17 @@ import java.util.Set;
 @Builder
 @Entity
 @Table(name = "`user`")
-public class UserEntity {
+public class UserData {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
   @OneToMany(mappedBy = "follower")
-  Set<FolloweringEntity> followings;
+  Set<FolloweringData> followings;
 
   @OneToMany(mappedBy = "following")
-  Set<FolloweringEntity> following_by;
+  Set<FolloweringData> following_by;
 
   @Column(name = "username", nullable = false)
   private String username;
@@ -49,20 +48,20 @@ public class UserEntity {
 
   @Column(name = "sex", nullable = false)
   @Enumerated(EnumType.STRING)
-  private SexEnum sex;
+  private Sex sex;
 
   @Column(name = "location")
   private String location;
 
   @ManyToOne
   @JoinColumn(name = "account_type_id")
-  private AccountTypeEntity accountTypeId;
+  private AccountTypeData accountTypeId;
 
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
     if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
-    UserEntity that = (UserEntity) o;
+    UserData that = (UserData) o;
     return id != null && Objects.equals(id, that.id);
   }
 

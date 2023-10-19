@@ -10,7 +10,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PollOptionEntity {
+public class PollOptionData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -10,7 +10,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TagEntity {
+public class TagData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

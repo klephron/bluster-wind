@@ -1,22 +1,22 @@
 package com.bluster.user.mapper;
 
 import org.modelmapper.ModelMapper;
-import com.bluster.user.DTO.UserDTO;
-import com.bluster.user.model.UserEntity;
+import com.bluster.user.model.dto.UserDTO;
+import com.bluster.user.model.UserData;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper extends ModelMapper {
 
-  public UserDTO mapFromEntityToUserDto (UserEntity userEntity){
+  public UserDTO mapFromEntityToUserDto (UserData userData){
     return UserDTO.builder()
-      .accountType(userEntity.getAccountTypeId().getName().toString())
-      .sex(userEntity.getSex().getStringValue())
-      .email(userEntity.getEmail())
-      .phone(userEntity.getPhone())
-      .birthDate(userEntity.getBirthDate().toString())
-      .location(userEntity.getLocation())
-      .username(userEntity.getUsername())
+      .accountType(userData.getAccountTypeId().getName().toString())
+      .sex(userData.getSex().getStringValue())
+      .email(userData.getEmail())
+      .phone(userData.getPhone())
+      .birthDate(userData.getBirthDate().toString())
+      .location(userData.getLocation())
+      .username(userData.getUsername())
       .build();
   }
 }
