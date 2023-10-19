@@ -1,20 +1,25 @@
 package com.bluster.discussion.model.dto;
 
-import com.bluster.discussion.model.PollOptionEntity;
-import com.bluster.discussion.model.TagEntity;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.Set;
 
-@Data
+@Setter
+@Getter
 @AllArgsConstructor
 @NoArgsConstructor
 public class DiscussionDTO {
-  private String discussionTitle;
-  private String discussionText;
-  private String pollTitle;
-  private Set<PollOptionEntity> pollOptionEntities;
-  private Set<TagEntity> tags;
+
+    private String discussionTitle;
+
+    private String discussionText;
+
+    private String pollTitle;
+
+    private Set<PollOptionDTO> pollOptions;
+
+    private Set<TagDTO> tags;
 }

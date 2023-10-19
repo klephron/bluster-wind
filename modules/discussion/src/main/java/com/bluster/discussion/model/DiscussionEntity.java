@@ -1,17 +1,14 @@
 package com.bluster.discussion.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @Table(name = "discussion")
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -23,22 +20,20 @@ public class DiscussionEntity {
     private Long id;
 
     @Column(name = "title")
-    @Nullable
     private String title;
 
     @Column(name = "text")
-    @Nullable
     private String text;
 
-    @OneToOne(fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poll_id")
-    @JsonIgnore
-    @NonNull
     private PollEntity poll;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "discussion_id")
-    @JsonManagedReference
-    @Nullable
-    private Set<TagEntity> tags = new HashSet<>();
+    @ManyToMany(cascade = {CascadeType.ALL})
+    @JoinTable(
+        name = "discussion_tag",
+        joinColumns = {@JoinColumn(name = "discussion_id")},
+        inverseJoinColumns = {@JoinColumn(name = "tag_id")}
+    )
+    private Set<TagEntity> tags;
 }

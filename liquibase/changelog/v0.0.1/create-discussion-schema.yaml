@@ -1,95 +1,117 @@
 databaseChangeLog:
-  - changeSet:
-      id: 1
-      author: gmotrich
-      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
-      changes:
-        - createTable:
-            tableName: discussion
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                  name: discussion_id
-                  type: BIGSERIAL
-              - column:
-                  name: title
-                  type: VARCHAR(255)
-                  constraints:
-                    nullable: false
-              - column:
-                  name: text
-                  type: VARCHAR(255)
-              - column:
-                  name: poll_id
-                  type: BIGINT
-        - createTable:
-            tableName: poll
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                  name: poll_id
-                  type: BIGSERIAL
-              - column:
-                  name: title
-                  type: VARCHAR(255)
-                  constraints:
-                    nullable: false
-              - column:
-                  name: discussion_id
-                  type: BIGINT
-        - addForeignKeyConstraint:
-            baseColumnNames: discussion_id
-            baseTableName: poll
-            constraintName: fk_poll_on_discussion
-            referencedColumnNames: id
-            referencedTableName: discussion
-        - createTable:
-            tableName: poll_option
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                  name: poll_option_id
-                  type: BIGSERIAL
-              - column:
-                  name: title
-                  type: VARCHAR(255)
-                  constraints:
-                    nullable: false
-              - column:
-                  name: poll_id
-                  type: BIGINT
-        - addForeignKeyConstraint:
-            baseColumnNames: poll_id
-            baseTableName: poll_option
-            constraintName: fk_poll_option_on_poll
-            referencedColumnNames: id
-            referencedTableName: poll
-        - createTable:
-            tableName: tag
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                  name: tag_id
-                  type: BIGSERIAL
-              - column:
-                  name: title
-                  type: VARCHAR(255)
-                  constraints:
-                    nullable: false
-              - column:
-                  name: discussion_id
-                  type: BIGINT
-        - addForeignKeyConstraint:
-            baseColumnNames: discussion_id
-            baseTableName: tag
-            constraintName: fk_tag_on_discussion
-            referencedColumnNames: id
-            referencedTableName: discussion
+    - changeSet:
+          id: 1
+          author: gmotrich
+          changes:
+              - createTable:
+                    tableName: discussion
+                    columns:
+                        - column:
+                              name: discussion_id
+                              type: BIGINT
+                              autoIncrement: true
+                              constraints:
+                                  nullable: false
+                                  primaryKey: true
+                        - column:
+                              name: title
+                              type: VARCHAR(255)
+                        - column:
+                              name: text
+                              type: TEXT
+                        - column:
+                              name: poll_id
+                              type: BIGINT
+                              constraints:
+                                  nullable: false
+
+              - createTable:
+                    tableName: poll
+                    columns:
+                        - column:
+                              name: poll_id
+                              type: BIGINT
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: title
+                              type: VARCHAR(255)
+
+              - addForeignKeyConstraint:
+                    baseTableName: discussion
+                    baseColumnNames: poll_id
+                    referencedTableName: poll
+                    referencedColumnNames: poll_id
+                    constraintName: fk_discussion_poll
+
+              - createTable:
+                    tableName: poll_option
+                    columns:
+                        - column:
+                              name: poll_option_id
+                              type: BIGINT
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: title
+                              type: VARCHAR(255)
+                        - column:
+                              name: poll_id
+                              type: BIGINT
+                              constraints:
+                                  nullable: false
+
+              - addForeignKeyConstraint:
+                    baseTableName: poll_option
+                    baseColumnNames: poll_id
+                    referencedTableName: poll
+                    referencedColumnNames: poll_id
+                    constraintName: fk_poll_option_poll
+
+              - createTable:
+                    tableName: tag
+                    columns:
+                        - column:
+                              name: tag_id
+                              type: BIGINT
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: title
+                              type: VARCHAR(255)
+                        - column:
+                              name: discussion_id
+                              type: BIGINT
+                              constraints:
+                                  nullable: false
+
+              - createTable:
+                    tableName: discussion_tag
+                    columns:
+                        - column:
+                              name: discussion_id
+                              type: BIGINT
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: tag_id
+                              type: BIGINT
+                              constraints:
+                                  nullable: false
+
+              - addForeignKeyConstraint:
+                    baseTableName: discussion_tag
+                    baseColumnNames: discussion_id
+                    referencedTableName: discussion
+                    referencedColumnNames: discussion_id
+                    constraintName: fk_discussion_tag_discussion
+
+              - addForeignKeyConstraint:
+                    baseTableName: discussion_tag
+                    baseColumnNames: tag_id
+                    referencedTableName: tag
+                    referencedColumnNames: tag_id
+                    constraintName: fk_discussion_tag_tag

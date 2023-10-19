@@ -11,14 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @RequestMapping("/api/v1/discussion")
 @Tag(
-  name = "Дискуссии",
-  description = "DiscussionApi"
+    name = "Дискуссии",
+    description = "DiscussionApi"
 )
 public interface DiscussionApi {
 
-  @PostMapping("/create")
-  @Operation(
-    summary = "Метод создания дискуссии с прикрепленным опросом"
-  )
-  ResponseEntity<DiscussionEntity> createDiscussionWithPoll(@RequestBody DiscussionDTO request);
+    @PostMapping("/create")
+    @Operation(
+        summary = "Метод создания дискуссии с прикрепленным опросом"
+    )
+    ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionDTO request);
 }

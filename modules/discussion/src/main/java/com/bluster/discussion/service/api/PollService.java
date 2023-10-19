@@ -2,7 +2,7 @@ package com.bluster.discussion.service.api;
 
 import com.bluster.discussion.model.PollEntity;
 
-public interface PollServiceApi {
+public interface PollService {
 
-  void savePoll(PollEntity pollEntity);
+    PollEntity savePoll(PollEntity pollEntity);
 }
