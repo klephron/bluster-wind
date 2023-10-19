@@ -1,5 +1,6 @@
-package com.bluster.security;
+package com.bluster.security.services;
 
+import com.bluster.security.UserDetailsImpl;
 import com.bluster.user.model.UserEntity;
 import com.bluster.user.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetailsService;

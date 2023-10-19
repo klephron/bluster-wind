@@ -1,12 +1,12 @@
-package com.bluster.security.services.impl;
+package com.bluster.services;
 
 import com.bluster.requests.LoginRequest;
 import com.bluster.requests.RegisterRequest;
 import com.bluster.responses.LoginResponse;
-import com.bluster.security.JwtService;
 import com.bluster.security.UserAlreadyExistsException;
 import com.bluster.security.UserDetailsImpl;
-import com.bluster.security.services.API.AuthServiceAPI;
+import com.bluster.security.services.JwtService;
+import com.bluster.services.api.AuthServiceApi;
 import com.bluster.user.DTO.UserDTO;
 import com.bluster.user.SexEnum;
 import com.bluster.user.mapper.UserMapper;
@@ -25,9 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.Date;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
-public class AuthServiceImpl implements AuthServiceAPI {
+public class AuthServiceImpl implements AuthServiceApi {
 
   private final UserRepository userRepository;
   private final AccountTypeRepository accountTypeRepository;
@@ -36,16 +35,17 @@ public class AuthServiceImpl implements AuthServiceAPI {
   private final AuthenticationManager authenticationManager;
   private final UserMapper userMapper;
 
+  @Transactional
   public UserDTO register(@NonNull RegisterRequest request) {
 
-      if(userRepository.existsByUsername(request.getUsername())) {
-        throw new UserAlreadyExistsException();
-      }
+    if(userRepository.existsByUsername(request.getUsername())) {
+      throw new UserAlreadyExistsException();
+    }
 
     var user = UserEntity.builder()
       .username(request.getUsername())
       .birthDate(Date.valueOf(request.getBirthDate()))
-      .sex(SexEnum.valueOf(request.getSex()))
+      .sex(SexEnum.fromString(request.getSex()))
       .password(passwordEncoder.encode(request.getPassword()))
       .accountTypeId(accountTypeRepository.findById(1L).get())
       .location(request.getLocation())
@@ -53,7 +53,7 @@ public class AuthServiceImpl implements AuthServiceAPI {
 
     userRepository.save(user);
 
-    return userMapper.mapToUserDto(user);
+    return userMapper.mapFromEntityToUserDto(user);
   }
 
   public LoginResponse login(@NonNull LoginRequest request) {

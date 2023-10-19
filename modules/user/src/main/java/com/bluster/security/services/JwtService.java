@@ -1,5 +1,6 @@
-package com.bluster.security;
+package com.bluster.security.services;
 
+import com.bluster.security.UserDetailsImpl;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

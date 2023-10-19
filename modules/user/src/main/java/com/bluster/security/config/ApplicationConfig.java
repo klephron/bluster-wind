@@ -1,5 +1,6 @@
-package com.bluster.security;
+package com.bluster.security.config;
 
+import com.bluster.security.services.UserDetailsServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;

@@ -8,11 +8,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserMapper extends ModelMapper {
 
-  public UserDTO mapToUserDto(UserEntity userEntity) {
-    return map(userEntity, UserDTO.class);
-  }
-
-  public UserEntity mapFromUserDto(UserDTO userDTO) {
-    return map(userDTO, UserEntity.class);
+  public UserDTO mapFromEntityToUserDto (UserEntity userEntity){
+    return UserDTO.builder()
+      .accountType(userEntity.getAccountTypeId().getName().toString())
+      .sex(userEntity.getSex().getStringValue())
+      .email(userEntity.getEmail())
+      .phone(userEntity.getPhone())
+      .birthDate(userEntity.getBirthDate().toString())
+      .location(userEntity.getLocation())
+      .username(userEntity.getUsername())
+      .build();
   }
 }

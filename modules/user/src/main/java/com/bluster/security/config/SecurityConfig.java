@@ -1,5 +1,7 @@
-package com.bluster.security;
+package com.bluster.security.config;
 
+import com.bluster.security.AuthEntryPointJwt;
+import com.bluster.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;

@@ -26,14 +26,14 @@ databaseChangeLog:
                   name: name
                   value: "ADMIN"
   - changeSet:
-      id: add-location-table-to-user
+      id: add-sex-column-to-user
       author: EgorK
       changes:
         - addColumn:
             tableName: user
             columns:
               - column:
-                  name: location
-                  type: varchar(255)
+                  name: sex
+                  type: varchar(10)
                   constraints:
                     - nullable: false
