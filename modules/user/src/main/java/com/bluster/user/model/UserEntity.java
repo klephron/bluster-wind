@@ -1,14 +1,7 @@
 package com.bluster.user.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import com.bluster.user.SexEnum;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -51,8 +44,12 @@ public class UserEntity {
   @Column(name = "phone")
   private String phone;
 
-  @Column(name = "birthDate")
+  @Column(name = "birth_date", nullable = false)
   private Date birthDate;
+
+  @Column(name = "sex", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private SexEnum sex;
 
   @Column(name = "location")
   private String location;
