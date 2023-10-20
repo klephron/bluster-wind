@@ -12,7 +12,6 @@ import lombok.NoArgsConstructor;
 
 import static com.bluster.user.model.dto.UserDTO.*;
 
-@Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -45,49 +44,49 @@ public class UserDTO {
   public static final String ACCOUNT_TYPE_PROPERTY = "username";
   private String accountType;
 
-  @JsonProperty(USERNAME_PROPERTY)
+//  @JsonProperty(USERNAME_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "nickname")
   public String getUsername() {
-    return username;
+    return this.username;
   }
 
-  @JsonProperty(EMAIL_PROPERTY)
+//  @JsonProperty(EMAIL_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "test@test.com")
   public String getEmail() {
-    return email;
+    return this.email;
   }
 
-  @JsonProperty(PHONE_PROPERTY)
+//  @JsonProperty(PHONE_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "+79195123396")
   public String getPhone() {
-    return phone;
+    return this.phone;
   }
 
-  @JsonProperty(BIRTHDATE_PROPERTY)
+//  @JsonProperty(BIRTHDATE_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "20-10-2023")
   public String getBirthDate() {
-    return birthDate;
+    return this.birthDate;
   }
 
-  @JsonProperty(SEX_PROPERTY)
+//  @JsonProperty(SEX_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "female")
   public String getSex() {
-    return sex;
+    return this.sex;
   }
 
-  @JsonProperty(LOCATION_PROPERTY)
+//  @JsonProperty(LOCATION_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "Moscow")
   public String getLocation() {
     return location;
   }
 
-  @JsonProperty(ACCOUNT_TYPE_PROPERTY)
+//  @JsonProperty(ACCOUNT_TYPE_PROPERTY)
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @Schema(example = "PUBLIC")
   public String getAccountType() {

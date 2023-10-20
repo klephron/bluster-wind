@@ -6,7 +6,7 @@ import com.bluster.user.model.UserData;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserMapper extends ModelMapper {
+public class UserMapper {
 
   public UserDTO mapFromEntityToUserDto (UserData userData){
     return UserDTO.builder()
