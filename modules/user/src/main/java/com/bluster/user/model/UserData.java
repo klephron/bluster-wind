@@ -1,6 +1,7 @@
 package com.bluster.user.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -38,6 +39,7 @@ public class UserData {
   private String password;
 
   @Column(name = "email")
+  @Email
   private String email;
 
   @Column(name = "phone")
