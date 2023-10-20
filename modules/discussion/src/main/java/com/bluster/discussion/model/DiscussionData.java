@@ -1,18 +1,39 @@
 package com.bluster.discussion.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.Set;
 
-@Data
+@Entity
+@Table(name = "discussion")
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class DiscussionData {
-  private String discussionTitle;
-  private String discussionText;
-  private String pollTitle;
-  private Set<PollOptionData> pollOptionEntities;
-  private Set<TagData> tags;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "discussion_id")
+    private Long id;
+
+    @Column(name = "title")
+    private String title;
+
+    @Column(name = "text")
+    private String text;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "poll_id")
+    private PollData poll;
+
+    @ManyToMany(cascade = {CascadeType.ALL})
+    @JoinTable(
+        name = "discussion_tag",
+        joinColumns = {@JoinColumn(name = "discussion_id")},
+        inverseJoinColumns = {@JoinColumn(name = "tag_id")}
+    )
+    private Set<TagData> tags;
 }

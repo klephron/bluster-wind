@@ -22,5 +22,5 @@ public class PollOptionData {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poll_id", nullable = false)
-    private PollEntity poll;
+    private PollData poll;
 }

@@ -12,7 +12,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PollEntity {
+public class PollData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
