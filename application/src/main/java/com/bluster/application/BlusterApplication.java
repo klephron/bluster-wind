@@ -10,9 +10,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
-@ComponentScan(basePackages = "com.bluster.discussion")
-@EntityScan(basePackages = {"com.bluster.discussion.model"})
-@EnableJpaRepositories(basePackages = {"com.bluster.discussion.repository"})
+@ComponentScan(basePackages = {"com.bluster"})
+@EntityScan(basePackages = {"com.bluster"})
+@EnableJpaRepositories(basePackages = {"com.bluster"})
 @Import({OpenApiConfig.class, WebMvcConfig.class})
 public class BlusterApplication {
 

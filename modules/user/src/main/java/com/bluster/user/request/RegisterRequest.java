@@ -1,0 +1,77 @@
+package com.bluster.user.request;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.*;
+
+import static com.bluster.user.request.RegisterRequest.*;
+
+@ToString
+@EqualsAndHashCode
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@JsonPropertyOrder({
+    USERNAME_PROPERTY, BIRTH_DATE_PROPERTY, PHONE_PROPERTY, LOCATION_PROPERTY, SEX_PROPERTY, PASSWORD_PROPERTY
+})
+@JsonTypeName("RegisterRequest")
+public class RegisterRequest {
+
+    public static final String USERNAME_PROPERTY = "username";
+    public static final String BIRTH_DATE_PROPERTY = "birthDate";
+    public static final String PHONE_PROPERTY = "phone";
+    public static final String LOCATION_PROPERTY = "location";
+    public static final String SEX_PROPERTY = "sex";
+    public static final String PASSWORD_PROPERTY = "password";
+    private String username;
+    private String birthDate;
+    private String phone;
+    private String location;
+    private String sex;
+    private String password;
+
+    @JsonProperty(USERNAME_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "nickname")
+    public String getUsername() {
+        return this.username;
+    }
+
+    @JsonProperty(BIRTH_DATE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "22.02.2002")
+    public String getBirthDate() {
+        return this.birthDate;
+    }
+
+    @JsonProperty(PHONE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "+79195693482")
+    public String getPhone() {
+        return this.phone;
+    }
+
+    @JsonProperty(SEX_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "male")
+    public String getSex() {
+        return this.sex;
+    }
+
+    @JsonProperty(PASSWORD_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "password")
+    public String getPassword() {
+        return this.password;
+    }
+
+    @JsonProperty(LOCATION_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "Saint-Petersburg")
+    public String getLocation() {
+        return this.location;
+    }
+}

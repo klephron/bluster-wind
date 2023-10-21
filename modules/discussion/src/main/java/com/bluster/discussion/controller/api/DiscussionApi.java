@@ -1,7 +1,6 @@
 package com.bluster.discussion.controller.api;
 
 import com.bluster.discussion.model.dto.DiscussionDTO;
-import com.bluster.discussion.model.DiscussionEntity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;

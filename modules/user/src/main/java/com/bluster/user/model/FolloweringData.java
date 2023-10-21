@@ -21,7 +21,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity
 @Table(name = "`followering`")
-public class FolloweringEntity {
+public class FolloweringData {
 
   @EmbeddedId
   private FolloweringPK id;
@@ -29,12 +29,12 @@ public class FolloweringEntity {
   @ManyToOne
   @MapsId("followerId")
   @JoinColumn(name = "follower_id")
-  private UserEntity follower;
+  private UserData follower;
 
   @ManyToOne
   @MapsId("followingId")
   @JoinColumn(name = "following_id")
-  private UserEntity following;
+  private UserData following;
 
   @Column(name = "start")
   private Date start;

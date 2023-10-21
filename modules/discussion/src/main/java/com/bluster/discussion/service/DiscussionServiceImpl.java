@@ -1,7 +1,9 @@
 package com.bluster.discussion.service;
 
 import com.bluster.discussion.mapper.PollOptionMapper;
-import com.bluster.discussion.model.*;
+import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.PollData;
+import com.bluster.discussion.model.PollOptionData;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.PollOptionDTO;
 import com.bluster.discussion.repository.DiscussionRepository;
@@ -26,31 +28,31 @@ public class DiscussionServiceImpl implements DiscussionService {
 
     @Override
     public void createDiscussionWithPoll(DiscussionDTO data) {
-        PollEntity pollEntity = PollEntity.builder()
+        PollData pollData = PollData.builder()
             .title(data.getPollTitle())
-            .pollOptionEntities(new HashSet<>())
+            .pollOptions(new HashSet<>())
             .build();
 
-        pollEntity = pollService.savePoll(pollEntity);
+        pollData = pollService.savePoll(pollData);
 
         for (PollOptionDTO option : data.getPollOptions()) {
-            PollOptionEntity pollOption = pollOptionMapper.mapFromPollOptionDTO(option);
-            pollOption.setPoll(pollEntity);
+            PollOptionData pollOption = pollOptionMapper.mapFromPollOptionDTO(option);
+            pollOption.setPoll(pollData);
             pollOptionRepository.save(pollOption);
-            pollEntity.getPollOptionEntities().add(pollOption);
+            pollData.getPollOptions().add(pollOption);
         }
 
-        DiscussionEntity discussionEntity = DiscussionEntity.builder()
+        DiscussionData discussionData = DiscussionData.builder()
             .title(data.getDiscussionTitle())
             .text(data.getDiscussionText())
-            .poll(pollEntity)
+            .poll(pollData)
             .tags(new HashSet<>())
             .build();
 
-        assert discussionEntity.getTags() != null;
-        discussionEntity.getTags().addAll(data.getTags().stream()
+        assert discussionData.getTags() != null;
+        discussionData.getTags().addAll(data.getTags().stream()
             .map(tagService::findByTitle)
             .toList());
-        discussionRepository.save(discussionEntity);
+        discussionRepository.save(discussionData);
     }
 }

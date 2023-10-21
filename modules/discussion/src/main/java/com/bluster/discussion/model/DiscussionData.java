@@ -12,7 +12,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DiscussionEntity {
+public class DiscussionData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,7 +27,7 @@ public class DiscussionEntity {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poll_id")
-    private PollEntity poll;
+    private PollData poll;
 
     @ManyToMany(cascade = {CascadeType.ALL})
     @JoinTable(
@@ -35,5 +35,5 @@ public class DiscussionEntity {
         joinColumns = {@JoinColumn(name = "discussion_id")},
         inverseJoinColumns = {@JoinColumn(name = "tag_id")}
     )
-    private Set<TagEntity> tags;
+    private Set<TagData> tags;
 }

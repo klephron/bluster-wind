@@ -12,7 +12,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PollEntity {
+public class PollData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,5 +23,5 @@ public class PollEntity {
     private String title;
 
     @OneToMany(mappedBy = "poll", fetch = FetchType.LAZY)
-    private Set<PollOptionEntity> pollOptionEntities;
+    private Set<PollOptionData> pollOptions;
 }

@@ -1,5 +1,10 @@
 databaseChangeLog:
-  - include:
-      file: v0.0.1/create-user-schema.yaml
-  - include:
-      file: v0.0.1/create-discussion-schema.yaml
+    - include:
+          file: v0.0.1/create-user-schema.yaml
+    - include:
+          file: v0.0.1/create-discussion-schema.yaml
+    - include:
+          file: v0.0.1/insert-account-type-templates.yaml
+    - include:
+          file: v0.0.1/add-sex-column-to-user.yaml
+

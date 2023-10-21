@@ -34,6 +34,7 @@
         <postgres.version>42.6.0</postgres.version>
         <liquibase.version>4.24.0</liquibase.version>
         <modelMapper.version>3.1.1</modelMapper.version>
+        <jjwt.version>0.11.5</jjwt.version>
     </properties>
 
     <dependencies>

@@ -1,0 +1,13 @@
+databaseChangeLog:
+    - changeSet:
+          id: add-sex-column-to-user
+          author: EgorK
+          changes:
+              - addColumn:
+                    tableName: user
+                    columns:
+                        - column:
+                              name: sex
+                              type: varchar(10)
+                              constraints:
+                                  - nullable: false
