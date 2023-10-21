@@ -1,0 +1,23 @@
+databaseChangeLog:
+    - changeSet:
+          id: insert-account-type-templates
+          author: EgorK
+          changes:
+              - insert:
+                    tableName: account_type
+                    columns:
+                        - column:
+                            name: name
+                            value: "PUBLIC"
+              - insert:
+                    tableName: account_type
+                    columns:
+                        - column:
+                              name: name
+                              value: "PRIVATE"
+              - insert:
+                    tableName: account_type
+                    columns:
+                        - column:
+                              name: name
+                              value: "ADMIN"

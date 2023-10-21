@@ -1,39 +1,10 @@
 databaseChangeLog:
-  - include:
-      file: v0.0.1/create-user-schema.yaml
-  - include:
-      file: v0.0.1/create-discussion-schema.yaml
-  - changeSet:
-      id: insert-account-type-templates
-      author: EgorK
-      changes:
-        - insert:
-            tableName: account_type
-            columns:
-              - column:
-                  name: name
-                  value: "PUBLIC"
-        - insert:
-            tableName: account_type
-            columns:
-              - column:
-                  name: name
-                  value: "PRIVATE"
-        - insert:
-            tableName: account_type
-            columns:
-              - column:
-                  name: name
-                  value: "ADMIN"
-  - changeSet:
-      id: add-sex-column-to-user
-      author: EgorK
-      changes:
-        - addColumn:
-            tableName: user
-            columns:
-              - column:
-                  name: sex
-                  type: varchar(10)
-                  constraints:
-                    - nullable: false
+    - include:
+          file: v0.0.1/create-user-schema.yaml
+    - include:
+          file: v0.0.1/create-discussion-schema.yaml
+    - include:
+          file: v0.0.1/insert-account-type-templates.yaml
+    - include:
+          file: v0.0.1/add-sex-column-to-user.yaml
+
