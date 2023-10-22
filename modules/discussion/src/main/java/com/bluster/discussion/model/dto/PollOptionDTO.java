@@ -12,7 +12,7 @@ import static com.bluster.discussion.model.dto.PollOptionDTO.POLL_OPTION_PROPERT
 @EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonTypeName("PollOptionDto")
+@JsonTypeName("PollOption")
 @JsonPropertyOrder({
     POLL_OPTION_PROPERTY
 })
