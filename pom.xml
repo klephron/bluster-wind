@@ -35,6 +35,7 @@
         <liquibase.version>4.24.0</liquibase.version>
         <modelMapper.version>3.1.1</modelMapper.version>
         <jjwt.version>0.11.5</jjwt.version>
+        <testcontainers.version>1.19.1</testcontainers.version>
     </properties>
 
     <dependencies>
