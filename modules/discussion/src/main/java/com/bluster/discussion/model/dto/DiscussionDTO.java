@@ -14,7 +14,7 @@ import static com.bluster.discussion.model.dto.DiscussionDTO.*;
 @EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonTypeName("PollOptionDto")
+@JsonTypeName("PollOption")
 @JsonPropertyOrder({
     DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_TITLE_PROPERTY, POLL_OPTIONS_PROPERTY, TAGS_PROPERTY
 })

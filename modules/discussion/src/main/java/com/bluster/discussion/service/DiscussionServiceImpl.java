@@ -30,7 +30,7 @@ public class DiscussionServiceImpl implements DiscussionService {
     public void createDiscussionWithPoll(DiscussionDTO data) {
         PollData pollData = PollData.builder()
             .title(data.getPollTitle())
-            .pollOptions(new HashSet<>())
+            .pollOption(new HashSet<>())
             .build();
 
         pollData = pollService.savePoll(pollData);
@@ -39,7 +39,7 @@ public class DiscussionServiceImpl implements DiscussionService {
             PollOptionData pollOption = pollOptionMapper.mapFromPollOptionDTO(option);
             pollOption.setPoll(pollData);
             pollOptionRepository.save(pollOption);
-            pollData.getPollOptionData().add(pollOption);
+            pollData.getPollOption().add(pollOption);
         }
 
         DiscussionData discussionData = DiscussionData.builder()

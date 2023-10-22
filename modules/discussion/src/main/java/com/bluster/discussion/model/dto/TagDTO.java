@@ -12,7 +12,7 @@ import static com.bluster.discussion.model.dto.TagDTO.TITLE_PROPERTY;
 @EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonTypeName("TagDto")
+@JsonTypeName("Tag")
 @JsonPropertyOrder({
     TITLE_PROPERTY
 })
