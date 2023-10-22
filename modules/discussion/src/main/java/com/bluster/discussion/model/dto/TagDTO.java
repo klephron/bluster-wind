@@ -1,12 +1,29 @@
 package com.bluster.discussion.model.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
-@Getter
-@Setter
+import static com.bluster.discussion.model.dto.TagDTO.TITLE_PROPERTY;
+
+@ToString
+@EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonTypeName("TagDto")
+@JsonPropertyOrder({
+    TITLE_PROPERTY
+})
 public class TagDTO {
 
+    public static final String TITLE_PROPERTY = "title";
     private String title;
+
+    @JsonProperty(TITLE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public String getTitle() {
+        return title;
+    }
 }

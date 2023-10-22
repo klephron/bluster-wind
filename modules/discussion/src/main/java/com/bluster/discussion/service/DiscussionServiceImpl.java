@@ -16,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashSet;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class DiscussionServiceImpl implements DiscussionService {
 
@@ -27,6 +26,7 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final PollOptionMapper pollOptionMapper;
 
     @Override
+    @Transactional
     public void createDiscussionWithPoll(DiscussionDTO data) {
         PollData pollData = PollData.builder()
             .title(data.getPollTitle())
@@ -39,7 +39,7 @@ public class DiscussionServiceImpl implements DiscussionService {
             PollOptionData pollOption = pollOptionMapper.mapFromPollOptionDTO(option);
             pollOption.setPoll(pollData);
             pollOptionRepository.save(pollOption);
-            pollData.getPollOptions().add(pollOption);
+            pollData.getPollOptionData().add(pollOption);
         }
 
         DiscussionData discussionData = DiscussionData.builder()

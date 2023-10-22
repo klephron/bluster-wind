@@ -8,13 +8,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class PollServiceImpl implements PollService {
 
     private final PollRepository pollRepository;
 
     @Override
+    @Transactional
     public PollData savePoll(PollData pollData) {
         return pollRepository.save(pollData);
     }

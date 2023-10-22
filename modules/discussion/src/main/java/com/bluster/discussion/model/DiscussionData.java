@@ -29,7 +29,7 @@ public class DiscussionData {
     @JoinColumn(name = "poll_id")
     private PollData poll;
 
-    @ManyToMany(cascade = {CascadeType.ALL})
+    @ManyToMany
     @JoinTable(
         name = "discussion_tag",
         joinColumns = {@JoinColumn(name = "discussion_id")},

@@ -23,5 +23,5 @@ public class PollData {
     private String title;
 
     @OneToMany(mappedBy = "poll", fetch = FetchType.LAZY)
-    private Set<PollOptionData> pollOptions;
+    private Set<PollOptionData> pollOptionData;
 }

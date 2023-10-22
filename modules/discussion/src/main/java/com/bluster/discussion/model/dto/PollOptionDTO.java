@@ -1,15 +1,29 @@
 package com.bluster.discussion.model.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import lombok.*;
 
-@Setter
-@Getter
+import static com.bluster.discussion.model.dto.PollOptionDTO.POLL_OPTION_PROPERTY;
+
+@ToString
+@EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonTypeName("PollOptionDto")
+@JsonPropertyOrder({
+    POLL_OPTION_PROPERTY
+})
 public class PollOptionDTO {
 
+    public static final String POLL_OPTION_PROPERTY = "title";
     private String title;
+
+    @JsonProperty(POLL_OPTION_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public String getTitle() {
+        return title;
+    }
 }
