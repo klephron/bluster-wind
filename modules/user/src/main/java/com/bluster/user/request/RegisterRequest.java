@@ -42,7 +42,7 @@ public class RegisterRequest {
 
     @JsonProperty(BIRTH_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    @Schema(example = "22.02.2002")
+    @Schema(example = "22-02-2002")
     public String getBirthDate() {
         return this.birthDate;
     }

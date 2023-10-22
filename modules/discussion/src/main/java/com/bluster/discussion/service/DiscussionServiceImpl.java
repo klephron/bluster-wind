@@ -30,7 +30,7 @@ public class DiscussionServiceImpl implements DiscussionService {
     public void createDiscussionWithPoll(DiscussionDTO data) {
         PollData pollData = PollData.builder()
             .title(data.getPollTitle())
-            .pollOptions(new HashSet<>())
+            .pollOption(new HashSet<>())
             .build();
 
         pollData = pollService.savePoll(pollData);
