@@ -9,6 +9,8 @@ import com.bluster.discussion.model.dto.PollOptionDTO;
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.repository.PollOptionRepository;
 import com.bluster.discussion.service.api.DiscussionService;
+import com.bluster.discussion.service.api.PollService;
+import com.bluster.discussion.service.api.TagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,8 +22,8 @@ import java.util.HashSet;
 public class DiscussionServiceImpl implements DiscussionService {
 
     private final DiscussionRepository discussionRepository;
-    private final PollServiceImpl pollService;
-    private final TagServiceImpl tagService;
+    private final PollService pollService;
+    private final TagService tagService;
     private final PollOptionRepository pollOptionRepository;
     private final PollOptionMapper pollOptionMapper;
 
