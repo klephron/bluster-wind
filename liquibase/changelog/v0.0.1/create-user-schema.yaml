@@ -11,7 +11,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                  name: id
+                  name: user_id
                   type: BIGSERIAL
               - column:
                   name: username
@@ -49,7 +49,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                  name: id
+                  name: acc_type_id
                   type: SERIAL
               - column:
                   name: name
@@ -63,7 +63,7 @@ databaseChangeLog:
             baseColumnNames: account_type_id
             baseTableName: user
             constraintName: fk_user_on_account_type
-            referencedColumnNames: id
+            referencedColumnNames: acc_type_id
             referencedTableName: account_type
         - createTable:
             tableName: followering
@@ -83,11 +83,11 @@ databaseChangeLog:
             baseColumnNames: follower_id
             baseTableName: followering
             constraintName: fk_followering_on_follower_id
-            referencedColumnNames: id
+            referencedColumnNames: user_id
             referencedTableName: user
         - addForeignKeyConstraint:
             baseColumnNames: following_id
             baseTableName: followering
             constraintName: fk_followering_on_following_id
-            referencedColumnNames: id
+            referencedColumnNames: user_id
             referencedTableName: user
