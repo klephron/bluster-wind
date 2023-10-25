@@ -26,4 +26,10 @@ public class PollOptionDTO {
     public String getTitle() {
         return title;
     }
+
+    @JsonProperty(POLL_OPTION_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setTitle(String title) {
+        this.title = title;
+    }
 }

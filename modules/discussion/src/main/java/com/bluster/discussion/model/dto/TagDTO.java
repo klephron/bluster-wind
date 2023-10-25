@@ -26,4 +26,10 @@ public class TagDTO {
     public String getTitle() {
         return title;
     }
+
+    @JsonProperty(TITLE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setTitle(String title) {
+        this.title = title;
+    }
 }

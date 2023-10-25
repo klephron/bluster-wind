@@ -2,7 +2,9 @@ package com.bluster.discussion.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
+import java.time.OffsetDateTime;
 import java.util.Set;
 
 @Entity
@@ -24,6 +26,10 @@ public class DiscussionData {
 
     @Column(name = "text")
     private String text;
+
+    @Column(name = "created_date")
+    @CreationTimestamp
+    private OffsetDateTime createdDate;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poll_id")

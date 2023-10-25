@@ -1,9 +1,11 @@
 package com.bluster.discussion.service;
 
+import com.bluster.discussion.mapper.DiscussionMapper;
 import com.bluster.discussion.mapper.PollOptionMapper;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.model.PollData;
 import com.bluster.discussion.model.PollOptionData;
+import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.PollOptionDTO;
 import com.bluster.discussion.repository.DiscussionRepository;
@@ -12,9 +14,12 @@ import com.bluster.discussion.service.api.DiscussionService;
 import com.bluster.discussion.service.api.PollService;
 import com.bluster.discussion.service.api.TagService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 
 @Service
@@ -26,10 +31,12 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final TagService tagService;
     private final PollOptionRepository pollOptionRepository;
     private final PollOptionMapper pollOptionMapper;
+    private final DiscussionMapper discussionMapper;
 
     @Override
     @Transactional
-    public void createDiscussionWithPoll(DiscussionDTO data) {
+    public void createDiscussionWithPoll(DiscussionCreateDto data) {
+
         PollData pollData = PollData.builder()
             .title(data.getPollTitle())
             .pollOption(new HashSet<>())
@@ -57,4 +64,12 @@ public class DiscussionServiceImpl implements DiscussionService {
             .toList());
         discussionRepository.save(discussionData);
     }
+
+    @Override
+    @Transactional
+    public Page<DiscussionDTO> findByTag(String tagName, Pageable pageable) {
+        Page<DiscussionData> discussionData = discussionRepository.findByTagsTitleOrderByCreatedDateDesc(tagName, pageable);
+        return discussionData.map(discussionMapper::mapFromDiscussionData);
+    }
+
 }

@@ -1,62 +1,94 @@
 package com.bluster.discussion.model.dto;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonTypeName;
+import com.fasterxml.jackson.annotation.*;
 import lombok.*;
 
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 import static com.bluster.discussion.model.dto.DiscussionDTO.*;
 
 @ToString
 @EqualsAndHashCode
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonTypeName("PollOption")
+@JsonTypeName("Discussion")
 @JsonPropertyOrder({
-    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_TITLE_PROPERTY, POLL_OPTIONS_PROPERTY, TAGS_PROPERTY
+    TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, POLL_PROPERTY, TAGS_PROPERTY
 })
 public class DiscussionDTO {
 
-    public static final String DISCUSSION_TITLE_PROPERTY = "discussionTitle";
-    private String discussionTitle;
+    public static final String TITLE_PROPERTY = "title";
+    private String title;
 
-    public static final String DISCUSSION_TEXT_PROPERTY = "discussionText";
-    private String discussionText;
+    public static final String TEXT_PROPERTY = "text";
+    private String text;
 
-    public static final String POLL_TITLE_PROPERTY = "pollTitle";
-    private String pollTitle;
+    public static final String CREATE_DATE_PROPERTY = "createdDate";
+    private OffsetDateTime createdDate;
 
-    public static final String POLL_OPTIONS_PROPERTY = "pollOptions";
-    private Set<PollOptionDTO> pollOptions;
+    public static final String POLL_PROPERTY = "poll";
+    private PollDTO poll;
 
     public static final String TAGS_PROPERTY = "tags";
     private Set<TagDTO> tags;
 
-    @JsonProperty(DISCUSSION_TITLE_PROPERTY)
+    @JsonProperty(TITLE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public String getDiscussionTitle() {
-        return discussionTitle;
+    public String getTitle() {
+        return title;
     }
 
-    @JsonProperty(DISCUSSION_TEXT_PROPERTY)
+    @JsonProperty(TEXT_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public String getDiscussionText() {
-        return discussionText;
+    public String getText() {
+        return text;
     }
 
-    @JsonProperty(POLL_TITLE_PROPERTY)
+    @JsonProperty(CREATE_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public String getPollTitle() {
-        return pollTitle;
+    public OffsetDateTime getCreatedDate() {
+        return createdDate;
     }
 
-    @JsonProperty(POLL_OPTIONS_PROPERTY)
+    @JsonProperty(TITLE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public Set<PollOptionDTO> getPollOptions() {
-        return pollOptions;
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    @JsonProperty(TEXT_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    @JsonProperty(CREATE_DATE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setCreatedDate(String createdDate) {
+        final String pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSX";
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(pattern);
+        this.createdDate = OffsetDateTime.parse(createdDate, dateTimeFormatter);
+    }
+
+    @JsonProperty(POLL_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setPoll(PollDTO poll) {
+        this.poll = poll;
+    }
+
+    @JsonProperty(TAGS_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setTags(Set<TagDTO> tags) {
+        this.tags = tags;
+    }
+
+    @JsonProperty(POLL_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public PollDTO getPoll() {
+        return poll;
     }
 
     @JsonProperty(TAGS_PROPERTY)
