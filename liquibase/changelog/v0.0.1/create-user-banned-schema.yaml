@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-user-banned-schema
+      author: EgorK
+      changes:
+        - createTable:
+            tableName: user_banned
+            columns:
+              - column:
+                  name: user_banned_id
+                  type: BIGSERIAL
+                  constraints:
+                    - nullable: false
+                    - primaryKey: true
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    - nullable: false
+              - column:
+                  name: date_banned
+                  type: date
+                  constraints:
+                    - nullable: false
+              - column:
+                  name: date_unbanned
+                  type: date
+              - column:
+                  name: cause
+                  type: varchar(255)
+                  constraints:
+                    - nullable: false
+              - column:
+                  name: comment
+                  type: text
+              - column:
+                  name: admin_id
+                  type: bigint
+                  constraints:
+                    - nullable: false
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: user_banned
+            constraintName: fk_user_banned_id_on_user_id
+            referencedColumnNames: user_id
+            referencedTableName: user
+        - addForeignKeyConstraint:
+            baseColumnNames: admin_id
+            baseTableName: user_banned
+            constraintName: fk_admin_id_on_user_id
+            referencedColumnNames: user_id
+            referencedTableName: user

@@ -48,7 +48,7 @@ public class AuthServiceImpl implements AuthServiceApi {
             .birthDate(Date.valueOf(request.getBirthDate()))
             .sex(Sex.fromString(request.getSex()))
             .password(passwordEncoder.encode(request.getPassword()))
-            .accountTypeId(accountTypeRepository.findById(1L).get())
+            .accountTypeId(accountTypeRepository.findById(2L).get())
             .location(request.getLocation())
             .build();
 

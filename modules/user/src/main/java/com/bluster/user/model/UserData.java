@@ -2,14 +2,12 @@ package com.bluster.user.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.Hibernate;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Date;
+import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.Set;
 
@@ -53,12 +51,22 @@ public class UserData {
   @Enumerated(EnumType.STRING)
   private Sex sex;
 
-  @Column(name = "location")
+  @Column(name = "location", nullable = false)
   private String location;
 
   @ManyToOne
   @JoinColumn(name = "account_type_id")
   private AccountTypeData accountTypeId;
+
+  @Column(name = "date_created", nullable = false)
+  @CreationTimestamp
+  private OffsetDateTime dateCreated;
+
+  @Column(name = "date_deleted")
+  private OffsetDateTime dateDeleted;
+
+  @Column(name = "is_banned")
+  private Boolean isBanned;
 
   @Override
   public boolean equals(Object o) {

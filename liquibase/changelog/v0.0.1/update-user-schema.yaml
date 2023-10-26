@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: update-user-schema
+      author: EgorK
+      changes:
+        - addColumn:
+            tableName: user
+            columns:
+              - column:
+                  name: date_created
+                  type: date
+                  constraints:
+                    - nullable: false
+              - column:
+                  name: date_deleted
+                  type: date
+              - column:
+                  name: is_banned
+                  type: bool
+                  defaultValue: false
+
