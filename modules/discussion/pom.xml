@@ -62,6 +62,12 @@
           <version>${modelMapper.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>user</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
     </dependencies>
 
 </project>

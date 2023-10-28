@@ -1,8 +1,10 @@
 package com.bluster.discussion.model;
 
+import com.bluster.user.model.UserData;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.OffsetDateTime;
 import java.util.Set;
@@ -31,6 +33,17 @@ public class DiscussionData {
     @CreationTimestamp
     private OffsetDateTime createdDate;
 
+    @Column(name = "updated_date")
+    @UpdateTimestamp
+    private OffsetDateTime updatedDate;
+
+    @Column(name = "watch_count")
+    private Integer watchCount;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private UserData user;
+
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poll_id")
     private PollData poll;
@@ -42,4 +55,6 @@ public class DiscussionData {
         inverseJoinColumns = {@JoinColumn(name = "tag_id")}
     )
     private Set<TagData> tags;
+
+
 }
