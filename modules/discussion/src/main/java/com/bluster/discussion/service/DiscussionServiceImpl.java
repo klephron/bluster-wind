@@ -19,7 +19,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 
 @Service
@@ -69,6 +68,13 @@ public class DiscussionServiceImpl implements DiscussionService {
     @Transactional
     public Page<DiscussionDTO> findByTag(String tagName, Pageable pageable) {
         Page<DiscussionData> discussionData = discussionRepository.findByTagsTitleOrderByCreatedDateDesc(tagName, pageable);
+        return discussionData.map(discussionMapper::mapFromDiscussionData);
+    }
+
+    @Override
+    @Transactional
+    public Page<DiscussionDTO> getPageOfDiscussions(Pageable pageable) {
+        Page<DiscussionData> discussionData = discussionRepository.findAllByOrderByCreatedDateDesc(pageable);
         return discussionData.map(discussionMapper::mapFromDiscussionData);
     }
 

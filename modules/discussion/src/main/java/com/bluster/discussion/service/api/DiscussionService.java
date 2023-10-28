@@ -10,4 +10,6 @@ public interface DiscussionService {
     void createDiscussionWithPoll(DiscussionCreateDto data);
 
     Page<DiscussionDTO> findByTag(String tagName, Pageable pageable);
+
+    Page<DiscussionDTO> getPageOfDiscussions(Pageable pageable);
 }

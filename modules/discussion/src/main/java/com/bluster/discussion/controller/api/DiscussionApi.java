@@ -29,5 +29,7 @@ public interface DiscussionApi {
     @Operation(
         summary = "Метод поиска дисскусий по тегу"
     )
-    Page<DiscussionDTO> findByTag(@PathVariable String tagName, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") @Min(1   ) @Max(100) int size);
+    Page<DiscussionDTO> findByTag(@PathVariable String tagName,
+                                  @RequestParam(defaultValue = "0") int page,
+                                  @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 }

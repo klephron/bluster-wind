@@ -13,4 +13,6 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
 
     @Query("SELECT d FROM DiscussionData d JOIN d.tags t WHERE t.title = :tagName ORDER BY d.createdDate DESC")
     Page<DiscussionData> findByTagsTitleOrderByCreatedDateDesc(@Param("tagName") String tagName, Pageable pageable);
+
+    Page<DiscussionData> findAllByOrderByCreatedDateDesc(Pageable pageable);
 }
