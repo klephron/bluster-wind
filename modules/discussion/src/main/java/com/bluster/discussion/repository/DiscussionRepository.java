@@ -1,6 +1,7 @@
 package com.bluster.discussion.repository;
 
 import com.bluster.discussion.model.DiscussionData;
+import com.bluster.user.model.UserData;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,4 +16,7 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
     Page<DiscussionData> findByTagsTitleOrderByCreatedDateDesc(@Param("tagName") String tagName, Pageable pageable);
 
     Page<DiscussionData> findAllByOrderByCreatedDateDesc(Pageable pageable);
+
+    @Query("SELECT d.user FROM DiscussionData d WHERE d = :discussionData")
+    UserData findUserByDiscussion(@Param("discussionData") DiscussionData discussionData);
 }

@@ -37,11 +37,12 @@ public class CommentData {
     @JoinColumn(name = "parent_comm_id", referencedColumnName = "disc_comm_id")
     private CommentData parentComment;
 
-    @Column(name = "created_date")
+    @Column(name = "date_created")
     @CreationTimestamp
     private OffsetDateTime createdDate;
 
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private StatusEnum status;
+
 }

@@ -13,13 +13,20 @@ import com.bluster.discussion.repository.PollOptionRepository;
 import com.bluster.discussion.service.api.DiscussionService;
 import com.bluster.discussion.service.api.PollService;
 import com.bluster.discussion.service.api.TagService;
+import com.bluster.security.UserDetailsImpl;
+import com.bluster.user.model.UserData;
+import com.bluster.user.repository.UserRepository;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +38,7 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final PollOptionRepository pollOptionRepository;
     private final PollOptionMapper pollOptionMapper;
     private final DiscussionMapper discussionMapper;
+    private final UserRepository userRepository;
 
     @Override
     @Transactional
@@ -50,10 +58,18 @@ public class DiscussionServiceImpl implements DiscussionService {
             pollData.getPollOption().add(pollOption);
         }
 
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Long userId = userDetails.getUser().getId();
+        @NonNull Optional<UserData> user = userRepository.findById(userId);
+
+
         DiscussionData discussionData = DiscussionData.builder()
             .title(data.getDiscussionTitle())
             .text(data.getDiscussionText())
             .poll(pollData)
+            .user(user.get())
             .tags(new HashSet<>())
             .build();
 

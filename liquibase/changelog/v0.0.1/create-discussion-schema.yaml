@@ -8,7 +8,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: discussion_id
-                  type: BIGINT
+                  type: BIGSERIAL
                   constraints:
                     nullable: false
                     primaryKey: true
@@ -46,7 +46,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: poll_id
-                  type: BIGINT
+                  type: BIGSERIAL
                   constraints:
                     primaryKey: true
               - column:
@@ -65,7 +65,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: poll_option_id
-                  type: BIGINT
+                  type: BIGSERIAL
                   constraints:
                     primaryKey: true
               - column:
@@ -89,7 +89,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: tag_id
-                  type: BIGINT
+                  type: BIGSERIAL
                   constraints:
                     primaryKey: true
               - column:
@@ -129,7 +129,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: disc_comm_id
-                  type: BIGINT
+                  type: BIGSERIAL
                   constraints:
                     primaryKey: true
               - column:
@@ -156,7 +156,7 @@ databaseChangeLog:
                   type: VARCHAR(32)
                   constraints:
                     nullable: false
-                    unique: true
+                    unique: false
 
         - addForeignKeyConstraint:
             baseTableName: discussion_comment
