@@ -1,8 +1,9 @@
 package com.bluster.user.service;
 
-import com.bluster.security.UserAlreadyExistsException;
 import com.bluster.security.UserDetailsImpl;
 import com.bluster.security.service.JwtService;
+import com.bluster.user.exception.UserAlreadyExistsException;
+import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.mapper.UserMapper;
 import com.bluster.user.model.Sex;
 import com.bluster.user.model.UserData;
@@ -17,7 +18,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,6 +58,10 @@ public class AuthServiceImpl implements AuthServiceApi {
     }
 
     public LoginResponse login(@NonNull LoginRequest request) {
+
+        UserData user = userRepository.findByUsername(request.getUsername())
+            .orElseThrow(() -> new UserNotFoundException("User with username " + request.getUsername() + " not found"));
+
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(
                 request.getUsername(),
@@ -65,15 +69,10 @@ public class AuthServiceImpl implements AuthServiceApi {
             )
         );
 
-        UserData user = userRepository.findByUsername(request.getUsername())
-            .orElseThrow(() -> new UsernameNotFoundException("User with username " + request.getUsername() + " not found"));
-
         String jwtToken = jwtService.generateToken(new UserDetailsImpl(user));
 
-        LoginResponse response = LoginResponse.builder()
+        return LoginResponse.builder()
             .token(jwtToken)
             .build();
-
-        return response;
     }
 }

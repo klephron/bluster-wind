@@ -3,6 +3,7 @@ package com.bluster.discussion.controller.api;
 import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
     name = "Дискуссии",
     description = "DiscussionApi"
 )
+@SecurityRequirement(name = "bearerAuth")
 @Validated
 public interface DiscussionApi {
 

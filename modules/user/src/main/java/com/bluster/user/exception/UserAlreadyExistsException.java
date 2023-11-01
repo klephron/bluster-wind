@@ -1,4 +1,4 @@
-package com.bluster.security;
+package com.bluster.user.exception;
 
 public class UserAlreadyExistsException extends RuntimeException {
   public UserAlreadyExistsException() {
