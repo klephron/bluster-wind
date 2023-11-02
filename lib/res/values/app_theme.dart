@@ -10,6 +10,11 @@ ThemeData getTheme()=>
           fontSize: 18,
           fontWeight: FontWeight.w400,
         ),
+        titleLarge: TextStyle(
+          fontFamily: 'Evolventa',
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
         bodyMedium: TextStyle(
           fontFamily: 'Evolventa',
           fontSize: 14,
