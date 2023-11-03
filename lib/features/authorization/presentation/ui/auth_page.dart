@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bluster_mobile/core/ui/default_button.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
@@ -24,7 +22,7 @@ class AuthorizationPage extends StatelessWidget {
               children: [
                 Text(
                   AuthStrings.logInAcc,
-                  style: textThemes.titleLarge,
+                  style: textThemes.titleMedium,
                 ),
                 SizedBox(
                   width: Dimen.width135,
