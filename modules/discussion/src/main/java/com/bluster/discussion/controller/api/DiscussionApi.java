@@ -3,6 +3,7 @@ package com.bluster.discussion.controller.api;
 import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
@@ -23,13 +24,27 @@ public interface DiscussionApi {
 
     @PostMapping("/create")
     @Operation(
-        summary = "Метод создания дискуссии с прикрепленным опросом"
+        summary = "Метод создания дискуссии с прикрепленным опросом",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "201",
+                description = "Создание поста прошло успешно"
+            )
+        }
     )
     ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDto request);
 
     @GetMapping("/{tagName}")
     @Operation(
-        summary = "Метод поиска дисскусий по тегу"
+        summary = "Метод поиска дисскусий по тегу",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Дискуссии по тегу получены успешно"
+            )
+        }
     )
     Page<DiscussionDTO> findByTag(@PathVariable String tagName,
                                   @RequestParam(defaultValue = "0") int page,
