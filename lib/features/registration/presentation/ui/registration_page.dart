@@ -1,11 +1,12 @@
+import 'package:bluster_mobile/core/ui/default_button.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_poll_widget.dart';
 import 'package:bluster_mobile/features/registration/presentation/resources/strings.dart';
-import 'package:bluster_mobile/features/registration/presentation/ui/form_field.dart';
+import 'package:bluster_mobile/core/ui/form_field.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/gender_choice.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
-import 'package:bluster_mobile/core/resources/app_colors.dart';
+import 'package:bluster_mobile/res/values/app_colors.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({Key? key}) : super(key: key);
@@ -48,13 +49,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   ),
                   const Padding(
                       padding: EdgeInsets.only(top: Dimen.paddingVertical22)),
-                  const RegistrationFormField(
-                      hint: RegistrationStrings.phoneNumber),
-                  const RegistrationFormField(
-                      hint: RegistrationStrings.nickname),
-                  const RegistrationFormField(
-                      hint: RegistrationStrings.birthDate),
-                  const RegistrationFormField(hint: RegistrationStrings.city),
+                  const DataFormField(hint: RegistrationStrings.phoneNumber),
+                  const DataFormField(hint: RegistrationStrings.nickname),
+                  const DataFormField(hint: RegistrationStrings.birthDate),
+                  const DataFormField(hint: RegistrationStrings.city),
                 ],
               ),
             ),
@@ -67,9 +65,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
               ),
             ),
             GenderChoice(),
-            const RegistrationFormField(hint: RegistrationStrings.password),
-            const RegistrationFormField(
-                hint: RegistrationStrings.confirmPassword),
+            const DataFormField(hint: RegistrationStrings.password),
+            const DataFormField(hint: RegistrationStrings.confirmPassword),
             Container(
               padding: const EdgeInsets.only(
                   top: Dimen.paddingVertical5,
@@ -80,16 +77,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 style: textThemes.bodyMedium?.copyWith(color: AppColors.red),
               ),
             ),
-            Center(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    minimumSize: const Size(Dimen.width186, Dimen.height35),
-                    backgroundColor: AppColors.red,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimen.radius5),
-                    )),
-                onPressed: () {},
-                child: const Text(RegistrationStrings.end),
+            const Center(
+              child: DefaultButton(
+                buttonText: RegistrationStrings.end,
+                onPressed: null,
               ),
             ),
           ],

@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:bluster_mobile/core/resources/app_theme.dart';
+import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
