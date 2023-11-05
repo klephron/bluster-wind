@@ -17,7 +17,7 @@ import static com.bluster.discussion.model.dto.PollDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Poll")
 @JsonPropertyOrder({
-    TITLE_PROPERTY, POLL_OPTION_PROPERTY
+    TITLE_PROPERTY, POLL_OPTION_PROPERTY, VOTE_INFO_PROPERTY
 })
 public class PollDTO {
 
@@ -26,6 +26,21 @@ public class PollDTO {
 
     public static final String POLL_OPTION_PROPERTY = "pollOption";
     private Set<PollOptionDTO> pollOption;
+
+    public static final String VOTE_INFO_PROPERTY = "voteInfo";
+    public PollVoteInfoDTO voteInfo;
+
+    @JsonProperty(VOTE_INFO_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public PollVoteInfoDTO getVoteInfo() {
+        return voteInfo;
+    }
+
+    @JsonProperty(VOTE_INFO_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setVoteInfo(PollVoteInfoDTO voteInfo) {
+        this.voteInfo = voteInfo;
+    }
 
     @JsonProperty(TITLE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
