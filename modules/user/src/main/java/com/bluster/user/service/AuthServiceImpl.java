@@ -13,7 +13,7 @@ import com.bluster.user.repository.UserRepository;
 import com.bluster.user.request.LoginRequest;
 import com.bluster.user.request.RegisterRequest;
 import com.bluster.user.response.LoginResponse;
-import com.bluster.user.service.api.AuthServiceApi;
+import com.bluster.user.service.api.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -26,7 +26,7 @@ import java.sql.Date;
 
 @Service
 @RequiredArgsConstructor
-public class AuthServiceImpl implements AuthServiceApi {
+public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final AccountTypeRepository accountTypeRepository;

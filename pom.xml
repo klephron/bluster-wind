@@ -36,6 +36,7 @@
         <modelMapper.version>3.1.1</modelMapper.version>
         <jjwt.version>0.11.5</jjwt.version>
         <testcontainers.version>1.19.1</testcontainers.version>
+        <redis.version>5.0.2</redis.version>
     </properties>
 
     <dependencies>

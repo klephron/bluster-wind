@@ -11,6 +11,10 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
     hibernate.ddl-auto: none
     show-sql: true
+  data:
+    redis:
+      host: "localhost"
+      port: ${BL_SERVER_REDIS_PORT}
 
 springdoc:
   api-docs:

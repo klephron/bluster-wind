@@ -2,6 +2,8 @@ package com.bluster.discussion.controller.api;
 
 import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
+import com.bluster.discussion.model.dto.ReactionsDTO;
+import com.bluster.discussion.model.enums.ReactionEnum;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -49,4 +51,17 @@ public interface DiscussionApi {
     Page<DiscussionDTO> findByTag(@PathVariable String tagName,
                                   @RequestParam(defaultValue = "0") int page,
                                   @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
+
+    @Operation(
+        summary = "Метод для реакции на дискуссию",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Реакция поставлена успешно"
+            )
+        }
+    )
+    @PostMapping("/react/{discussionId}")
+    ResponseEntity<ReactionsDTO> react(@PathVariable Long discussionId, @RequestParam ReactionEnum reaction);
 }

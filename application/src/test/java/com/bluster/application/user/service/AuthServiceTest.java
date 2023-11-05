@@ -9,7 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import com.bluster.application.TestExtension;
 import com.bluster.user.request.RegisterRequest;
-import com.bluster.user.service.api.AuthServiceApi;
+import com.bluster.user.service.api.AuthService;
 
 import jakarta.transaction.Transactional;
 
@@ -22,7 +22,7 @@ import jakarta.transaction.Transactional;
 public class AuthServiceTest {
 
     @Autowired
-    public AuthServiceApi authService;
+    public AuthService authService;
 
     @Test
     public void register() {

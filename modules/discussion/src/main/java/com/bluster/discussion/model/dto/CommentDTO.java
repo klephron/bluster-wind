@@ -31,32 +31,32 @@ public class CommentDTO {
     private Long parentCommentId;
 
     public static final String COUNT_LIKES_PROPERTY = "countLikes";
-    private Integer countLikes;
+    private Long countLikes;
 
     public static final String COUNT_DISLIKES_PROPERTY = "countDislikes";
-    private Integer countDislikes;
+    private Long countDislikes;
 
     @JsonProperty(COUNT_LIKES_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public Integer getCountLikes() {
+    public Long getCountLikes() {
         return countLikes;
     }
 
     @JsonProperty(COUNT_LIKES_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setCountLikes(Integer countLikes) {
+    public void setCountLikes(Long countLikes) {
         this.countLikes = countLikes;
     }
 
     @JsonProperty(COUNT_DISLIKES_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public Integer getCountDislikes() {
+    public Long getCountDislikes() {
         return countDislikes;
     }
 
     @JsonProperty(COUNT_DISLIKES_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setCountDislikes(Integer countDislikes) {
+    public void setCountDislikes(Long countDislikes) {
         this.countDislikes = countDislikes;
     }
 

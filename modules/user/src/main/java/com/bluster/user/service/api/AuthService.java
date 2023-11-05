@@ -6,7 +6,7 @@ import com.bluster.user.response.LoginResponse;
 import com.bluster.user.model.dto.UserDTO;
 import org.springframework.lang.NonNull;
 
-public interface AuthServiceApi {
+public interface AuthService {
 
   UserDTO register(@NonNull RegisterRequest request);
 

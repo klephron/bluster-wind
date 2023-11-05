@@ -19,6 +19,7 @@ services:
     depends_on:
       - postgres
     restart: 'on-failure:3'
+
     environment:
       LIQUIBASE_COMMAND_USERNAME: '${BL_SERVER_POSTGRES_USERNAME}'
       LIQUIBASE_COMMAND_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
