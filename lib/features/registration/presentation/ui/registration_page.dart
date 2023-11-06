@@ -1,11 +1,10 @@
-import 'package:bluster_mobile/features/create_post/presentation/ui/create_poll_widget.dart';
 import 'package:bluster_mobile/features/registration/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/form_field.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/gender_choice.dart';
+import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
-import 'package:bluster_mobile/core/resources/app_colors.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({Key? key}) : super(key: key);

@@ -1,5 +1,8 @@
-class Strings {
+class CreatePostStrings {
+  static String createPoll = "Создание опроса";
   static String next = "Далее";
+  static String header = "Заголовок";
+  static String mainText = "Основной текст";
   static String pollDesign = "Дизайн опроса";
   static String enterTags = "Введите тэги";
   static String yourTags = "#ВашТэг (минимум 3 тэга)";

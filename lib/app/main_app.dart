@@ -1,4 +1,7 @@
+import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
+import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,7 +15,9 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         fontFamily: 'Evolventa'
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: ChangeNotifierProvider(
+        create: (_) => CreatePostViewModel(),
+        child: const CreatePostScreen())
     );
   }
 }
