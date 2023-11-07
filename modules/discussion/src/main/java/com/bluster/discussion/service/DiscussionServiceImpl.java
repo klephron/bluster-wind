@@ -48,6 +48,7 @@ public class DiscussionServiceImpl implements DiscussionService {
         PollData pollData = PollData.builder()
             .title(data.getPollTitle())
             .pollOption(new HashSet<>())
+            .expirationDate(data.getExpirationPollDate())
             .build();
 
         pollData = pollService.savePoll(pollData);

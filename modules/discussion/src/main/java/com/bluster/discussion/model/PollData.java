@@ -3,6 +3,7 @@ package com.bluster.discussion.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.OffsetDateTime;
 import java.util.Set;
 
 @Entity
@@ -24,4 +25,11 @@ public class PollData {
 
     @OneToMany(mappedBy = "poll", fetch = FetchType.LAZY)
     private Set<PollOptionData> pollOption;
+
+    @Column(name = "expiration_date")
+    private OffsetDateTime expirationDate;
+
+    @JoinColumn(name = "poll_expiration_id", referencedColumnName = "poll_expiration_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private PollExpirationData pollExpiration;
 }

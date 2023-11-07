@@ -1,29 +1,28 @@
 package com.bluster.discussion.service;
 
 import com.bluster.discussion.model.PollData;
-import com.bluster.discussion.model.PollOptionData;
-import com.bluster.discussion.repository.PollOptionRepository;
+import com.bluster.discussion.model.PollExpirationData;
+import com.bluster.discussion.model.enums.CauseType;
+import com.bluster.discussion.repository.PollExpirationRepository;
 import com.bluster.discussion.repository.PollRepository;
 import com.bluster.discussion.service.api.PollService;
-import com.bluster.security.UserDetailsImpl;
-import com.bluster.user.model.UserData;
-import com.bluster.user.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
+import java.time.OffsetDateTime;
+
+
 
 @Service
 @RequiredArgsConstructor
 public class PollServiceImpl implements PollService {
 
     private final PollRepository pollRepository;
-    private final UserRepository userRepository;
-    private final PollOptionRepository pollOptionRepository;
+
+    private final PollExpirationRepository pollExpirationRepository;
+
 
     @Override
     @Transactional
@@ -33,18 +32,18 @@ public class PollServiceImpl implements PollService {
 
     @Override
     @Transactional
-    public void vote(Long pollId, Long pollOptionId, Long userId) {
-        PollData poll = pollRepository.findById(pollId)
-            .orElseThrow(() -> new EntityNotFoundException("Poll not found"));;
-        PollOptionData pollOption = pollOptionRepository.findById(pollOptionId)
-            .orElseThrow(() -> new EntityNotFoundException("Poll Option not found"));
-
-        if (poll.getPollOption().contains(pollOption)) {
-            UserData user = userRepository.findById(userId)
-                .orElseThrow(() -> new EntityNotFoundException("User not found"));
-
-            pollOption.setUser(user);
-            pollOptionRepository.save(pollOption);
+    public void finishPollManually(Long pollId) {
+        PollData poll = pollRepository.findById(pollId).orElseThrow(EntityNotFoundException::new);
+        if (poll.getPollExpiration() != null) {
+            //throw new PollAlreadyExpiredException(pollId);
         }
+        PollExpirationData pollExpiration = PollExpirationData.builder()
+            .cause(CauseType.MANUAL)
+            .expiredDate(OffsetDateTime.now())
+            .build();
+        pollExpirationRepository.save(pollExpiration);
+        poll.setPollExpiration(pollExpiration);
+        pollRepository.save(poll);
+
     }
 }

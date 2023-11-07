@@ -4,11 +4,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 import static com.bluster.discussion.model.dto.DiscussionCreateDto.*;
@@ -19,7 +22,7 @@ import static com.bluster.discussion.model.dto.DiscussionCreateDto.*;
 @NoArgsConstructor
 @JsonTypeName("DiscussionCreate")
 @JsonPropertyOrder({
-    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_TITLE_PROPERTY, POLL_OPTIONS_PROPERTY, TAGS_PROPERTY
+    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_TITLE_PROPERTY, POLL_OPTIONS_PROPERTY, TAGS_PROPERTY, EXPIRATION_POLL_DATE_PROPERTY
 })
 public class DiscussionCreateDto {
 
@@ -32,11 +35,27 @@ public class DiscussionCreateDto {
     public static final String POLL_TITLE_PROPERTY = "pollTitle";
     private String pollTitle;
 
+    public static final String EXPIRATION_POLL_DATE_PROPERTY = "expirationPollDate";
+    private OffsetDateTime expirationPollDate;
+
     public static final String POLL_OPTIONS_PROPERTY = "pollOptions";
     private Set<PollOptionDTO> pollOptions;
 
     public static final String TAGS_PROPERTY = "tags";
     private Set<TagDTO> tags;
+
+    @JsonProperty(EXPIRATION_POLL_DATE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "2023-11-04T02:40:09.604740800+00:00")
+    public OffsetDateTime getExpirationPollDate() {
+        return expirationPollDate;
+    }
+
+    @JsonProperty(EXPIRATION_POLL_DATE_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setExpirationPollDate(String expirationPollDate) {
+        this.expirationPollDate = OffsetDateTime.parse(expirationPollDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+    }
 
     @JsonProperty(DISCUSSION_TITLE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)

@@ -1,6 +1,7 @@
 package com.bluster.discussion.model.dto;
 
 import com.fasterxml.jackson.annotation.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.time.OffsetDateTime;
@@ -49,6 +50,7 @@ public class DiscussionDTO {
 
     @JsonProperty(CREATE_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "2023-11-04T02:40:09.604740800+00:00")
     public OffsetDateTime getCreatedDate() {
         return createdDate;
     }
@@ -68,9 +70,7 @@ public class DiscussionDTO {
     @JsonProperty(CREATE_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedDate(String createdDate) {
-        final String pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSX";
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(pattern);
-        this.createdDate = OffsetDateTime.parse(createdDate, dateTimeFormatter);
+        this.createdDate = OffsetDateTime.parse(createdDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
     }
 
     @JsonProperty(POLL_PROPERTY)
