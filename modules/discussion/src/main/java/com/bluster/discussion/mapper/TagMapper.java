@@ -7,7 +7,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class TagMapper extends ModelMapper {
 
-    public TagData mapFromtTagDTO(TagDTO tagDTO) {
+    public TagData mapFromTagDTO(TagDTO tagDTO) {
         return map(tagDTO, TagData.class);
+    }
+
+    public TagDTO mapFromTagDTO(TagData tagData) {
+        return map(tagData, TagDTO.class);
     }
 }
