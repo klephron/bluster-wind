@@ -6,5 +6,7 @@ public interface PollService {
 
     PollData savePoll(PollData pollData);
 
+    void vote(Long pollId, Long pollOptionId, Long userId);
+
     void finishPollManually(Long pollId);
 }
