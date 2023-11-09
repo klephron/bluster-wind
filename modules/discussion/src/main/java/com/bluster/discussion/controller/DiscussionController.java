@@ -5,7 +5,7 @@ import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.ReactionsDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
-import com.bluster.discussion.service.DiscussionServiceImpl;
+import com.bluster.discussion.service.api.DiscussionService;
 import com.bluster.security.UserDetailsImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin
 public class DiscussionController implements DiscussionApi {
 
-    private final DiscussionServiceImpl discussionService;
+    private final DiscussionService discussionService;
 
     @Override
     public ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDto request) {
@@ -51,6 +51,16 @@ public class DiscussionController implements DiscussionApi {
         Long userId = userDetails.getUser().getId();
 
         return new ResponseEntity<>(discussionService.react(discussionId, userId, reaction), HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<Void> deleteDiscussion(Long discussionId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Long userId = userDetails.getUser().getId();
+
+        discussionService.deleteDiscussion(discussionId, userId);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
 

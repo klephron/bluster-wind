@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
-import static com.bluster.discussion.model.dto.PollOptionDTO.POLL_OPTION_PROPERTY;
+import static com.bluster.discussion.model.dto.PollOptionDTO.*;
 
 @ToString
 @EqualsAndHashCode
@@ -14,9 +14,12 @@ import static com.bluster.discussion.model.dto.PollOptionDTO.POLL_OPTION_PROPERT
 @NoArgsConstructor
 @JsonTypeName("PollOption")
 @JsonPropertyOrder({
-    POLL_OPTION_PROPERTY
+    ID_PROPERTY, POLL_OPTION_PROPERTY
 })
 public class PollOptionDTO {
+
+    public static final String ID_PROPERTY = "id";
+    private Long id;
 
     public static final String POLL_OPTION_PROPERTY = "title";
     private String title;
@@ -31,5 +34,17 @@ public class PollOptionDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    @JsonProperty(ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getId() {
+        return id;
+    }
+
+    @JsonProperty(ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setId(Long id) {
+        this.id = id;
     }
 }

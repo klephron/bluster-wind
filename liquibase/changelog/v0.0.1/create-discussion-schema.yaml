@@ -35,11 +35,11 @@ databaseChangeLog:
                   type: BIGINT
                   constraints:
                     nullable: false
-              - column:
-                  name: poll_id
-                  type: BIGINT
-                  constraints:
-                    nullable: false
+#              - column:
+#                  name: poll_id
+#                  type: BIGINT
+#                  constraints:
+#                    nullable: false
 
         - createTable:
             tableName: poll
@@ -50,6 +50,9 @@ databaseChangeLog:
                   constraints:
                     primaryKey: true
               - column:
+                  name: discussion_id
+                  type: BIGINT
+              - column:
                   name: title
                   type: VARCHAR(255)
               - column:
@@ -58,6 +61,9 @@ databaseChangeLog:
               - column:
                   name: poll_expiration_id
                   type: BIGINT
+              - column:
+                  name: design
+                  type: varchar(50)
 
         - createTable:
             tableName: poll_expiration
@@ -85,11 +91,12 @@ databaseChangeLog:
             constraintName: fk_poll_poll_expiration
 
         - addForeignKeyConstraint:
-            baseTableName: discussion
-            baseColumnNames: poll_id
-            referencedTableName: poll
-            referencedColumnNames: poll_id
-            constraintName: fk_discussion_poll
+            baseTableName: poll
+            baseColumnNames: discussion_id
+            referencedTableName: discussion
+            referencedColumnNames: discussion_id
+            constraintName: fk_poll_discussion
+            onDelete: CASCADE
 
         - createTable:
             tableName: poll_option
@@ -213,7 +220,7 @@ databaseChangeLog:
             referencedTableName: discussion_comment
             referencedColumnNames: disc_comm_id
             constraintName: fk_discussion_comment_parent_comm
-            onDelete: CASCADE
+            onDelete: CASCADE # todo
 
         - createTable:
             tableName: discussion_comment_reaction
@@ -235,7 +242,6 @@ databaseChangeLog:
                   type: VARCHAR(32)
                   constraints:
                     nullable: false
-                    unique: true
 
         - addForeignKeyConstraint:
             baseTableName: discussion_comment_reaction
@@ -273,7 +279,6 @@ databaseChangeLog:
                   type: VARCHAR(32)
                   constraints:
                     nullable: false
-                    unique: true
 
 
         - addForeignKeyConstraint:

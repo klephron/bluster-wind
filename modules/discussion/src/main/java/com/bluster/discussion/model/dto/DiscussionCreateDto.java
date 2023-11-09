@@ -1,5 +1,6 @@
 package com.bluster.discussion.model.dto;
 
+import com.bluster.discussion.model.enums.PollDesignEnum;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -22,7 +23,8 @@ import static com.bluster.discussion.model.dto.DiscussionCreateDto.*;
 @NoArgsConstructor
 @JsonTypeName("DiscussionCreate")
 @JsonPropertyOrder({
-    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_TITLE_PROPERTY, POLL_OPTIONS_PROPERTY, TAGS_PROPERTY, EXPIRATION_POLL_DATE_PROPERTY
+    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_OPTIONS_PROPERTY,
+    POLL_DESIGN_PROPERTY, TAGS_PROPERTY, EXPIRATION_POLL_DATE_PROPERTY
 })
 public class DiscussionCreateDto {
 
@@ -32,14 +34,15 @@ public class DiscussionCreateDto {
     public static final String DISCUSSION_TEXT_PROPERTY = "discussionText";
     private String discussionText;
 
-    public static final String POLL_TITLE_PROPERTY = "pollTitle";
-    private String pollTitle;
 
     public static final String EXPIRATION_POLL_DATE_PROPERTY = "expirationPollDate";
     private OffsetDateTime expirationPollDate;
 
     public static final String POLL_OPTIONS_PROPERTY = "pollOptions";
     private Set<PollOptionDTO> pollOptions;
+
+    public static final String POLL_DESIGN_PROPERTY = "pollDesign";
+    private PollDesignEnum pollDesign;
 
     public static final String TAGS_PROPERTY = "tags";
     private Set<TagDTO> tags;
@@ -69,12 +72,6 @@ public class DiscussionCreateDto {
         return discussionText;
     }
 
-    @JsonProperty(POLL_TITLE_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public String getPollTitle() {
-        return pollTitle;
-    }
-
     @JsonProperty(POLL_OPTIONS_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Set<PollOptionDTO> getPollOptions() {
@@ -99,12 +96,6 @@ public class DiscussionCreateDto {
         this.discussionText = discussionText;
     }
 
-    @JsonProperty(POLL_TITLE_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setPollTitle(String pollTitle) {
-        this.pollTitle = pollTitle;
-    }
-
     @JsonProperty(POLL_OPTIONS_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPollOptions(Set<PollOptionDTO> pollOptions) {
@@ -115,5 +106,18 @@ public class DiscussionCreateDto {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTags(Set<TagDTO> tags) {
         this.tags = tags;
+    }
+
+    @JsonProperty(POLL_DESIGN_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "BLACK")
+    public PollDesignEnum getPollDesign() {
+        return pollDesign;
+    }
+
+    @JsonProperty(POLL_DESIGN_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setPollDesign(PollDesignEnum pollDesign) {
+        this.pollDesign = pollDesign;
     }
 }

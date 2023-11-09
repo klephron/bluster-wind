@@ -5,14 +5,18 @@ import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.ReactionsDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.data.domain.Page;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/api/v1/discussion")
@@ -64,4 +68,37 @@ public interface DiscussionApi {
     )
     @PostMapping("/react/{discussionId}")
     ResponseEntity<ReactionsDTO> react(@PathVariable Long discussionId, @RequestParam ReactionEnum reaction);
+
+    @Operation(
+        summary = "Метод для удаления дискуссии",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Дискуссия удалена успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Дискуссия не найдена",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            ),
+            @ApiResponse(
+                responseCode = "403",
+                description = "Нет доступа к дискуссии",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @DeleteMapping("/{discussionId}")
+    ResponseEntity<Void> deleteDiscussion(@PathVariable Long discussionId);
 }

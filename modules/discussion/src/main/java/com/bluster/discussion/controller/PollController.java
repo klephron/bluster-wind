@@ -1,6 +1,7 @@
 package com.bluster.discussion.controller;
 
 import com.bluster.discussion.controller.api.PollApi;
+import com.bluster.discussion.model.dto.PollDTO;
 import com.bluster.discussion.service.api.PollService;
 import com.bluster.security.UserDetailsImpl;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
@@ -26,5 +26,14 @@ public class PollController implements PollApi {
         Long userId = userDetails.getUser().getId();
         pollService.vote(pollId, pollOptionId, userId);
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<PollDTO> deleteOption(Long pollId, Long pollOptionId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Long userId = userDetails.getUser().getId();
+        return new ResponseEntity<>(pollService.deleteOption(pollId, pollOptionId, userId), HttpStatus.OK);
     }
 }

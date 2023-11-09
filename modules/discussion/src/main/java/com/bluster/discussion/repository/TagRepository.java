@@ -8,4 +8,7 @@ import org.springframework.stereotype.Repository;
 public interface TagRepository extends JpaRepository<TagData, Long> {
 
   TagData findByTitle(String title);
+
+  boolean existsByTitle(String title);
+
 }

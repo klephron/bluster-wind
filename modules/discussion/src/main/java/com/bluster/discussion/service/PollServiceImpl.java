@@ -1,12 +1,17 @@
 package com.bluster.discussion.service;
 
+import com.bluster.discussion.exception.NoAccessException;
+import com.bluster.discussion.exception.PollNotFoundException;
+import com.bluster.discussion.mapper.PollMapper;
 import com.bluster.discussion.model.PollData;
 import com.bluster.discussion.model.PollExpirationData;
 import com.bluster.discussion.model.PollOptionData;
+import com.bluster.discussion.model.dto.PollDTO;
 import com.bluster.discussion.model.enums.CauseType;
 import com.bluster.discussion.repository.PollExpirationRepository;
 import com.bluster.discussion.repository.PollOptionRepository;
 import com.bluster.discussion.repository.PollRepository;
+import com.bluster.discussion.service.api.AccessValidatorService;
 import com.bluster.discussion.service.api.PollService;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
@@ -27,6 +32,8 @@ public class PollServiceImpl implements PollService {
     private final PollExpirationRepository pollExpirationRepository;
     private final UserRepository userRepository;
     private final PollOptionRepository pollOptionRepository;
+    private final AccessValidatorService accessValidatorService;
+    private final PollMapper pollMapper;
 
 
     @Override
@@ -40,7 +47,7 @@ public class PollServiceImpl implements PollService {
     @Transactional
     public void vote(Long pollId, Long pollOptionId, Long userId) {
         PollData poll = pollRepository.findById(pollId)
-            .orElseThrow(() -> new EntityNotFoundException("Poll not found"));;
+            .orElseThrow(() -> new EntityNotFoundException("Poll not found"));
         PollOptionData pollOption = pollOptionRepository.findById(pollOptionId)
             .orElseThrow(() -> new EntityNotFoundException("Poll Option not found"));
 
@@ -69,4 +76,21 @@ public class PollServiceImpl implements PollService {
         pollRepository.save(poll);
 
     }
+
+    @Override
+    @Transactional
+    public PollDTO deleteOption(Long pollId, Long pollOptionId, Long userId) {
+
+        if(!accessValidatorService.checkAccessToPoll(pollId, userId)) {
+            throw new NoAccessException();
+        }
+
+        pollOptionRepository.deleteById(pollOptionId);
+
+        PollData pollData = pollRepository.findById(pollId)
+            .orElseThrow(() -> new PollNotFoundException(pollId));
+
+        return pollMapper.mapFromPollData(pollData);
+    }
+
 }

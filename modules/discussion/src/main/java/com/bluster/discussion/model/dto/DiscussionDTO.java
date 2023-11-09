@@ -17,9 +17,12 @@ import static com.bluster.discussion.model.dto.DiscussionDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Discussion")
 @JsonPropertyOrder({
-    TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, POLL_PROPERTY, TAGS_PROPERTY
+    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, POLL_PROPERTY, TAGS_PROPERTY
 })
 public class DiscussionDTO {
+
+    public static final String ID_PROPERTY = "id";
+    private Long id;
 
     public static final String TITLE_PROPERTY = "title";
     private String title;
@@ -35,6 +38,12 @@ public class DiscussionDTO {
 
     public static final String TAGS_PROPERTY = "tags";
     private Set<TagDTO> tags;
+
+    @JsonProperty(ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getId() {
+        return id;
+    }
 
     @JsonProperty(TITLE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -53,6 +62,12 @@ public class DiscussionDTO {
     @Schema(example = "2023-11-04T02:40:09.604740800+00:00")
     public OffsetDateTime getCreatedDate() {
         return createdDate;
+    }
+
+    @JsonProperty(ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setId(Long id) {
+        this.id = id;
     }
 
     @JsonProperty(TITLE_PROPERTY)

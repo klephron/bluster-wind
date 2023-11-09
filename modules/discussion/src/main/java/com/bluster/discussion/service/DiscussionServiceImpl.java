@@ -1,6 +1,7 @@
 package com.bluster.discussion.service;
 
 import com.bluster.discussion.exception.DiscussionNotFoundException;
+import com.bluster.discussion.exception.NoAccessException;
 import com.bluster.discussion.mapper.DiscussionMapper;
 import com.bluster.discussion.mapper.PollOptionMapper;
 import com.bluster.discussion.model.DiscussionData;
@@ -40,15 +41,33 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final UserRepository userRepository;
     private final ReactionService reactionService;
     private final ReactionCacheService reactionCacheService;
+    private final AccessValidatorService accessValidatorService;
 
     @Override
     @Transactional
     public void createDiscussionWithPoll(Long userId, DiscussionCreateDto data) {
 
+        UserData user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
+
+        DiscussionData discussionData = DiscussionData.builder()
+            .title(data.getDiscussionTitle())
+            .text(data.getDiscussionText())
+            .user(user)
+            .tags(new HashSet<>())
+            .build();
+
+        assert discussionData.getTags() != null;
+        discussionData.getTags().addAll(data.getTags().stream()
+            .map(tagService::findByTitle)
+            .toList());
+        DiscussionData savedDiscussion = discussionRepository.save(discussionData);
+
         PollData pollData = PollData.builder()
-            .title(data.getPollTitle())
+            .title(discussionData.getTitle())
+            .discussion(savedDiscussion)
             .pollOption(new HashSet<>())
             .expirationDate(data.getExpirationPollDate())
+            .design(data.getPollDesign())
             .build();
 
         pollData = pollService.savePoll(pollData);
@@ -60,24 +79,7 @@ public class DiscussionServiceImpl implements DiscussionService {
             pollData.getPollOption().add(pollOption);
         }
 
-        UserData user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
-
-
-        DiscussionData discussionData = DiscussionData.builder()
-            .title(data.getDiscussionTitle())
-            .text(data.getDiscussionText())
-            .poll(pollData)
-            .user(user)
-            .tags(new HashSet<>())
-            .build();
-
-        assert discussionData.getTags() != null;
-        discussionData.getTags().addAll(data.getTags().stream()
-            .map(tagService::findByTitle)
-            .toList());
-        DiscussionData savedDiscussion = discussionRepository.save(discussionData);
         reactionCacheService.createCounters(ReactableEnum.DISCUSSION, savedDiscussion.getId());
-
     }
 
     @Override
@@ -110,5 +112,19 @@ public class DiscussionServiceImpl implements DiscussionService {
             .build();
 
         return reactionService.reactDiscussion(reactionData);
+    }
+
+    @Override
+    @Transactional
+    public void deleteDiscussion(Long discussionId, Long userId) {
+        if(!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
+            throw new DiscussionNotFoundException(discussionId);
+        }
+
+        if(!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+            throw new NoAccessException();
+        }
+
+        discussionRepository.deleteById(discussionId);
     }
 }

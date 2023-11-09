@@ -10,4 +10,6 @@ public interface TagService {
     TagData findByTitle(TagDTO title);
 
     List<TagDTO> findAllTags();
+
+    void deleteTag(Long discussionId, TagDTO tag, Long userId);
 }

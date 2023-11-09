@@ -17,4 +17,6 @@ public interface DiscussionService {
 
     ReactionsDTO react(Long discussionId, Long userId, ReactionEnum reaction);
 
+    void deleteDiscussion(Long discussionId, Long userId);
+
 }

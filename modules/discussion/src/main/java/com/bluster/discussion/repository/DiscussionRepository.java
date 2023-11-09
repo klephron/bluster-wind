@@ -19,4 +19,6 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
 
     @Query("SELECT d.user FROM DiscussionData d WHERE d = :discussionData")
     UserData findUserByDiscussion(@Param("discussionData") DiscussionData discussionData);
+
+    boolean existsByIdAndUserId(Long discussionId, Long userId);
 }

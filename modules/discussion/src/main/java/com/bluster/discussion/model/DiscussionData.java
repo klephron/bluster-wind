@@ -44,8 +44,7 @@ public class DiscussionData {
     @JoinColumn(name = "user_id")
     private UserData user;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "poll_id")
+    @OneToOne(mappedBy = "discussion", fetch = FetchType.LAZY)
     private PollData poll;
 
     @ManyToMany
