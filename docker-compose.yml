@@ -38,7 +38,7 @@ services:
       - 'redis-data:/data'
 
   mongo:
-    image: 'mongo:7.0-rc'
+    image: 'mongo:7.0'
     restart: 'unless-stopped'
     ports:
       - '${BL_SERVER_MONGO_PORT}:27017'
