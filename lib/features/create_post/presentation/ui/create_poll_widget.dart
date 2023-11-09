@@ -1,31 +1,18 @@
+import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CreatePollWidget extends StatefulWidget {
-
-
-  const CreatePollWidget({super.key});
+  final CreatePostViewModel viewModel;
+  const CreatePollWidget({super.key, required this.viewModel});
 
   @override
   State<CreatePollWidget> createState() => _CreatePollWidgetState();
 }
 
 class _CreatePollWidgetState extends State<CreatePollWidget> {
-  List<String> answerFields = ['', ''];
-
-  void addAnswerField() {
-    setState(() {
-      answerFields.add('');
-    });
-  }
-
-  void removeAnswerField() {
-    setState(() {
-      answerFields.removeLast();
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,17 +24,18 @@ class _CreatePollWidgetState extends State<CreatePollWidget> {
       ),
       margin: const EdgeInsets.only(top: Dimen.paddingVertical8),
       decoration: BoxDecoration(
-        border: Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
+        border: Border.all(width: Dimen.borderWidth, color: widget.viewModel.screenColor),
         borderRadius: BorderRadius.circular(Dimen.radius10),
       ),
       child: ListView(
+        physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         children: [
-          for (int i = 0; i < answerFields.length; i++)
+          for (int i = 0; i < widget.viewModel.pollOptions.length; i++)
             Container(
               margin: const EdgeInsets.only(top: Dimen.paddingVertical8),
               decoration: BoxDecoration(
-                border: Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
+                border: Border.all(width: Dimen.borderWidth, color: widget.viewModel.screenColor),
                 borderRadius: BorderRadius.circular(Dimen.radius5),
               ),
               child: Row(
@@ -66,16 +54,21 @@ class _CreatePollWidgetState extends State<CreatePollWidget> {
                       ),
                       maxLines: null,
                       onChanged: (value) {
-                        answerFields[i] = value;
+                        setState(() {
+                          widget.viewModel.pollOptions[i].title = value;
+                          widget.viewModel.checkFields();
+                        });
                       },
                     ),
                   ),
-                  if (i == answerFields.length - 1 && answerFields.length > 2)
+                  if (i == widget.viewModel.pollOptions.length - 1 && widget.viewModel.pollOptions.length > 2)
                     IconButton(
                       icon:
                           SvgPicture.asset("assets/close_icon.svg"),
                       onPressed: () {
-                        removeAnswerField();
+                        setState(() {
+                          widget.viewModel.removeAnswerField();
+                        });
                       },
                     ),
                 ],
@@ -90,7 +83,11 @@ class _CreatePollWidgetState extends State<CreatePollWidget> {
                 width: 29.0,
                 height: 26.0,
                 child: ElevatedButton(
-                  onPressed: addAnswerField,
+                  onPressed: () {
+                    setState(() {
+                      widget.viewModel.addAnswerField();
+                    });
+                  },//addAnswerField,
                   style: ButtonStyle(
                       elevation: MaterialStateProperty.all(0),
                       backgroundColor:
@@ -104,7 +101,7 @@ class _CreatePollWidgetState extends State<CreatePollWidget> {
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

@@ -1,7 +1,7 @@
-import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
+import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
-import 'package:bluster_mobile/features/registration/presentation/ui/registration_page.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -15,7 +15,9 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         fontFamily: 'Evolventa'
       ),
-      home: const AuthorizationPage(),
+      home: ChangeNotifierProvider(
+        create: (_) => CreatePostViewModel(),
+        child: const CreatePostScreen())
     );
   }
 }

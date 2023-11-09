@@ -1,19 +1,20 @@
+import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
-import 'package:bluster_mobile/features/create_post/presentation/resources/strings/strings.dart';
+import 'package:bluster_mobile/features/create_post/presentation/resources/strings.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 
 
 class PollStyleWidget extends StatefulWidget {
-  const PollStyleWidget({super.key});
+  final CreatePostViewModel viewModel;
+  const PollStyleWidget({super.key, required this.viewModel});
 
   @override
   State<PollStyleWidget> createState() => _PollStyleWidgetState();
 }
 
 class _PollStyleWidgetState extends State<PollStyleWidget> {
-  int selectedElement = -1;
 
   @override
   Widget build(BuildContext context) {
@@ -24,32 +25,32 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Wrap(
-                spacing: 13.0,
+                spacing: Dimen.paddingHorizontal13,
                 children: [
                   PollStyleElement(
                     index: 0,
-                    isSelected: selectedElement == 0,
+                    isSelected: widget.viewModel.selectedPollStyle == 0,
                     onSelect: selectElement,
                     color: Colors.black,
-                    text: Strings.standart,
+                    text: CreatePostStrings.standart,
                     iconPath:
                         "assets/poll_style_icon_1.png",
                   ),
                   PollStyleElement(
                     index: 1,
-                    isSelected: selectedElement == 1,
+                    isSelected: widget.viewModel.selectedPollStyle == 1,
                     onSelect: selectElement,
                     color: AppColors.moodGreen,
-                    text: Strings.closerToNature,
+                    text: CreatePostStrings.closerToNature,
                     iconPath:
                         "assets/poll_style_icon_2.png",
                   ),
                   PollStyleElement(
                     index: 2,
-                    isSelected: selectedElement == 2,
+                    isSelected: widget.viewModel.selectedPollStyle == 2,
                     onSelect: selectElement,
                     color: AppColors.moodYellow,
-                    text: Strings.sunnyMorning,
+                    text: CreatePostStrings.sunnyMorning,
                     iconPath:
                         "assets/poll_style_icon_3.png",
                   ),
@@ -66,28 +67,28 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                 children: [
                   PollStyleElement(
                     index: 3,
-                    isSelected: selectedElement == 3,
+                    isSelected: widget.viewModel.selectedPollStyle == 3,
                     onSelect: selectElement,
                     color: AppColors.moodPink,
-                    text: Strings.gentleSakura,
+                    text: CreatePostStrings.gentleSakura,
                     iconPath:
                         "assets/poll_style_icon_4.png",
                   ),
                   PollStyleElement(
                     index: 4,
-                    isSelected: selectedElement == 4,
+                    isSelected: widget.viewModel.selectedPollStyle == 4,
                     onSelect: selectElement,
                     color: AppColors.moodBlue,
-                    text: Strings.cozyWinter,
+                    text: CreatePostStrings.cozyWinter,
                     iconPath:
                         "assets/poll_style_icon_5.png",
                   ),
                   PollStyleElement(
                     index: 5,
-                    isSelected: selectedElement == 5,
+                    isSelected: widget.viewModel.selectedPollStyle == 5,
                     onSelect: selectElement,
                     color: AppColors.moodRed,
-                    text: Strings.combatReadiness,
+                    text: CreatePostStrings.combatReadiness,
                     iconPath:
                         "assets/poll_style_icon_6.png",
                   ),
@@ -101,13 +102,9 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
   }
 
   void selectElement(int index) {
-    setState(() {
-      if (selectedElement == index) {
-        selectedElement = -1;
-      } else {
-        selectedElement = index;
+      if (widget.viewModel.selectedPollStyle != index ) {
+        widget.viewModel.selectedPollStyle = index;
       }
-    });
   }
 }
 
