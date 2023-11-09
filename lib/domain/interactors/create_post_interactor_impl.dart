@@ -7,7 +7,7 @@ import 'package:chopper/chopper.dart';
 class CreatePostInteractorImpl implements CreatePostInteractor{
 
   @override
-  Future<Response> createPost(CreatePostEntity entity) {
-    return CreatePostRepositoryImpl().createPost(entity);
+  Future<Response> createPost(CreatePostEntity entity) async {
+    return await CreatePostRepositoryImpl().createPost(entity);
   }
 }

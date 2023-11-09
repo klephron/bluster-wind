@@ -10,9 +10,12 @@ final Map<Type, JsonFactory> factories = {
 };
 
 final chopperClient = ChopperClient(
-  baseUrl: Uri.parse(/*TODO: add server link*/ ""),
+  baseUrl: Uri.parse(/*TODO: add server link*/ "https:/google.com"),
   services: [],
   converter: JsonDataConverter(factories),
-  interceptors: [],
+  interceptors: [
+    const HeadersInterceptor({'Bearer' : /*TODO*/" token"}),
+    HttpLoggingInterceptor()
+  ],
   errorConverter: NetworkErrorConverter(),
 );

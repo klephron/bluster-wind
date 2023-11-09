@@ -52,7 +52,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
               ),
               onPressed: viewModel.isButtonEnabled
                   ? () {
-                      //TODO
+                      viewModel.createPost();
                     }
                   : null,
               child: Text(
@@ -159,14 +159,13 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     border: InputBorder.none,
                   ),
                   onChanged: (value) {
-                    /*if ((viewModel.hashtags.isEmpty && value.isNotEmpty) ||
+                    if ((viewModel.hashtags.isEmpty && value.isNotEmpty) ||
                         (viewModel.hashtags.isNotEmpty && value.isEmpty)) {
-                      viewModel.hashtags[0] = value;
+                      viewModel.hashtags = value;
                       viewModel.checkFields();
                     } else {
-                      viewModel.hashtags[0] = value;
+                      viewModel.hashtags = value;
                     }
-                    //viewModel.checkFields();*/
                   },
                 ),
               ),

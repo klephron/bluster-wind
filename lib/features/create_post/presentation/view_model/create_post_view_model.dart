@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 
 class CreatePostViewModel extends ChangeNotifier{
 
-  bool _allFieldsFilled = false;
+  bool _allPollOptionsFilled = false;
   bool _styleSelected = false;
   bool _hashtagsFilled = false;
   bool _headerFilled = false;
@@ -13,11 +13,14 @@ class CreatePostViewModel extends ChangeNotifier{
 
   bool isButtonEnabled = false;
 
-  final List<String> answerFields = ["", ""];
   int _selectedPollStyle = -1;
   String discussionTitle = "";
   String discussionText = "";
-  final List<String> hashtags = [];
+  String hashtags = "";
+  List<PollOptions> pollOptions = [
+    PollOptions(title: ""),
+    PollOptions(title: "")
+  ];
 
   set selectedPollStyle(index) {
     _selectedPollStyle = index;
@@ -30,24 +33,23 @@ class CreatePostViewModel extends ChangeNotifier{
   }
 
   void addAnswerField() {
-    answerFields.add('');
+    pollOptions.add( PollOptions(title: ''));
     checkFields();
   }
 
   void removeAnswerField() {
-    answerFields.removeLast();
+    pollOptions.removeLast();
     checkFields();
   }
 
   void checkFields(){
-    _allFieldsFilled = answerFields.every((field) => field.isNotEmpty);
+    _allPollOptionsFilled = pollOptions.every((field) => field.title.isNotEmpty);
     _styleSelected = _selectedPollStyle != -1;
-    _hashtagsFilled = hashtags.length >= 3;
+    _hashtagsFilled = hashtags.isNotEmpty;
     _headerFilled = discussionTitle.isNotEmpty;
     _descriptionFilled = discussionText.isNotEmpty;
 
-    isButtonEnabled = _allFieldsFilled && _styleSelected && _headerFilled;
-    print("allFieldsFilled $hashtags styleSelected $_styleSelected answerFields $answerFields isButtonEnabled $isButtonEnabled _postHeader $discussionTitle");
+    isButtonEnabled = _allPollOptionsFilled && _styleSelected && _hashtagsFilled && _headerFilled && _descriptionFilled;
     notifyListeners();
   }
 
@@ -71,23 +73,24 @@ class CreatePostViewModel extends ChangeNotifier{
     }
   }
 
-  //TODO временно так
-  List<PollOptions> pollOptions = [
-    const PollOptions(title: 'Option 1'),
-    const PollOptions(title: 'Option 2'),
-    // Add more options as needed
-  ];
+  List<PollTags> _convertStringToPollTags(String tags) {
+    final List<String> words = tags.split(' ');
+    final List<PollTags> pollTagsList = [];
 
-  //TODO временно так
-  List<PollTags> tags = [
-    PollTags(title: 'Tag 1'),
-    PollTags(title: 'Tag 2'),
-    // Add more tags as needed
-  ];
+    for (final word in words) {
+      if (word.isNotEmpty && !word.startsWith('#')) {
+        pollTagsList.add(PollTags(title: '#$word'));
+      } else if (word.startsWith('#')) {
+        pollTagsList.add(PollTags(title: word));
+      }
+    }
+    return pollTagsList;
+  }
 
-  //TODO временно так
-  Future<void> createPost() async{
-    final response = CreatePostInteractorImpl().createPost(
+  Future<void> createPost() async {
+    final tags = _convertStringToPollTags(hashtags);
+
+    final response = await CreatePostInteractorImpl().createPost(
       CreatePostEntity(
           discussionTitle: discussionTitle,
           discussionText: discussionText,
@@ -95,5 +98,6 @@ class CreatePostViewModel extends ChangeNotifier{
           pollOptions: pollOptions,
           tags: tags)
     );
+
   }
 }

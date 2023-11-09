@@ -31,7 +31,7 @@ class _CreatePollWidgetState extends State<CreatePollWidget> {
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         children: [
-          for (int i = 0; i < widget.viewModel.answerFields.length; i++)
+          for (int i = 0; i < widget.viewModel.pollOptions.length; i++)
             Container(
               margin: const EdgeInsets.only(top: Dimen.paddingVertical8),
               decoration: BoxDecoration(
@@ -55,13 +55,13 @@ class _CreatePollWidgetState extends State<CreatePollWidget> {
                       maxLines: null,
                       onChanged: (value) {
                         setState(() {
-                          widget.viewModel.answerFields[i] = value;
+                          widget.viewModel.pollOptions[i].title = value;
                           widget.viewModel.checkFields();
                         });
                       },
                     ),
                   ),
-                  if (i == widget.viewModel.answerFields.length - 1 && widget.viewModel.answerFields.length > 2)
+                  if (i == widget.viewModel.pollOptions.length - 1 && widget.viewModel.pollOptions.length > 2)
                     IconButton(
                       icon:
                           SvgPicture.asset("assets/close_icon.svg"),
