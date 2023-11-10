@@ -61,6 +61,19 @@ services:
       ME_CONFIG_MONGODB_ADMINPASSWORD: ${BL_SERVER_MONGO_PASSWORD}
       ME_CONFIG_MONGODB_URL: 'mongodb://${BL_SERVER_MONGO_USERNAME}:${BL_SERVER_MONGO_PASSWORD}@mongo:27017/'
 
+  bluster-app:
+    profiles: ["app-maven"]
+    build:
+      context: .
+      dockerfile: app-maven.dockerfile
+      target: runner
+    restart: always
+    env_file: .env
+    environment:
+      BL_SERVER_HOST: postgres
+    ports:
+      - "${BL_SERVER_PORT}:${BL_SERVER_PORT}"
+
 volumes:
   postgres-data:
   redis-data:
