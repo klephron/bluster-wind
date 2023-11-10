@@ -1,0 +1,7 @@
+FROM 'postgres:16.0-alpine'
+
+COPY postgresql/entrypoint /docker-entrypoint-initdb.d/
+
+RUN for f in /docker-entrypoint-initdb.d/*; do dos2unix $f; done
+
+CMD ["postgres"]

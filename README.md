@@ -36,25 +36,31 @@ export BL_SERVER_MONGO_EXPRESS_PORT=8081
 
 Start `docker-compose.yml`:
 
-```bash
-docker compose up [-d]
 ```
+docker compose -f docker-compose-{build|local}.yml -f docker-compose.yml [--profile debug] up [-d]
+```
+
+* use `docker-compose-build.yml` when using built image with scripts inside
+* use `docker-compose-local.yml` when want to mount scripts to image
+* use `--profile debug` to start `mongo-express` and `pgadmin`
 
 > Connection to running postgres container could be done with `docker exec -it <container_id> bash`
 
 Watch logs:
 
-```bash
-docker compose logs --follow [service]
+```
+docker compose -f docker-compose-{build|local}.yml -f docker-compose.yml [--profile debug] logs --follow *{service}
 ```
 
 Stop everything:
 
 ```bash
-docker compose down
+docker compose -f docker-compose-{build|local}.yml -f docker-compose.yml [--profile debug] down [--volumes]
 ```
 
-Check:
+* use `--volumes` to remove persisted data
+
+Debug:
 
 * Pgadmin: [`http://localhost:5050`](http://localhost:5050)
 * Mongo Express: [`http://localhost:8081`](http://localhost:8081)

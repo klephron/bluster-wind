@@ -1,0 +1,14 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: postgresql/dockerfile
+    restart: 'unless-stopped'
+    ports:
+      - '${BL_SERVER_POSTGRES_PORT}:5432'
+    environment:
+      POSTGRES_USER: '${BL_SERVER_POSTGRES_USERNAME}'
+      POSTGRES_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
+      POSTGRES_DATABASE: '${BL_SERVER_POSTGRES_DATABASE}'
+    volumes:
+      - 'postgres-data:/var/lib/postgresql/data'
