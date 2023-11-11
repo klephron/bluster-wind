@@ -1,15 +1,16 @@
 package com.bluster.discussion.service.api;
 
-import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.model.dto.TagDTO;
 
 import java.util.List;
 
 public interface TagService {
 
-    TagData findByTitle(TagDTO title);
+    TagDTO findByTitle(String title);
 
-    List<TagDTO> findAllTags();
+    List<TagDTO> getAllTags();
 
-    void deleteTag(Long discussionId, TagDTO tag, Long userId);
+    void createTag(TagDTO tag);
+
+    void deleteTag(String title);
 }

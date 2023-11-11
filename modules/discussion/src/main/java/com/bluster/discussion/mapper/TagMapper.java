@@ -11,7 +11,7 @@ public class TagMapper extends ModelMapper {
         return map(tagDTO, TagData.class);
     }
 
-    public TagDTO mapFromTagDTO(TagData tagData) {
+    public TagDTO mapFromTagData(TagData tagData) {
         return map(tagData, TagDTO.class);
     }
 }

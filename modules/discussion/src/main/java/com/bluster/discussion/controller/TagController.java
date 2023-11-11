@@ -3,8 +3,7 @@ package com.bluster.discussion.controller;
 import com.bluster.discussion.controller.api.TagApi;
 import com.bluster.discussion.model.dto.TagDTO;
 import com.bluster.discussion.service.api.TagService;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import com.bluster.security.UserDetailsImpl;
@@ -23,16 +22,17 @@ public class TagController implements TagApi {
 
     @Override
     public List<TagDTO> getAllTags() {
-        return tagService.findAllTags();
+        return tagService.getAllTags();
     }
 
-    @Override
-    public ResponseEntity<Void> deleteTag(Long discussionId, TagDTO tag) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
-        tagService.deleteTag(discussionId, tag, userId);
-        return new ResponseEntity<>(HttpStatus.OK);
+    @GetMapping("/{title}")
+    public TagDTO findByTitle(@PathVariable String title) {
+        return tagService.findByTitle(title);
     }
+
+    @PostMapping("/create")
+    public void createTag(@RequestBody TagDTO tagDTO) {
+        tagService.createTag(tagDTO);
+    }
+
 }

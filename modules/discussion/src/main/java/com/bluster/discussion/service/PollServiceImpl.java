@@ -1,6 +1,7 @@
 package com.bluster.discussion.service;
 
 import com.bluster.discussion.exception.NoAccessException;
+import com.bluster.discussion.exception.PollAlreadyExpiredException;
 import com.bluster.discussion.exception.PollNotFoundException;
 import com.bluster.discussion.mapper.PollMapper;
 import com.bluster.discussion.model.PollData;
@@ -21,7 +22,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
-
 
 
 @Service
@@ -65,7 +65,7 @@ public class PollServiceImpl implements PollService {
     public void finishPollManually(Long pollId) {
         PollData poll = pollRepository.findById(pollId).orElseThrow(EntityNotFoundException::new);
         if (poll.getPollExpiration() != null) {
-            //throw new PollAlreadyExpiredException(pollId);
+            throw new PollAlreadyExpiredException(pollId);
         }
         PollExpirationData pollExpiration = PollExpirationData.builder()
             .cause(CauseType.MANUAL)
@@ -81,7 +81,7 @@ public class PollServiceImpl implements PollService {
     @Transactional
     public PollDTO deleteOption(Long pollId, Long pollOptionId, Long userId) {
 
-        if(!accessValidatorService.checkAccessToPoll(pollId, userId)) {
+        if (!accessValidatorService.checkAccessToPoll(pollId, userId)) {
             throw new NoAccessException();
         }
 

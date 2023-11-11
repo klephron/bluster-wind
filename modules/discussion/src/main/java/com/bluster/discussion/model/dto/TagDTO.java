@@ -6,17 +6,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
+import java.io.Serializable;
+
 import static com.bluster.discussion.model.dto.TagDTO.TITLE_PROPERTY;
 
 @ToString
 @EqualsAndHashCode
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonTypeName("Tag")
 @JsonPropertyOrder({
     TITLE_PROPERTY
 })
-public class TagDTO {
+public class TagDTO implements Serializable {
 
     public static final String TITLE_PROPERTY = "title";
     private String title;

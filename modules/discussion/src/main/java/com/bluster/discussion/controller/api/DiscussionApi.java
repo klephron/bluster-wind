@@ -3,6 +3,7 @@ package com.bluster.discussion.controller.api;
 import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.ReactionsDTO;
+import com.bluster.discussion.model.dto.TagDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -101,4 +102,37 @@ public interface DiscussionApi {
     )
     @DeleteMapping("/{discussionId}")
     ResponseEntity<Void> deleteDiscussion(@PathVariable Long discussionId);
+
+    @Operation(
+        summary = "Метод для удаления тэга",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Тэг удален успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Тэг/дискуссия не найдены",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            ),
+            @ApiResponse(
+                responseCode = "403",
+                description = "Нет доступа к дискуссии",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @DeleteMapping("/tags/{discussionId}")
+    ResponseEntity<Void> deleteTag(@PathVariable Long discussionId, @RequestBody TagDTO tag);
 }

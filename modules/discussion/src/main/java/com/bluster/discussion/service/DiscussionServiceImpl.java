@@ -2,20 +2,20 @@ package com.bluster.discussion.service;
 
 import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.discussion.exception.NoAccessException;
+import com.bluster.discussion.exception.TagNotFoundException;
 import com.bluster.discussion.mapper.DiscussionMapper;
 import com.bluster.discussion.mapper.PollOptionMapper;
+import com.bluster.discussion.mapper.TagMapper;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.model.PollData;
 import com.bluster.discussion.model.PollOptionData;
 import com.bluster.discussion.model.ReactionData;
-import com.bluster.discussion.model.dto.DiscussionCreateDto;
-import com.bluster.discussion.model.dto.DiscussionDTO;
-import com.bluster.discussion.model.dto.PollOptionDTO;
-import com.bluster.discussion.model.dto.ReactionsDTO;
+import com.bluster.discussion.model.dto.*;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.repository.PollOptionRepository;
+import com.bluster.discussion.repository.TagRepository;
 import com.bluster.discussion.service.api.*;
 import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.UserData;
@@ -33,11 +33,13 @@ import java.util.HashSet;
 public class DiscussionServiceImpl implements DiscussionService {
 
     private final DiscussionRepository discussionRepository;
+    private final TagRepository tagRepository;
     private final PollService pollService;
     private final TagService tagService;
     private final PollOptionRepository pollOptionRepository;
     private final PollOptionMapper pollOptionMapper;
     private final DiscussionMapper discussionMapper;
+    private final TagMapper tagMapper;
     private final UserRepository userRepository;
     private final ReactionService reactionService;
     private final ReactionCacheService reactionCacheService;
@@ -56,9 +58,8 @@ public class DiscussionServiceImpl implements DiscussionService {
             .tags(new HashSet<>())
             .build();
 
-        assert discussionData.getTags() != null;
         discussionData.getTags().addAll(data.getTags().stream()
-            .map(tagService::findByTitle)
+            .map(tag -> tagMapper.mapFromTagDTO(tagService.findByTitle(tag.getTitle())))
             .toList());
         DiscussionData savedDiscussion = discussionRepository.save(discussionData);
 
@@ -117,14 +118,37 @@ public class DiscussionServiceImpl implements DiscussionService {
     @Override
     @Transactional
     public void deleteDiscussion(Long discussionId, Long userId) {
-        if(!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
+        if (!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
             throw new DiscussionNotFoundException(discussionId);
         }
 
-        if(!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+        if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
             throw new NoAccessException();
         }
 
         discussionRepository.deleteById(discussionId);
+    }
+
+    @Override
+    @Transactional
+    public void deleteTag(Long discussionId, TagDTO tag, Long userId) {
+        DiscussionData discussion = discussionRepository.findById(discussionId)
+            .orElseThrow(() -> new DiscussionNotFoundException(discussionId));
+
+        if (!tagRepository.existsByTitle(tag.getTitle())) {
+            throw new TagNotFoundException(tag.getTitle());
+        }
+
+        if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+            throw new NoAccessException();
+        }
+
+        discussion.getTags().remove(
+            tagRepository.findByTitle(tag.getTitle()).orElseThrow(
+                () -> new TagNotFoundException(tag.getTitle())
+            )
+        );
+
+        discussionRepository.save(discussion);
     }
 }

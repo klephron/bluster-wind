@@ -35,36 +35,4 @@ public interface TagApi {
     )
     List<TagDTO> getAllTags();
 
-    @Operation(
-        summary = "Метод для удаления тэга",
-        operationId = "",
-        responses = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "Тэг удален успешно"
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "Тэг/дискуссия не найдены",
-                content = {
-                    @Content(
-                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                        schema = @Schema(implementation = ErrorResponse.class)
-                    )
-                }
-            ),
-            @ApiResponse(
-                responseCode = "403",
-                description = "Нет доступа к дискуссии",
-                content = {
-                    @Content(
-                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                        schema = @Schema(implementation = ErrorResponse.class)
-                    )
-                }
-            )
-        }
-    )
-    @DeleteMapping("/{discussionId}")
-    ResponseEntity<Void> deleteTag(@PathVariable Long discussionId, @RequestBody TagDTO tag);
 }

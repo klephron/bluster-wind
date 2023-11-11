@@ -4,6 +4,7 @@ import com.bluster.discussion.controller.api.DiscussionApi;
 import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.ReactionsDTO;
+import com.bluster.discussion.model.dto.TagDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.service.api.DiscussionService;
 import com.bluster.security.UserDetailsImpl;
@@ -63,5 +64,14 @@ public class DiscussionController implements DiscussionApi {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @Override
+    public ResponseEntity<Void> deleteTag(Long discussionId, TagDTO tag) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Long userId = userDetails.getUser().getId();
+        discussionService.deleteTag(discussionId, tag, userId);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
 
 }

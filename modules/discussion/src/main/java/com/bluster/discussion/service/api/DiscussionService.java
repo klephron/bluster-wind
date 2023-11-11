@@ -3,6 +3,7 @@ package com.bluster.discussion.service.api;
 import com.bluster.discussion.model.dto.DiscussionCreateDto;
 import com.bluster.discussion.model.dto.DiscussionDTO;
 import com.bluster.discussion.model.dto.ReactionsDTO;
+import com.bluster.discussion.model.dto.TagDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,5 +19,7 @@ public interface DiscussionService {
     ReactionsDTO react(Long discussionId, Long userId, ReactionEnum reaction);
 
     void deleteDiscussion(Long discussionId, Long userId);
+
+    void deleteTag(Long discussionId, TagDTO tag, Long userId);
 
 }
