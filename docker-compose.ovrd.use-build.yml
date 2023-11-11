@@ -1,5 +1,5 @@
 services:
   postgres:
     build:
-      context: .
-      dockerfile: services/postgresql/dockerfile
+      context: services/postgresql
+      dockerfile: dockerfile
