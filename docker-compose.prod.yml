@@ -1,0 +1,36 @@
+services:
+  pgadmin:
+    image: 'dpage/pgadmin4'
+    profiles: ["debug"]
+    depends_on:
+      - postgres
+    restart: 'unless-stopped'
+    ports:
+      - '${BL_SERVER_PGADMIN_PORT}:443'
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${BL_SERVER_PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${BL_SERVER_PGADMIN_PASSWORD}
+      PGADMIN_ENABLE_TLS: true
+    volumes:
+      - 'pgadmin-data:/var/lib/pgadmin'
+      - '${HOME}/ssl/certs/server.cert:/certs/server.cert'
+      - '${HOME}/ssl/certs/server.key:/certs/server.key'
+
+  mongo-express:
+    image: 'mongo-express'
+    profiles: ["debug"]
+    depends_on:
+      - mongo
+    restart: 'unless-stopped'
+    ports:
+      - '${BL_SERVER_MONGO_EXPRESS_PORT}:8081'
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${BL_SERVER_MONGO_USERNAME}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${BL_SERVER_MONGO_PASSWORD}
+      ME_CONFIG_MONGODB_URL: 'mongodb://${BL_SERVER_MONGO_USERNAME}:${BL_SERVER_MONGO_PASSWORD}@mongo:27017/'
+      ME_CONFIG_SITE_SSL_ENABLED: true
+      ME_CONFIG_SITE_SSL_CRT_PATH: '/root/server.cert'
+      ME_CONFIG_SITE_SSL_KEY_PATH: '/root/server.key'
+    volumes:
+      - '${HOME}/ssl/certs/server.cert:/root/server.cert'
+      - '${HOME}/ssl/certs/server.key:/root/server.key'

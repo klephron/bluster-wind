@@ -1,4 +1,15 @@
 services:
+  postgres:
+    restart: 'unless-stopped'
+    ports:
+      - '${BL_SERVER_POSTGRES_PORT}:5432'
+    environment:
+      POSTGRES_USER: '${BL_SERVER_POSTGRES_USERNAME}'
+      POSTGRES_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
+      POSTGRES_DATABASE: '${BL_SERVER_POSTGRES_DATABASE}'
+    volumes:
+      - 'postgres-data:/var/lib/postgresql/data'
+
   liquibase:
     image: 'liquibase/liquibase:4.24-alpine'
     depends_on:
@@ -9,8 +20,8 @@ services:
       LIQUIBASE_COMMAND_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
       LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_SERVER_POSTGRES_DATABASE}'
     volumes:
-      - './liquibase/changelog:/liquibase/changelog'
-      - './liquibase/config:/liquibase/config'
+      - './services/liquibase/changelog:/liquibase/changelog'
+      - './services/liquibase/config:/liquibase/config'
     command: '--defaults-file=/liquibase/config/liquibase.properties update'
 
   redis:
@@ -31,41 +42,14 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: ${BL_SERVER_MONGO_PASSWORD}
       MONGO_INITDB_DATABASE: ${BL_SERVER_MONGO_DATABASE}
     volumes:
-      - './mongo/entrypoint:/docker-entrypoint-initdb.d'
+      - './services/mongo/entrypoint:/docker-entrypoint-initdb.d'
       - 'mongo-data:/data/db'
 
-  pgadmin:
-    image: 'dpage/pgadmin4'
-    profiles: ["debug"]
-    depends_on:
-      - postgres
-    restart: 'unless-stopped'
-    ports:
-      - '${BL_SERVER_PGADMIN_PORT}:80'
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${BL_SERVER_PGADMIN_EMAIL}
-      PGADMIN_DEFAULT_PASSWORD: ${BL_SERVER_PGADMIN_PASSWORD}
-    volumes:
-      - 'pgadmin-data:/var/lib/pgadmin'
-
-  mongo-express:
-    image: 'mongo-express'
-    profiles: ["debug"]
-    depends_on:
-      - mongo
-    restart: 'unless-stopped'
-    ports:
-      - '${BL_SERVER_MONGO_EXPRESS_PORT}:8081'
-    environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: ${BL_SERVER_MONGO_USERNAME}
-      ME_CONFIG_MONGODB_ADMINPASSWORD: ${BL_SERVER_MONGO_PASSWORD}
-      ME_CONFIG_MONGODB_URL: 'mongodb://${BL_SERVER_MONGO_USERNAME}:${BL_SERVER_MONGO_PASSWORD}@mongo:27017/'
-
-  bluster-app:
-    profiles: ["app-maven"]
+  application:
+    profiles: ["app"]
     build:
       context: .
-      dockerfile: app-maven.dockerfile
+      dockerfile: backend.dockerfile
       target: runner
     restart: always
     env_file: .env
@@ -73,6 +57,18 @@ services:
       BL_SERVER_HOST: postgres
     ports:
       - "${BL_SERVER_PORT}:${BL_SERVER_PORT}"
+    command: 'java -jar application.jar'
+
+  # WARN: not configured
+  calculation:
+    profiles: ["calc"]
+    build:
+      context: .
+      dockerfile: backend.dockerfile
+      target: runner
+    restart: always
+    env_file: .env
+    command: 'java -jar calculation.jar'
 
 volumes:
   postgres-data:

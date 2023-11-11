@@ -2,8 +2,6 @@
 
 # run with `source ./export_envs.sh <env_file>`
 
-set -e
-
 ENV_FILE="$1"
 
 while IFS= read -r line; do

@@ -1,6 +1,6 @@
 # bluster-backend
 
-## How to deploy application
+## Deployment and operation using `docker-compose.yml`
 
 ### Environment variables
 
@@ -39,42 +39,51 @@ Use script to source environment variables. If env file is `.env`:
 source ./scripts/export_envs.sh .env
 ```
 
-### `docker-compose.yml`
+### Start
 
-Start `docker-compose.yml`:
+#### Dev environment
 
 ```
-docker compose -f docker-compose-{build|local}.yml -f docker-compose.yml [--profile debug] [--profile app-maven] up [-d]
+docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.ovrd.use-{build|local}.yml *{profiles} up [-d]
 ```
 
-* use `docker-compose-build.yml` when using built image with scripts inside
-* use `docker-compose-local.yml` when want to mount scripts to image
+#### Prod environment
+
+```
+docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.ovrd.use-local.yml *{profiles} up [-d]
+```
+
+#### Profiles
+
 * use `--profile debug` to start `mongo-express` and `pgadmin`
-* use `--profile app-maven` to start and build `application`
+* use `--profile app` to start `application`
+* use `--profile calc` to start `calculation-service`
+
+### Connection to running container
 
 > Connection to running postgres container could be done with `docker exec -it <container_id> bash`
 
-Watch logs:
+### Logs
 
 ```
-docker compose -f docker-compose-{build|local}.yml -f docker-compose.yml [--profile debug] logs --follow *{service}
+docker compose *{*.yml} *{profiles} logs --follow *{service}
 ```
 
-Stop everything:
+### Stop
 
-```bash
-docker compose -f docker-compose-{build|local}.yml -f docker-compose.yml [--profile debug] down [--volumes]
+```
+docker compose *{*.yml} *{profiles} down [--volumes]
 ```
 
 * use `--volumes` to remove persisted data
 
-Debug:
+## Debug
 
 * Pgadmin: [`http://localhost:5050`](http://localhost:5050)
 * Mongo Express: [`http://localhost:8081`](http://localhost:8081)
 
 
-### Application
+## Start application without docker
 
 Start an application with envvars set:
 
