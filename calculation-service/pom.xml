@@ -10,6 +10,7 @@
 
     <artifactId>calculation-service</artifactId>
     <version>${revision}</version>
+    <name>calculation</name>
 
     <packaging>jar</packaging>
 
