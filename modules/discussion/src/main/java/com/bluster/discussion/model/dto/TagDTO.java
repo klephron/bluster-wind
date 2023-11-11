@@ -4,9 +4,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import lombok.*;
-
-import java.io.Serializable;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import static com.bluster.discussion.model.dto.TagDTO.TITLE_PROPERTY;
 
@@ -19,7 +21,7 @@ import static com.bluster.discussion.model.dto.TagDTO.TITLE_PROPERTY;
 @JsonPropertyOrder({
     TITLE_PROPERTY
 })
-public class TagDTO implements Serializable {
+public class TagDTO {
 
     public static final String TITLE_PROPERTY = "title";
     private String title;
