@@ -1,0 +1,19 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "master", "jenkins-test" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu:18.04
+
+    steps:
+    - uses: actions/checkout@v3
+    - name: build
+      run: docker build -t bluster-application:latest . -f backend.dockerfile
+
