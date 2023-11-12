@@ -15,5 +15,5 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: build
-      run: docker build -t bluster-application:latest . -f backend.dockerfile
+      run: docker build -t bluster-backend-application:latest . -f backend.dockerfile
 
