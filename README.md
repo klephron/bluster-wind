@@ -36,6 +36,14 @@ BL_SERVER_PGADMIN_PASSWORD=admin
 BL_SERVER_MONGO_EXPRESS_PORT=8081
 ```
 
+Production envs:
+
+```bash
+SSL_PATH=/some/path
+BL_SERVER_REGISTRY_PORT=5000
+BL_SERVER_REGISTRY_UI_PORT=3000
+```
+
 Use script to source environment variables. If env file is `.env`:
 
 ```bash
@@ -43,6 +51,12 @@ source ./scripts/export_envs.sh .env
 ```
 
 ### Start
+
+#### Profiles
+
+* use `--profile debug` to start `mongo-express` and `pgadmin`
+* use `--profile app` to start `application`
+* use `--profile calc` to start `calculation-service`
 
 #### Dev environment
 
@@ -56,11 +70,8 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose
 docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.ovrd.use-local.yml *{profiles} up [-d]
 ```
 
-#### Profiles
+* use`--profile registry` to start `docker-registry` (production).
 
-* use `--profile debug` to start `mongo-express` and `pgadmin`
-* use `--profile app` to start `application`
-* use `--profile calc` to start `calculation-service`
 
 ### Connection to running container
 

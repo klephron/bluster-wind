@@ -1,0 +1,17 @@
+version: 0.1
+
+log:
+  fields:
+    service: registry
+
+storage:
+  delete:
+    enabled: true
+  filesystem:
+    rootdirectory: /var/lib/registry
+
+http:
+  addr: :5000
+  tls:
+    certificate: /root/server.cert
+    key: /root/server.key
