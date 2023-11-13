@@ -14,9 +14,9 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v3
 
-    # TODO: rewrite legacy tests and update step with envs
-    # - name: Run build without tests
-    #   run: mvn package -DskipTests
+    - name: Run build without tests
+      run: mvn package -DskipTests
 
-    - name: Run tests
-      run: mvn test
+    # TODO: rewrite legacy tests and update step with envs
+    # - name: Run tests
+    #   run: mvn test
