@@ -7,8 +7,6 @@ services:
       RUNNER_REPO: ${RUNNER_REPO}
       RUNNER_ACCESS_TOKEN: ${RUNNER_ACCESS_TOKEN}
     runtime: sysbox-runc
-    volumes:
-      - '/var/run/docker.sock:/var/run/docker.sock'
     # deploy:
     #   mode: replicated
     #   replicas: 1
