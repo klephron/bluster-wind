@@ -1,9 +1,9 @@
 #!/bin/bash
 
-REPO=$RUNNER_REPO
-ACCESS_TOKEN=$RUNNER_ACCESS_TOKEN
+REPO=$1
+ACCESS_TOKEN=$2
 
-cd /home/docker/actions-runner
+cd /home/runner
 
 REG_TOKEN=$(curl -L \
   -X POST \
