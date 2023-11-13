@@ -12,10 +12,10 @@ jobs:
 
     steps:
     - name: Checkout repository
-    - uses: actions/checkout@v3
+      uses: actions/checkout@v3
 
     - name: Run build without tests
-    - run: mvn package -DskipTests
+      run: mvn package -DskipTests
 
     - name: Run tests
-    - run: mvn test
+      run: mvn test
