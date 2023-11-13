@@ -14,5 +14,5 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: build-image
-      run: docker build -t bluster-backend-application:latest . -f backend.dockerfile
+      run: mvn package -DskipTests
 
