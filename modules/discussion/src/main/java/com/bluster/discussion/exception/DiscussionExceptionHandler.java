@@ -29,11 +29,6 @@ public class DiscussionExceptionHandler {
         return new ResponseEntity<>(new ErrorResponse("Discussion reaction not found"), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    @ExceptionHandler(AccountTypeNotFoundException.class)
-    ResponseEntity<ErrorResponse> accountTypeNotFoundHandler(AccountTypeNotFoundException  e) {
-        return new ResponseEntity<>(new ErrorResponse("Account type not found"), HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
     @ExceptionHandler(NoAccessException.class)
     ResponseEntity<ErrorResponse> noAccessExceptionHandler(NoAccessException e) {
         return new ResponseEntity<>(new ErrorResponse("No access to this entity"), HttpStatus.FORBIDDEN);

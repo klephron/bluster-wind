@@ -1,0 +1,96 @@
+package com.bluster.discussion.controller.model;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import lombok.*;
+
+import static com.bluster.discussion.controller.model.CommentDTO.*;
+
+@ToString
+@EqualsAndHashCode
+@AllArgsConstructor
+@Builder
+@NoArgsConstructor
+@JsonTypeName("Comment")
+@JsonPropertyOrder({
+    ID_PROPERTY, TEXT_PROPERTY, PARENT_COMMENT_ID_PROPERTY, COUNT_LIKES_PROPERTY, COUNT_DISLIKES_PROPERTY
+})
+public class CommentDTO {
+
+    public static final String ID_PROPERTY = "id";
+    private Long id;
+
+    public static final String TEXT_PROPERTY = "text";
+    private String text;
+
+    public static final String PARENT_COMMENT_ID_PROPERTY = "parentCommentId";
+    private Long parentCommentId;
+
+    public static final String COUNT_LIKES_PROPERTY = "countLikes";
+    private Long countLikes;
+
+    public static final String COUNT_DISLIKES_PROPERTY = "countDislikes";
+    private Long countDislikes;
+
+    @JsonProperty(COUNT_LIKES_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getCountLikes() {
+        return countLikes;
+    }
+
+    @JsonProperty(COUNT_LIKES_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setCountLikes(Long countLikes) {
+        this.countLikes = countLikes;
+    }
+
+    @JsonProperty(COUNT_DISLIKES_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getCountDislikes() {
+        return countDislikes;
+    }
+
+    @JsonProperty(COUNT_DISLIKES_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setCountDislikes(Long countDislikes) {
+        this.countDislikes = countDislikes;
+    }
+
+    @JsonProperty(TEXT_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public String getText() {
+        return text;
+    }
+
+    @JsonProperty(TEXT_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    @JsonProperty(PARENT_COMMENT_ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getParentCommentId() {
+        return parentCommentId;
+    }
+
+    @JsonProperty(PARENT_COMMENT_ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setParentCommentId(Long parentCommentId) {
+        this.parentCommentId = parentCommentId;
+    }
+
+    @JsonProperty(CommentDTO.ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getId() {
+        return id;
+    }
+
+    @JsonProperty(CommentDTO.ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setId(Long id) {
+        this.id = id;
+    }
+}

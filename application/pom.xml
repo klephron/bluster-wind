@@ -36,6 +36,16 @@
           <version>${project.version}</version>
         </dependency>
         <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>user.controllers</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>discussion.controllers</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>1.19.1</version>

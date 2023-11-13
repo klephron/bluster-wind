@@ -3,11 +3,9 @@ package com.bluster.discussion.service;
 import com.bluster.discussion.exception.NoAccessException;
 import com.bluster.discussion.exception.PollAlreadyExpiredException;
 import com.bluster.discussion.exception.PollNotFoundException;
-import com.bluster.discussion.mapper.PollMapper;
 import com.bluster.discussion.model.PollData;
 import com.bluster.discussion.model.PollExpirationData;
 import com.bluster.discussion.model.PollOptionData;
-import com.bluster.discussion.model.dto.PollDTO;
 import com.bluster.discussion.model.enums.CauseType;
 import com.bluster.discussion.repository.PollExpirationRepository;
 import com.bluster.discussion.repository.PollOptionRepository;
@@ -33,8 +31,6 @@ public class PollServiceImpl implements PollService {
     private final UserRepository userRepository;
     private final PollOptionRepository pollOptionRepository;
     private final AccessValidatorService accessValidatorService;
-    private final PollMapper pollMapper;
-
 
     @Override
     @Transactional
@@ -79,7 +75,7 @@ public class PollServiceImpl implements PollService {
 
     @Override
     @Transactional
-    public PollDTO deleteOption(Long pollId, Long pollOptionId, Long userId) {
+    public PollData deleteOption(Long pollId, Long pollOptionId, Long userId) {
 
         if (!accessValidatorService.checkAccessToPoll(pollId, userId)) {
             throw new NoAccessException();
@@ -87,10 +83,8 @@ public class PollServiceImpl implements PollService {
 
         pollOptionRepository.deleteById(pollOptionId);
 
-        PollData pollData = pollRepository.findById(pollId)
+        return pollRepository.findById(pollId)
             .orElseThrow(() -> new PollNotFoundException(pollId));
-
-        return pollMapper.mapFromPollData(pollData);
     }
 
 }

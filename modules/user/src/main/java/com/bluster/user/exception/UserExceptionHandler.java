@@ -18,4 +18,9 @@ public class UserExceptionHandler {
     ResponseEntity<ErrorResponse> userNotFoundHandler(UserNotFoundException e) {
         return new ResponseEntity<>(new ErrorResponse(e.getMessage()), HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(AccountTypeNotFoundException.class)
+    ResponseEntity<ErrorResponse> accountTypeNotFoundHandler(AccountTypeNotFoundException  e) {
+        return new ResponseEntity<>(new ErrorResponse("Account type not found"), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }

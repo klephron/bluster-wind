@@ -1,12 +1,13 @@
 package com.bluster.discussion.service.api;
 
-import com.bluster.discussion.model.dto.CommentDTO;
-import com.bluster.discussion.model.dto.ReactionsDTO;
+import com.bluster.discussion.model.CommentData;
 import com.bluster.discussion.model.enums.ReactionEnum;
+
+import java.util.Map;
 
 public interface CommentService {
 
-    CommentDTO addCommentToDiscussion(Long discussionId, CommentDTO commentRequest);
+    CommentData addCommentToDiscussion(Long discussionId, CommentData comment, Long parentCommentId);
 
-    ReactionsDTO react(Long commentId, Long userId, ReactionEnum reaction);
+    Map<String, Long> react(Long commentId, Long userId, ReactionEnum reaction);
 }

@@ -13,7 +13,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 import com.bluster.application.TestExtension;
-import com.bluster.user.model.dto.UserDTO;
+import com.bluster.user.controller.model.UserDTO;
 import com.bluster.user.request.RegisterRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 

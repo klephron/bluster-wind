@@ -3,6 +3,8 @@ package com.bluster.discussion.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
+
 @Entity
 @Table(name = "tag")
 @Getter
@@ -10,7 +12,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TagData {
+public class TagData implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

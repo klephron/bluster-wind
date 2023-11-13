@@ -1,14 +1,11 @@
 package com.bluster.user.service.api;
 
-import com.bluster.user.request.LoginRequest;
-import com.bluster.user.request.RegisterRequest;
-import com.bluster.user.response.LoginResponse;
-import com.bluster.user.model.dto.UserDTO;
+import com.bluster.user.model.UserData;
 import org.springframework.lang.NonNull;
 
 public interface AuthService {
 
-  UserDTO register(@NonNull RegisterRequest request);
+  UserData register(@NonNull UserData user);
 
-  LoginResponse login(@NonNull LoginRequest request);
+  String login(@NonNull UserData request);
 }

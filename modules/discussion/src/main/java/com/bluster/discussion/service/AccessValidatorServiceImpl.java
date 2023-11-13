@@ -1,6 +1,6 @@
 package com.bluster.discussion.service;
 
-import com.bluster.discussion.exception.AccountTypeNotFoundException;
+import com.bluster.user.exception.AccountTypeNotFoundException;
 import com.bluster.discussion.exception.PollNotFoundException;
 import com.bluster.discussion.model.PollData;
 import com.bluster.discussion.repository.DiscussionRepository;

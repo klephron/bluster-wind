@@ -1,25 +1,28 @@
 package com.bluster.discussion.service.api;
 
-import com.bluster.discussion.model.dto.DiscussionCreateDto;
-import com.bluster.discussion.model.dto.DiscussionDTO;
-import com.bluster.discussion.model.dto.ReactionsDTO;
-import com.bluster.discussion.model.dto.TagDTO;
+import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.PollData;
+import com.bluster.discussion.model.PollOptionData;
+import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+import java.util.Map;
+
 public interface DiscussionService {
 
-    void createDiscussionWithPoll(Long userId, DiscussionCreateDto data);
+    void createDiscussionWithPoll(Long userId, DiscussionData discussion, PollData poll, List<PollOptionData> pollOptions);
 
-    Page<DiscussionDTO> findByTag(String tagName, Pageable pageable);
+    Page<DiscussionData> findByTag(String tagName, Pageable pageable);
 
-    Page<DiscussionDTO> getPageOfDiscussions(Pageable pageable);
+    Page<DiscussionData> getPageOfDiscussions(Pageable pageable);
 
-    ReactionsDTO react(Long discussionId, Long userId, ReactionEnum reaction);
+    Map<String, Long> react(Long discussionId, Long userId, ReactionEnum reaction);
 
     void deleteDiscussion(Long discussionId, Long userId);
 
-    void deleteTag(Long discussionId, TagDTO tag, Long userId);
+    void deleteTag(Long discussionId, TagData tag, Long userId);
 
 }

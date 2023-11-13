@@ -3,14 +3,7 @@ package com.bluster.discussion.service;
 import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.discussion.exception.NoAccessException;
 import com.bluster.discussion.exception.TagNotFoundException;
-import com.bluster.discussion.mapper.DiscussionMapper;
-import com.bluster.discussion.mapper.PollOptionMapper;
-import com.bluster.discussion.mapper.TagMapper;
-import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.PollData;
-import com.bluster.discussion.model.PollOptionData;
-import com.bluster.discussion.model.ReactionData;
-import com.bluster.discussion.model.dto.*;
+import com.bluster.discussion.model.*;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.repository.DiscussionRepository;
@@ -26,7 +19,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -35,11 +29,7 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final DiscussionRepository discussionRepository;
     private final TagRepository tagRepository;
     private final PollService pollService;
-    private final TagService tagService;
     private final PollOptionRepository pollOptionRepository;
-    private final PollOptionMapper pollOptionMapper;
-    private final DiscussionMapper discussionMapper;
-    private final TagMapper tagMapper;
     private final UserRepository userRepository;
     private final ReactionService reactionService;
     private final ReactionCacheService reactionCacheService;
@@ -47,37 +37,19 @@ public class DiscussionServiceImpl implements DiscussionService {
 
     @Override
     @Transactional
-    public void createDiscussionWithPoll(Long userId, DiscussionCreateDto data) {
+    public void createDiscussionWithPoll(Long userId, DiscussionData discussion, PollData poll, List<PollOptionData> pollOptions) {
 
         UserData user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
+        discussion.setUser(user);
 
-        DiscussionData discussionData = DiscussionData.builder()
-            .title(data.getDiscussionTitle())
-            .text(data.getDiscussionText())
-            .user(user)
-            .tags(new HashSet<>())
-            .build();
+        DiscussionData savedDiscussion = discussionRepository.save(discussion);
 
-        discussionData.getTags().addAll(data.getTags().stream()
-            .map(tag -> tagMapper.mapFromTagDTO(tagService.findByTitle(tag.getTitle())))
-            .toList());
-        DiscussionData savedDiscussion = discussionRepository.save(discussionData);
+        poll = pollService.savePoll(poll);
 
-        PollData pollData = PollData.builder()
-            .title(discussionData.getTitle())
-            .discussion(savedDiscussion)
-            .pollOption(new HashSet<>())
-            .expirationDate(data.getExpirationPollDate())
-            .design(data.getPollDesign())
-            .build();
-
-        pollData = pollService.savePoll(pollData);
-
-        for (PollOptionDTO option : data.getPollOptions()) {
-            PollOptionData pollOption = pollOptionMapper.mapFromPollOptionDTO(option);
-            pollOption.setPoll(pollData);
-            pollOptionRepository.save(pollOption);
-            pollData.getPollOption().add(pollOption);
+        for (PollOptionData option : pollOptions) {
+            option.setPoll(poll);
+            pollOptionRepository.save(option);
+            poll.getPollOption().add(option);
         }
 
         reactionCacheService.createCounters(ReactableEnum.DISCUSSION, savedDiscussion.getId());
@@ -85,21 +57,20 @@ public class DiscussionServiceImpl implements DiscussionService {
 
     @Override
     @Transactional
-    public Page<DiscussionDTO> findByTag(String tagName, Pageable pageable) {
-        Page<DiscussionData> discussionData = discussionRepository.findByTagsTitleOrderByCreatedDateDesc(tagName, pageable);
-        return discussionData.map(discussionMapper::mapFromDiscussionData);
+    public Page<DiscussionData> findByTag(String tagName, Pageable pageable) {
+        return discussionRepository.findByTagsTitleOrderByCreatedDateDesc(tagName, pageable);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Page<DiscussionDTO> getPageOfDiscussions(Pageable pageable) {
-        Page<DiscussionData> discussionData = discussionRepository.findAllByOrderByCreatedDateDesc(pageable);
-        return discussionData.map(discussionMapper::mapFromDiscussionData);
+    public Page<DiscussionData> getPageOfDiscussions(Pageable pageable) {
+        return discussionRepository.findAllByOrderByCreatedDateDesc(pageable);
     }
 
+    // todo
     @Override
     @Transactional
-    public ReactionsDTO react(Long discussionId, Long userId, ReactionEnum reaction) {
+    public Map<String, Long> react(Long discussionId, Long userId, ReactionEnum reaction) {
 
         DiscussionData discussionData = discussionRepository.findById(discussionId)
             .orElseThrow(() -> new DiscussionNotFoundException(discussionId));
@@ -118,11 +89,11 @@ public class DiscussionServiceImpl implements DiscussionService {
     @Override
     @Transactional
     public void deleteDiscussion(Long discussionId, Long userId) {
-        if (!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
+        if(!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
             throw new DiscussionNotFoundException(discussionId);
         }
 
-        if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+        if(!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
             throw new NoAccessException();
         }
 
@@ -131,9 +102,13 @@ public class DiscussionServiceImpl implements DiscussionService {
 
     @Override
     @Transactional
-    public void deleteTag(Long discussionId, TagDTO tag, Long userId) {
+    public void deleteTag(Long discussionId, TagData tag, Long userId) {
         DiscussionData discussion = discussionRepository.findById(discussionId)
             .orElseThrow(() -> new DiscussionNotFoundException(discussionId));
+
+        if(!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+            throw new NoAccessException();
+        }
 
         if (!tagRepository.existsByTitle(tag.getTitle())) {
             throw new TagNotFoundException(tag.getTitle());
