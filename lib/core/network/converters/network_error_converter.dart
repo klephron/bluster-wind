@@ -18,8 +18,8 @@ class NetworkErrorConverter implements ErrorConverter {
     catch (e) {
 
     }
-    log("ERROR CODE: ${jsonResponse.statusCode}, MESSAGE: ${jsonResponse.body['message']}");
-    log("BODY: ${jsonResponse.body}");
+    log("RESPONSE: $jsonResponse");
+    log("ERROR CODE: ${jsonResponse.statusCode}, BODY: ${jsonResponse.body}");
     switch (jsonResponse.statusCode) {
       case (401):
         throw DataError.network(

@@ -90,7 +90,7 @@ class CreatePostViewModel extends ChangeNotifier{
   Future<void> createPost() async {
     final tags = _convertStringToPollTags(hashtags);
 
-    final response = await CreatePostInteractorImpl().createPost(
+    final response = await createPostInteractorImpl.createPost(
       CreatePostEntity(
           discussionTitle: discussionTitle,
           discussionText: discussionText,
