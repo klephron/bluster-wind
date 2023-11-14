@@ -13,4 +13,4 @@ class CreatePostInteractorImpl implements CreatePostInteractor{
   }
 }
 
-final createPostInteractorImpl = CreatePostRepositoryImpl();
+final createPostInteractorImpl = CreatePostInteractorImpl();
