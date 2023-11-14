@@ -16,7 +16,7 @@ class CreatePostRepositoryImpl extends RepositoryRequest implements CreatePostRe
           return Either.left(left);
         },
         right: (right) {
-          return Either.right(right);
+          return Either.right(true);
         });
   }
 }
