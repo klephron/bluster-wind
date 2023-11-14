@@ -17,7 +17,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.ErrorResponse;
+import com.bluster.controller.model.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/api/v1/discussion")
@@ -64,6 +64,16 @@ public interface DiscussionApi {
             @ApiResponse(
                 responseCode = "200",
                 description = "Реакция поставлена успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Дискуссия не найдена",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
             )
         }
     )

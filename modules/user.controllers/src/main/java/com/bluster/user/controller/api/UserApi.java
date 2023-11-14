@@ -1,0 +1,47 @@
+package com.bluster.user.controller.api;
+
+import com.bluster.controller.model.ErrorResponse;
+import com.bluster.user.controller.model.UserDTO;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Tag(
+    name = "Пользователь",
+    description = "UserApi"
+)
+@SecurityRequirement(name = "bearerAuth")
+@RequestMapping("/api/v1/user")
+public interface UserApi {
+
+    @Operation(
+        summary = "Метод для получения профиля пользователя",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Профиль пользователя получен успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @GetMapping
+    ResponseEntity<UserDTO> getProfile();
+
+}

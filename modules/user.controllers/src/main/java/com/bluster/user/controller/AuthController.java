@@ -37,7 +37,7 @@ public class AuthController implements AuthApi {
 
         UserData registeredUser = authService.register(user);
 
-        return new ResponseEntity<>(userMapper.mapFromEntityToUserDto(registeredUser), HttpStatus.OK);
+        return new ResponseEntity<>(userMapper.mapFromUserData(registeredUser), HttpStatus.OK);
     }
 
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {

@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Date;
 import java.time.OffsetDateTime;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -26,10 +27,10 @@ public class UserData {
   private Long id;
 
   @OneToMany(mappedBy = "follower")
-  Set<FolloweringData> followings;
+  Set<FolloweringData> followings = new HashSet<>();
 
   @OneToMany(mappedBy = "following")
-  Set<FolloweringData> following_by;
+  Set<FolloweringData> followers = new HashSet<>();
 
   @Column(name = "username", nullable = false)
   private String username;
