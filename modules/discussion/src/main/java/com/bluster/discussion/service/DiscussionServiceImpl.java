@@ -126,4 +126,14 @@ public class DiscussionServiceImpl implements DiscussionService {
 
         discussionRepository.save(discussion);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<DiscussionData> getDiscussionByUser(Long userId, Pageable pageable) {
+        if(!userRepository.existsById(userId)) {
+            throw new UserNotFoundException(userId);
+        }
+
+        return discussionRepository.findAllByUserIdOrderByCreatedDateDesc(userId, pageable);
+    }
 }

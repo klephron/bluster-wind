@@ -21,4 +21,6 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
     UserData findUserByDiscussion(@Param("discussionData") DiscussionData discussionData);
 
     boolean existsByIdAndUserId(Long discussionId, Long userId);
+
+    Page<DiscussionData> findAllByUserIdOrderByCreatedDateDesc(Long userId, Pageable pageable);
 }

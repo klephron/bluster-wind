@@ -2,13 +2,12 @@ package com.bluster.user.service;
 
 import com.bluster.security.UserDetailsImpl;
 import com.bluster.security.service.JwtService;
-import com.bluster.user.exception.AccountTypeNotFoundException;
-import com.bluster.user.exception.UserAlreadyExistsException;
-import com.bluster.user.exception.UserNotFoundException;
+import com.bluster.user.exception.*;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.AccountTypeRepository;
 import com.bluster.user.repository.UserRepository;
 import com.bluster.user.service.api.AuthService;
+import com.bluster.user.util.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -34,6 +33,10 @@ public class AuthServiceImpl implements AuthService {
         if (userRepository.existsByUsernameOrPhone(user.getUsername(), user.getPhone())) {
             throw new UserAlreadyExistsException();
         }
+
+        if(!ValidationUtils.validateUsername(user.getUsername())) throw new UsernameNotValidException();
+        if(!ValidationUtils.validatePassword(user.getPassword())) throw new PasswordNotValidException();
+        if(!ValidationUtils.validatePhone(user.getPhone())) throw new PhoneNotValidException();
 
         user.setAccountTypeId(accountTypeRepository.findById(2L).orElseThrow(AccountTypeNotFoundException::new));
         user.setPassword(passwordEncoder.encode(user.getPassword()));

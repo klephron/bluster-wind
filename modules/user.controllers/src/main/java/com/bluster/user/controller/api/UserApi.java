@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Tag(
@@ -43,5 +44,28 @@ public interface UserApi {
     )
     @GetMapping
     ResponseEntity<UserDTO> getProfile();
+
+    @Operation(
+        summary = "Метод для получения профиля другого пользователя",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Профиль другого пользователя получен успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @GetMapping("/{userId}")
+    ResponseEntity<UserDTO> getAnotherProfile(@PathVariable Long userId);
 
 }

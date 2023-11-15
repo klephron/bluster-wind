@@ -145,4 +145,29 @@ public interface DiscussionApi {
     )
     @DeleteMapping("/tags/{discussionId}")
     ResponseEntity<Void> deleteTag(@PathVariable Long discussionId, @RequestBody TagDTO tag);
+
+    @Operation(
+        summary = "Метод для получения дискуссий пользователя (сортировка по дате по умолчанию)",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Дискуссии пользователя получены успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @GetMapping("/user/{userId}")
+    Page<DiscussionDTO> getDiscussionsByUser(@PathVariable Long userId, @
+        RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 }

@@ -33,4 +33,9 @@ public class UserController implements UserApi {
         UserDTO userDTO = userMapper.mapFromUserData(userData);
         return new ResponseEntity<>(userDTO, HttpStatus.OK);
     }
+
+    @Override
+    public ResponseEntity<UserDTO> getAnotherProfile(Long userId) {
+        return new ResponseEntity<>(userMapper.mapFromUserData(userService.getProfile(userId)), HttpStatus.OK);
+    }
 }

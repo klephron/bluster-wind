@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.Date;
+import java.util.HashSet;
 
 @RestController
 @RequiredArgsConstructor
@@ -33,6 +34,8 @@ public class AuthController implements AuthApi {
             .sex(Sex.fromString(request.getSex()))
             .password(request.getPassword())
             .location(request.getLocation())
+            .followings(new HashSet<>())
+            .followers(new HashSet<>())
             .build();
 
         UserData registeredUser = authService.register(user);

@@ -20,7 +20,22 @@ public class UserExceptionHandler {
     }
 
     @ExceptionHandler(AccountTypeNotFoundException.class)
-    ResponseEntity<ErrorResponse> accountTypeNotFoundHandler(AccountTypeNotFoundException  e) {
+    ResponseEntity<ErrorResponse> accountTypeNotFoundHandler(AccountTypeNotFoundException e) {
         return new ResponseEntity<>(new ErrorResponse("Account type not found"), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(UsernameNotValidException.class)
+    ResponseEntity<ErrorResponse> usernameNotValidHandler(UsernameNotValidException e) {
+        return new ResponseEntity<>(new ErrorResponse("Username not valid"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PasswordNotValidException.class)
+    ResponseEntity<ErrorResponse> passwordNotValidHandler(PasswordNotValidException e) {
+        return new ResponseEntity<>(new ErrorResponse("Password not valid"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PhoneNotValidException.class)
+    ResponseEntity<ErrorResponse> phoneNotValidHandler(PhoneNotValidException e) {
+        return new ResponseEntity<>(new ErrorResponse("Phone not valid"), HttpStatus.BAD_REQUEST);
     }
 }

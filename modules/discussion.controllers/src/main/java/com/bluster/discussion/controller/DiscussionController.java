@@ -118,4 +118,11 @@ public class DiscussionController implements DiscussionApi {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @Override
+    public Page<DiscussionDTO> getDiscussionsByUser(Long userId, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<DiscussionData> pageOfDiscussions = discussionService.getDiscussionByUser(userId, pageable);
+        return pageOfDiscussions.map(discussionMapper::mapFromDiscussionData);
+    }
+
 }

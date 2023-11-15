@@ -1,0 +1,22 @@
+package com.bluster.user.util;
+
+import lombok.experimental.UtilityClass;
+
+@UtilityClass
+public class ValidationUtils {
+
+    private static final String usernamePattern = "^[a-zA-Z_]{4,25}$";
+    public static boolean validateUsername(String username) {
+        return username.matches(usernamePattern);
+    }
+
+    private static final String passwordPattern = "^[a-zA-z]{6,}$";
+    public static boolean validatePassword(String password) {
+        return password.matches(passwordPattern);
+    }
+
+    private static final String phonePattern = "^\\+7\\d{10}$";
+    public static boolean validatePhone(String phone) {
+        return phone.matches(phonePattern);
+    }
+}

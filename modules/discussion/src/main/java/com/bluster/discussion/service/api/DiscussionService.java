@@ -25,4 +25,5 @@ public interface DiscussionService {
 
     void deleteTag(Long discussionId, TagData tag, Long userId);
 
+    Page<DiscussionData> getDiscussionByUser(Long userId, Pageable pageable);
 }
