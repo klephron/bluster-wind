@@ -3,8 +3,7 @@ import 'package:bluster_mobile/features/create_post/domain/entity/create_post_en
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 
-class CreatePostViewModel extends ChangeNotifier{
-
+class CreatePostViewModel extends ChangeNotifier {
   bool _allPollOptionsFilled = false;
   bool _styleSelected = false;
   bool _hashtagsFilled = false;
@@ -26,6 +25,7 @@ class CreatePostViewModel extends ChangeNotifier{
     _selectedPollStyle = index;
     checkFields();
   }
+
   int get selectedPollStyle => _selectedPollStyle;
 
   Color get screenColor {
@@ -33,7 +33,7 @@ class CreatePostViewModel extends ChangeNotifier{
   }
 
   void addAnswerField() {
-    pollOptions.add( PollOptions(title: ''));
+    pollOptions.add(PollOptions(title: ''));
     checkFields();
   }
 
@@ -42,14 +42,19 @@ class CreatePostViewModel extends ChangeNotifier{
     checkFields();
   }
 
-  void checkFields(){
-    _allPollOptionsFilled = pollOptions.every((field) => field.title.isNotEmpty);
+  void checkFields() {
+    _allPollOptionsFilled =
+        pollOptions.every((field) => field.title.isNotEmpty);
     _styleSelected = _selectedPollStyle != -1;
     _hashtagsFilled = hashtags.isNotEmpty;
     _headerFilled = discussionTitle.isNotEmpty;
     _descriptionFilled = discussionText.isNotEmpty;
 
-    isButtonEnabled = _allPollOptionsFilled && _styleSelected && _hashtagsFilled && _headerFilled && _descriptionFilled;
+    isButtonEnabled = _allPollOptionsFilled &&
+        _styleSelected &&
+        _hashtagsFilled &&
+        _headerFilled &&
+        _descriptionFilled;
     notifyListeners();
   }
 
@@ -90,14 +95,17 @@ class CreatePostViewModel extends ChangeNotifier{
   Future<void> createPost() async {
     final tags = _convertStringToPollTags(hashtags);
 
-    final response = await createPostInteractorImpl.createPost(
-      CreatePostEntity(
-          discussionTitle: discussionTitle,
-          discussionText: discussionText,
-          pollTitle: discussionTitle,
-          pollOptions: pollOptions,
-          tags: tags
-      )
-    );
+    final response = await createPostInteractorImpl.createPost(CreatePostEntity(
+        discussionTitle: discussionTitle,
+        discussionText: discussionText,
+        pollTitle: discussionTitle,
+        pollOptions: pollOptions,
+        tags: tags));
+
+    response.when(left: (e) {
+      // TODO: обработка ошибки
+    }, right: (right) {
+      //TODO: обработка запроса с успешным выполнением
+    });
   }
 }
