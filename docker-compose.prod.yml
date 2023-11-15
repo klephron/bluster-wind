@@ -31,6 +31,8 @@ services:
       ME_CONFIG_SITE_SSL_ENABLED: true
       ME_CONFIG_SITE_SSL_CRT_PATH: '/root/server.cert'
       ME_CONFIG_SITE_SSL_KEY_PATH: '/root/server.key'
+      ME_CONFIG_BASICAUTH_USERNAME: ${BL_SERVER_ME_USERNAME}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${BL_SERVER_ME_PASSWORD}
     volumes:
       - '${SSL_PATH}/certs/server.cert:/root/server.cert'
       - '${SSL_PATH}/certs/server.key:/root/server.key'

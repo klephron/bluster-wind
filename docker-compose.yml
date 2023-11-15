@@ -1,8 +1,6 @@
 services:
   postgres:
     restart: 'unless-stopped'
-    ports:
-      - '${BL_SERVER_POSTGRES_PORT}:5432'
     environment:
       POSTGRES_USER: '${BL_SERVER_POSTGRES_USERNAME}'
       POSTGRES_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
@@ -27,16 +25,12 @@ services:
   redis:
     image: 'redis:7.2.1-alpine'
     restart: 'unless-stopped'
-    ports:
-      - '${BL_SERVER_REDIS_PORT}:6379'
     volumes:
       - 'redis-data:/data'
 
   mongo:
     image: 'mongo:7.0'
     restart: 'unless-stopped'
-    ports:
-      - '${BL_SERVER_MONGO_PORT}:27017'
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${BL_SERVER_MONGO_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${BL_SERVER_MONGO_PASSWORD}

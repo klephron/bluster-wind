@@ -1,4 +1,16 @@
 services:
+  postgres:
+    ports:
+      - '${BL_SERVER_POSTGRES_PORT}:5432'
+
+  redis:
+    ports:
+      - '${BL_SERVER_REDIS_PORT}:6379'
+
+  mongo:
+    ports:
+      - '${BL_SERVER_MONGO_PORT}:27017'
+
   pgadmin:
     image: 'dpage/pgadmin4'
     profiles: ["debug"]
