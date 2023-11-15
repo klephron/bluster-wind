@@ -16,6 +16,7 @@ class Dimen {
   static const paddingVertical35 = 35.0;
   static const paddingVertical28 = 28.0;
   static const paddingVertical32 = 32.0;
+  static const paddingVertical16 = 16.0;
   static const paddingVertical13 = 13.0;
   static const paddingVertical22 = 22.0;
   static const paddingVertical8 = 8.0;
@@ -26,10 +27,15 @@ class Dimen {
   static const height13 = 13.0;
   static const height35 = 35.0;
   static const height33 = 33.0;
+  static const height40 = 40.0;
 
   static const width183 = 183.0;
   static const width186 = 186.0;
   static const width129 = 129.0;
   static const width135 = 135.0;
   static const width303 = 303.0;
+
+  static const splashRadius20 = 20.0;
+  static const splashRadius15 = 15.0;
+
 }
