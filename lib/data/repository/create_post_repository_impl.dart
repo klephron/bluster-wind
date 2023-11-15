@@ -13,3 +13,4 @@ class CreatePostRepositoryImpl implements CreatePostRepository {
   }
 }
 
+final createPostRepositoryImpl = CreatePostRepositoryImpl();

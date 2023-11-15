@@ -8,6 +8,8 @@ class CreatePostInteractorImpl implements CreatePostInteractor{
 
   @override
   Future<Response> createPost(CreatePostEntity entity) async {
-    return await CreatePostRepositoryImpl().createPost(entity);
+    return await createPostRepositoryImpl.createPost(entity);
   }
 }
+
+final createPostInteractorImpl = CreatePostInteractorImpl();
