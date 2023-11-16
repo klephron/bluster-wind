@@ -57,6 +57,19 @@ public interface DiscussionApi {
                                   @RequestParam(defaultValue = "0") int page,
                                   @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 
+    @GetMapping("post/{discussionId}")
+    @Operation(
+        summary = "Метод поиска дисскуси по id",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Дискуссия по id получена успешно"
+            )
+        }
+    )
+    DiscussionDTO findById(@PathVariable Long discussionId);
+
     @Operation(
         summary = "Метод для реакции на дискуссию",
         operationId = "",

@@ -21,9 +21,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ReactionServiceImpl implements ReactionService {
 
-    private final ReactionCacheService reactionCacheService;
     private final DiscussionReactionRepository discussionReactionRepository;
     private final CommentReactionRepository commentReactionRepository;
+    private final ReactionCacheService reactionCacheService;
 
     @Override
     @Transactional
@@ -32,17 +32,15 @@ public class ReactionServiceImpl implements ReactionService {
         Long userId = reactionData.getUser().getId();
         ReactionEnum reaction = reactionData.getReaction();
 
-        if(discussionReactionRepository.existsByDiscussionIdAndUserId(discussionId, userId)) {
+        if (discussionReactionRepository.existsByDiscussionIdAndUserId(discussionId, userId)) {
             // если такая реакция уже стоит, то убираем её
-            if(discussionReactionRepository.existsByDiscussionIdAndUserIdAndReaction(discussionId, userId, reaction)) {
+            if (discussionReactionRepository.existsByDiscussionIdAndUserIdAndReaction(discussionId, userId, reaction)) {
                 deleteDiscussionReaction(reactionData);
-            }
-            else {
+            } else {
                 // если реакция другая, то убираем старую и ставим новую
                 updateDiscussionReaction(reactionData);
             }
-        }
-        else {
+        } else {
             // если эта первая реакция пользователя
             addDiscussionReaction(reactionData);
         }
@@ -71,17 +69,15 @@ public class ReactionServiceImpl implements ReactionService {
         ReactionEnum reaction = commentReactionData.getReaction();
 
 
-        if(commentReactionRepository.existsByCommentIdAndUserId(commentId, userId)) {
+        if (commentReactionRepository.existsByCommentIdAndUserId(commentId, userId)) {
             // если такая реакция уже стоит, то убираем её
-            if(commentReactionRepository.existsByCommentIdAndUserIdAndReaction(commentId, userId, reaction)) {
+            if (commentReactionRepository.existsByCommentIdAndUserIdAndReaction(commentId, userId, reaction)) {
                 deleteCommentReaction(commentReactionData);
-            }
-            else {
+            } else {
                 // если реакция другая, то убираем старую и ставим новую
                 updateCommentReaction(commentReactionData);
             }
-        }
-        else {
+        } else {
             // если эта первая реакция пользователя
             addCommentReaction(commentReactionData);
         }

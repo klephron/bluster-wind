@@ -1,4 +1,4 @@
 package com.bluster.discussion.exception;
 
-public class NoAccessException extends RuntimeException{
+public class NoAccessException extends RuntimeException {
 }

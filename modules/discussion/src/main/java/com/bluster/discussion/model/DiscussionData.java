@@ -54,6 +54,4 @@ public class DiscussionData {
         inverseJoinColumns = {@JoinColumn(name = "tag_id")}
     )
     private Set<TagData> tags;
-
-
 }

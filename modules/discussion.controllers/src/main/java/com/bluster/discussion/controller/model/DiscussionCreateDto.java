@@ -34,7 +34,6 @@ public class DiscussionCreateDto {
     public static final String DISCUSSION_TEXT_PROPERTY = "discussionText";
     private String discussionText;
 
-
     public static final String EXPIRATION_POLL_DATE_PROPERTY = "expirationPollDate";
     private OffsetDateTime expirationPollDate;
 

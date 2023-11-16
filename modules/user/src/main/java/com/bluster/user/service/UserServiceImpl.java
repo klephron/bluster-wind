@@ -1,22 +1,80 @@
 package com.bluster.user.service;
 
+import com.bluster.security.UserDetailsImpl;
+import com.bluster.user.exception.AlreadyFollowingException;
+import com.bluster.user.exception.IdenticalIdException;
+import com.bluster.user.exception.NotFollowingException;
 import com.bluster.user.exception.UserNotFoundException;
+import com.bluster.user.model.FolloweringData;
 import com.bluster.user.model.UserData;
+import com.bluster.user.repository.FolloweringRepository;
 import com.bluster.user.repository.UserRepository;
 import com.bluster.user.service.api.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.Date;
 
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final FolloweringRepository followeringRepository;
 
     @Override
     @Transactional(readOnly = true)
     public UserData getProfile(Long userId) {
-        return userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        return userRepository.findById(userId)
+            .orElseThrow(() -> new UserNotFoundException(userId));
+    }
+
+    @Override
+    @Transactional
+    public void followUser(Long userId, Long followId) {
+
+        if (userId.equals(followId)) {
+            throw new IdenticalIdException();
+        }
+
+        UserData user = userRepository.findById(userId)
+            .orElseThrow(() -> new IllegalArgumentException("Invalid user Id: " + userId));
+        UserData follow = userRepository.findById(followId)
+            .orElseThrow(() -> new IllegalArgumentException("Invalid follow user Id: " + followId));
+
+        if (user.getFollowings().stream().anyMatch(f -> f.getFollowing().getId().equals(followId))) {
+            throw new AlreadyFollowingException(userId, followId);
+        }
+        FolloweringData followeringData = FolloweringData.builder()
+            .id(new FolloweringData.FolloweringPK(userId, followId))
+            .following(follow)
+            .follower(user)
+            .start(new Date(System.currentTimeMillis()))
+            .build();
+
+        followeringRepository.save(followeringData);
+    }
+
+    @Override
+    @Transactional
+    public void unfollowUser(Long userId, Long followId) {
+
+        if (userId.equals(followId)) {
+            throw new IdenticalIdException();
+        }
+
+        UserData user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        UserData follow = userRepository.findById(followId).orElseThrow(() -> new UserNotFoundException(userId));
+
+        if (!user.getFollowings().stream().anyMatch(f -> f.getFollowing().getId().equals(followId))) {
+            throw new NotFollowingException(userId, followId);
+        }
+
+        FolloweringData followeringData = followeringRepository.findById(new FolloweringData.FolloweringPK(userId, followId))
+            .orElseThrow(() -> new IllegalArgumentException("Cannot find follow record"));
+        followeringRepository.delete(followeringData);
     }
 }

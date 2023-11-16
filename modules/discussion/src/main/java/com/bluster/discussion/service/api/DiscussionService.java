@@ -17,6 +17,8 @@ public interface DiscussionService {
 
     Page<DiscussionData> findByTag(String tagName, Pageable pageable);
 
+    DiscussionData findById(Long id);
+
     Page<DiscussionData> getPageOfDiscussions(Pageable pageable);
 
     Map<String, Long> react(Long discussionId, Long userId, ReactionEnum reaction);
@@ -25,5 +27,6 @@ public interface DiscussionService {
 
     void deleteTag(Long discussionId, TagData tag, Long userId);
 
+    Page<DiscussionData> getSubscriptionFeed(Pageable pageable, Long id);
     Page<DiscussionData> getDiscussionByUser(Long userId, Pageable pageable);
 }

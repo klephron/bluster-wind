@@ -5,26 +5,25 @@ import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.mapper.PollOptionMapper;
 import com.bluster.discussion.controller.mapper.ReactionsMapper;
 import com.bluster.discussion.controller.mapper.TagMapper;
-import com.bluster.discussion.controller.model.TagDTO;
-import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.PollData;
-import com.bluster.discussion.model.PollOptionData;
 import com.bluster.discussion.controller.model.DiscussionCreateDto;
 import com.bluster.discussion.controller.model.DiscussionDTO;
 import com.bluster.discussion.controller.model.ReactionsDTO;
+import com.bluster.discussion.controller.model.TagDTO;
+import com.bluster.discussion.controller.service.FillDiscussionService;
+import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.PollData;
+import com.bluster.discussion.model.PollOptionData;
 import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.service.api.DiscussionService;
 import com.bluster.discussion.service.api.TagService;
-import com.bluster.security.UserDetailsImpl;
+import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -39,18 +38,17 @@ import java.util.List;
 public class DiscussionController implements DiscussionApi {
 
     private final DiscussionService discussionService;
-    private final DiscussionMapper discussionMapper;
-    private final PollOptionMapper pollOptionMapper;
+    private final FillDiscussionService fillDiscussionService;
+    private final UserAuthService userAuthService;
     private final TagService tagService;
+    private final PollOptionMapper pollOptionMapper;
     private final TagMapper tagMapper;
     private final ReactionsMapper reactionsMapper;
+    private final DiscussionMapper discussionMapper;
 
     @Override
     public ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDto request) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
+        Long userId = userAuthService.getUserId();
 
         DiscussionData discussion = DiscussionData.builder()
             .title(request.getDiscussionTitle())
@@ -81,15 +79,19 @@ public class DiscussionController implements DiscussionApi {
     @Override
     public Page<DiscussionDTO> findByTag(@PathVariable String tagName, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<DiscussionData> pageOfDiscussions =  discussionService.findByTag(tagName, pageable);
-        return pageOfDiscussions.map(discussionMapper::mapFromDiscussionData);
+        Page<DiscussionData> pageOfDiscussions = discussionService.findByTag(tagName, pageable);
+        return pageOfDiscussions.map(fillDiscussionService::completeDiscussion);
+    }
+
+    @Override
+    public DiscussionDTO findById(@PathVariable Long discussionId) {
+        DiscussionData discussionData = discussionService.findById(discussionId);
+        return fillDiscussionService.completeDiscussion(discussionData);
     }
 
     @Override
     public ResponseEntity<ReactionsDTO> react(Long discussionId, ReactionEnum reaction) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
+        Long userId = userAuthService.getUserId();
 
         ReactionsDTO reactionsDTO = reactionsMapper.mapToDTO(discussionService.react(discussionId, userId, reaction));
 
@@ -98,9 +100,7 @@ public class DiscussionController implements DiscussionApi {
 
     @Override
     public ResponseEntity<Void> deleteDiscussion(Long discussionId) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
+        Long userId = userAuthService.getUserId();
 
         discussionService.deleteDiscussion(discussionId, userId);
         return new ResponseEntity<>(HttpStatus.OK);
@@ -108,10 +108,7 @@ public class DiscussionController implements DiscussionApi {
 
     @Override
     public ResponseEntity<Void> deleteTag(Long discussionId, TagDTO tag) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
+        Long userId = userAuthService.getUserId();
 
         TagData tagData = tagMapper.mapFromTagDTO(tag);
         discussionService.deleteTag(discussionId, tagData, userId);

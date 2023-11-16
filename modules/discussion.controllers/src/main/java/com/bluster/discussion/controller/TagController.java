@@ -20,7 +20,7 @@ public class TagController implements TagApi {
 
     @Override
     public List<TagDTO> getAllTags() {
-        return tagService.findAllTags().stream().map(tagMapper::mapFromTagData).toList();
+        return tagService.getAllTags().stream().map(tagMapper::mapFromTagData).toList();
     }
 
     @GetMapping("/{title}")

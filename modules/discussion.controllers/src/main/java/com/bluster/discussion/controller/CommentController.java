@@ -9,6 +9,7 @@ import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.model.enums.StatusEnum;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.security.UserDetailsImpl;
+import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class CommentController implements CommentApi {
 
     private final CommentService commentService;
+    private final UserAuthService userAuthService;
     private final ReactionsMapper reactionsMapper;
 
     @Override
@@ -57,11 +59,9 @@ public class CommentController implements CommentApi {
 
     @Override
     public ResponseEntity<ReactionsDTO> react(Long commentId, ReactionEnum reaction) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
+        Long userId = userAuthService.getUserId();
 
-        ReactionsDTO reactionsDTO = reactionsMapper.mapToDTO(commentService.react(commentId, userId, reaction));
+        ReactionsDTO reactionsDTO = reactionsMapper.mapToDTO(commentService.reactToComment(commentId, userId, reaction));
         return new ResponseEntity<>(reactionsDTO, HttpStatus.OK);
     }
 }

@@ -27,11 +27,10 @@ public class AccessValidatorServiceImpl implements AccessValidatorService {
     @Override
     @Transactional(readOnly = true)
     public boolean checkAccessToDiscussion(Long discussionId, Long userId) {
-        if(discussionRepository.existsByIdAndUserId(discussionId, userId)) {
+        if (discussionRepository.existsByIdAndUserId(discussionId, userId)) {
             return true;
-        }
-        else {
-            UserData user = userRepository.findById(userId).orElseThrow(()->new UserNotFoundException(userId));
+        } else {
+            UserData user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
             AccountType accountType = accountTypeRepository.findById(user.getAccountTypeId().getId())
                 .orElseThrow(AccountTypeNotFoundException::new).getName();
 

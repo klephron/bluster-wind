@@ -1,11 +1,15 @@
 package com.bluster.discussion.controller.model;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Set;
 
 import static com.bluster.discussion.controller.model.DiscussionDTO.*;
@@ -17,7 +21,7 @@ import static com.bluster.discussion.controller.model.DiscussionDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Discussion")
 @JsonPropertyOrder({
-    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, POLL_PROPERTY, TAGS_PROPERTY
+    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, POLL_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COMMENTS_PROPERTY, WATCH_COUNT_PROPERTY
 })
 public class DiscussionDTO {
 
@@ -36,8 +40,53 @@ public class DiscussionDTO {
     public static final String POLL_PROPERTY = "poll";
     private PollDTO poll;
 
+    public static final String COUNT_LIKES_PROPERTY = "countLikes";
+    private Integer countLikes;
+
+    public static final String COMMENTS_PROPERTY = "comments";
+    private List<CommentDTO> comments;
+
+    public static final String WATCH_COUNT_PROPERTY = "watchCount";
+    private Integer watchCount;
+
     public static final String TAGS_PROPERTY = "tags";
     private Set<TagDTO> tags;
+
+    @JsonProperty(COUNT_LIKES_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Integer getCountLikes() {
+        return countLikes;
+    }
+
+    @JsonProperty(COUNT_LIKES_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setCountLikes(Integer countLikes) {
+        this.countLikes = countLikes;
+    }
+
+    @JsonProperty(COMMENTS_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public List<CommentDTO> getComments() {
+        return comments;
+    }
+
+    @JsonProperty(COMMENTS_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setComments(List<CommentDTO> comments) {
+        this.comments = comments;
+    }
+
+    @JsonProperty(WATCH_COUNT_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Integer getWatchCount() {
+        return watchCount;
+    }
+
+    @JsonProperty(WATCH_COUNT_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setWatchCount(Integer watchCount) {
+        this.watchCount = watchCount;
+    }
 
     @JsonProperty(ID_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)

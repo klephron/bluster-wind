@@ -11,13 +11,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
+@Builder
+@AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Table(name = "`followering`")
@@ -26,11 +25,13 @@ public class FolloweringData {
   @EmbeddedId
   private FolloweringPK id;
 
+  // ТОТ КТО ПОДПИСАЛСЯ
   @ManyToOne
   @MapsId("followerId")
   @JoinColumn(name = "follower_id")
   private UserData follower;
 
+  // НА КОГО ПОДПИСАЛСЯ
   @ManyToOne
   @MapsId("followingId")
   @JoinColumn(name = "following_id")
@@ -40,6 +41,8 @@ public class FolloweringData {
   private Date start;
 
   @Embeddable
+  @AllArgsConstructor
+  @NoArgsConstructor
   @EqualsAndHashCode
   public static class FolloweringPK implements Serializable {
     @Column(name = "follower_id")

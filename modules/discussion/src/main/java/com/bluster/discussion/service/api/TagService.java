@@ -8,7 +8,7 @@ public interface TagService {
 
     TagData findByTitle(String title);
 
-    List<TagData> findAllTags();
+    List<TagData> getAllTags();
 
     void createTag(TagData tag);
 

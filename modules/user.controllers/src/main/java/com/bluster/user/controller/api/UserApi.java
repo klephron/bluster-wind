@@ -12,6 +12,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Tag(
@@ -44,6 +46,32 @@ public interface UserApi {
     )
     @GetMapping
     ResponseEntity<UserDTO> getProfile();
+
+    @Operation(
+        summary = "Отписаться от пользователя",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Отписка прошла успешно"
+            )
+        }
+    )
+    @PostMapping("/unfollow/{followId}")
+    void unfollowUser(@PathVariable Long followId);
+
+    @Operation(
+        summary = "Подписаться на пользователя",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Подписка прошла успешно"
+            )
+        }
+    )
+    @PostMapping("/follow/{followId}")
+    void followUser(@PathVariable Long followId);
 
     @Operation(
         summary = "Метод для получения профиля другого пользователя",

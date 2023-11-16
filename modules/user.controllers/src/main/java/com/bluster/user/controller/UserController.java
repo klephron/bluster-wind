@@ -1,17 +1,16 @@
 package com.bluster.user.controller;
 
-import com.bluster.security.UserDetailsImpl;
 import com.bluster.user.controller.api.UserApi;
 import com.bluster.user.controller.mapper.UserMapper;
 import com.bluster.user.controller.model.UserDTO;
+import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
 import com.bluster.user.service.api.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
@@ -21,17 +20,28 @@ public class UserController implements UserApi {
 
     private final UserService userService;
     private final UserMapper userMapper;
+    private final UserAuthService userAuthService;
 
     @Override
     public ResponseEntity<UserDTO> getProfile() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        Long userId = userDetails.getUser().getId();
+        Long userId = userAuthService.getUserId();
 
         UserData userData = userService.getProfile(userId);
         UserDTO userDTO = userMapper.mapFromUserData(userData);
         return new ResponseEntity<>(userDTO, HttpStatus.OK);
+    }
+    @Override
+    public void followUser(@PathVariable Long followId) {
+        Long userId = userAuthService.getUserId();
+
+        userService.followUser(userId, followId);
+    }
+
+    @Override
+    public void unfollowUser(@PathVariable Long followId) {
+        Long userId = userAuthService.getUserId();
+
+        userService.unfollowUser(userId, followId);
     }
 
     @Override

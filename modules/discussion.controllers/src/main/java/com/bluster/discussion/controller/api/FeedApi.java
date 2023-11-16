@@ -35,4 +35,18 @@ public interface FeedApi {
     @GetMapping()
     Page<DiscussionDTO> getFeed(@RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "5") @Min(1) @Max(100) int countOnPage);
+
+    @Operation(
+        summary = "Метод для получения ленты дискуссий от подписок с пагинацией",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Лента получена успешно"
+            )
+        }
+    )
+    @GetMapping("/subscriptions")
+    Page<DiscussionDTO> getSubscriptionFeed(@RequestParam(defaultValue = "0") int page,
+                                            @RequestParam(defaultValue = "5") @Min(1) @Max(100) int countOnPage);
 }

@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class PollExpirationServiceImpl implements PollExpirationService {
 
     private final PollRepository pollRepository;
-
     private final PollExpirationRepository pollExpirationRepository;
 
     @Override

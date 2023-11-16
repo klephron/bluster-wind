@@ -4,6 +4,7 @@ import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.controller.model.TagDTO;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
+
 @Component
 public class TagMapper extends ModelMapper {
 

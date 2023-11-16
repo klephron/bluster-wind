@@ -50,7 +50,7 @@ public class PollVoteInfoDTO {
 
     @JsonProperty(POLL_EXPIRED_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-        public void setPollExpired(Boolean pollExpired) {
+    public void setPollExpired(Boolean pollExpired) {
         this.pollExpired = pollExpired;
     }
 

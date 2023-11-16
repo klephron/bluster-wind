@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -26,10 +27,10 @@ import java.util.Map;
 public class CommentServiceImpl implements CommentService {
 
     private final CommentRepository commentRepository;
+    private final UserRepository userRepository;
     private final DiscussionRepository discussionRepository;
     private final ReactionService reactionService;
     private final ReactionCacheService reactionCacheService;
-    private final UserRepository userRepository;
 
     @Override
     @Transactional
@@ -52,7 +53,7 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     @Transactional
-    public Map<String, Long> react(Long commentId, Long userId, ReactionEnum reaction) {
+    public Map<String, Long> reactToComment(Long commentId, Long userId, ReactionEnum reaction) {
         CommentData commentData = commentRepository.findById(commentId)
             .orElseThrow(() -> new CommentNotFoundException(commentId));
 
@@ -65,5 +66,11 @@ public class CommentServiceImpl implements CommentService {
             .build();
 
         return reactionService.reactComment(commentReactionData);
+    }
+
+    @Override
+    @Transactional
+    public List<CommentData> findByDiscussion(DiscussionData discussionData) {
+        return commentRepository.findByDiscussion(discussionData);
     }
 }

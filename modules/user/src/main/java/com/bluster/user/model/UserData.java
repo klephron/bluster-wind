@@ -26,9 +26,11 @@ public class UserData {
   @Column(name = "user_id")
   private Long id;
 
+  // ПОДПИСКИ
   @OneToMany(mappedBy = "follower")
   Set<FolloweringData> followings = new HashSet<>();
 
+  // ПОДПИСЧИКИ
   @OneToMany(mappedBy = "following")
   Set<FolloweringData> followers = new HashSet<>();
 

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -24,14 +25,25 @@ public class TagServiceImpl implements TagService {
 
     @Override
     @Transactional
-    @Cacheable(value = REDIS_TAG_KEY, key = "#title", sync = true)
-    public TagData findByTitle(String title) {
-        return tagRepository.findByTitle(title).orElseThrow(() -> new TagNotFoundException(title));
+    public List<TagData> getAllTags() {
+        Map<Object, Object> entries = redisTemplate.opsForHash().entries(REDIS_TAG_KEY);
+        if (!entries.isEmpty()) {
+            return entries.values().stream()
+                .map(String.class::cast)
+                .map(title -> TagData.builder()
+                    .title(title)
+                    .build())
+                .toList();
+        } else {
+            return tagRepository.findAll();
+        }
     }
 
     @Override
-    public List<TagData> findAllTags() {
-        return tagRepository.findAll();
+    @Transactional
+    @Cacheable(value = REDIS_TAG_KEY, key = "#title", sync = true)
+    public TagData findByTitle(String title) {
+        return tagRepository.findByTitle(title).orElseThrow(() -> new TagNotFoundException(title));
     }
 
     @Override

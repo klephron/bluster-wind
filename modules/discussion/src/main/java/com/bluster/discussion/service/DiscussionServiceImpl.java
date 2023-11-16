@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -62,6 +63,12 @@ public class DiscussionServiceImpl implements DiscussionService {
     }
 
     @Override
+    @Transactional
+    public DiscussionData findById(Long id) {
+        return discussionRepository.findById(id).orElseThrow(() -> new DiscussionNotFoundException(id));
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public Page<DiscussionData> getPageOfDiscussions(Pageable pageable) {
         return discussionRepository.findAllByOrderByCreatedDateDesc(pageable);
@@ -89,11 +96,11 @@ public class DiscussionServiceImpl implements DiscussionService {
     @Override
     @Transactional
     public void deleteDiscussion(Long discussionId, Long userId) {
-        if(!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
+        if (!discussionRepository.existsByIdAndUserId(discussionId, userId)) {
             throw new DiscussionNotFoundException(discussionId);
         }
 
-        if(!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+        if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
             throw new NoAccessException();
         }
 
@@ -106,7 +113,7 @@ public class DiscussionServiceImpl implements DiscussionService {
         DiscussionData discussion = discussionRepository.findById(discussionId)
             .orElseThrow(() -> new DiscussionNotFoundException(discussionId));
 
-        if(!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
+        if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
             throw new NoAccessException();
         }
 
@@ -125,6 +132,19 @@ public class DiscussionServiceImpl implements DiscussionService {
         );
 
         discussionRepository.save(discussion);
+    }
+
+    @Override
+    @Transactional
+    public Page<DiscussionData> getSubscriptionFeed(Pageable pageable, Long id) {
+        UserData user = userRepository.findById(id)
+            .orElseThrow(() -> new UserNotFoundException(id));
+
+        List<Long> followingIds = user.getFollowings().stream()
+            .map(fol -> fol.getFollowing().getId())
+            .collect(Collectors.toList());
+
+        return discussionRepository.findByFollowingIds(followingIds, pageable);
     }
 
     @Override

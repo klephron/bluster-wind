@@ -35,7 +35,7 @@ public class ReactionCacheServiceImpl implements ReactionCacheService {
     public void incrementCounter(ReactableEnum entity, Long entityId, ReactionEnum reaction) {
         String entityIdStr = formEntityId(entity, entityId);
 
-        switch(reaction) {
+        switch (reaction) {
             case UPVOTE -> redisTemplate.opsForHash().increment(entityIdStr, UPVOTES, 1);
             case DOWNVOTE -> redisTemplate.opsForHash().increment(entityIdStr, DOWNVOTES, 1);
         }
@@ -64,20 +64,28 @@ public class ReactionCacheServiceImpl implements ReactionCacheService {
         String entityIdStr = formEntityId(entity, entityId);
 
         switch (reaction) {
-            case UPVOTE -> {return Long.parseLong(
-                (String) Objects.requireNonNull(redisTemplate.opsForHash().get(entityIdStr, UPVOTES))
-            );}
-            case DOWNVOTE -> {return Long.parseLong(
-                (String) Objects.requireNonNull(redisTemplate.opsForHash().get(entityIdStr, DOWNVOTES))
-            );}
+            case UPVOTE -> {
+                return Long.parseLong(
+                    (String) Objects.requireNonNull(redisTemplate.opsForHash().get(entityIdStr, UPVOTES))
+                );
+            }
+            case DOWNVOTE -> {
+                return Long.parseLong(
+                    (String) Objects.requireNonNull(redisTemplate.opsForHash().get(entityIdStr, DOWNVOTES))
+                );
+            }
         }
         return null;
     }
 
     private String formEntityId(ReactableEnum entity, Long entityId) {
-        switch(entity) {
-            case DISCUSSION -> {return DISCUSSION_PREFIX + entityId;}
-            case COMMENT -> {return COMMENT_PREFIX + entityId;}
+        switch (entity) {
+            case DISCUSSION -> {
+                return DISCUSSION_PREFIX + entityId;
+            }
+            case COMMENT -> {
+                return COMMENT_PREFIX + entityId;
+            }
             default -> throw new IllegalArgumentException();
         }
     }
