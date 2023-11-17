@@ -16,5 +16,5 @@ RUN mvn package -DskipTests
 
 FROM openjdk:17-alpine as runner
 
-COPY --from=builder "/builder/application/target/application-0.1.0.jar" application.jar
-COPY --from=builder "/builder/calculation-service/target/calculation-service-0.1.0.jar" calculation.jar
+COPY --from=builder "/builder/application/target/application-*.jar" application.jar
+COPY --from=builder "/builder/calculation-service/target/calculation-service-*.jar" calculation.jar

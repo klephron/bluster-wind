@@ -41,10 +41,6 @@ services:
 
   application:
     profiles: ["app"]
-    build:
-      context: .
-      dockerfile: backend.dockerfile
-      target: runner
     restart: always
     env_file: .env
     environment:
@@ -55,10 +51,6 @@ services:
 
   calculation:
     profiles: ["calc"]
-    build:
-      context: .
-      dockerfile: backend.dockerfile
-      target: runner
     restart: always
     env_file: .env
     environment:

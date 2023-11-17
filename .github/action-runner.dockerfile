@@ -20,7 +20,7 @@ RUN echo \
 
 RUN apt-get update
 
-RUN apt install --no-install-recommends -y docker-ce docker-ce-cli containerd.io
+RUN apt install --no-install-recommends -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin
 
 # action-runner
 RUN useradd -m runner -g docker

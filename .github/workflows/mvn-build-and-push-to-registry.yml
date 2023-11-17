@@ -1,0 +1,38 @@
+name: Build and push image to registry
+
+on: workflow_dispatch
+
+jobs:
+  build-and-push:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Run build without tests
+      run: mvn clean package -DskipTests
+
+    - name: Set environment variables
+      run: |
+        echo "IMAGE_NAME=bluster-backend-jar" >> $GITHUB_ENV
+        echo "IMAGE_VERSION=${GITHUB_SHA}" >> $GITHUB_ENV
+        echo "REGISTRY_SOCKET=90.156.229.249:5000" >> $GITHUB_ENV
+
+    - name: Run docker build and add tags
+      run: |
+        docker build -t $IMAGE_NAME:$IMAGE_VERSION -f backend-from-jar.dockerfile .
+        docker tag $IMAGE_NAME:$IMAGE_VERSION $REGISTRY_SOCKET/$IMAGE_NAME:$IMAGE_VERSION
+        docker tag $IMAGE_NAME:$IMAGE_VERSION $REGISTRY_SOCKET/$IMAGE_NAME:latest
+
+    - name: Push docker to registry
+      run: |
+        docker push $REGISTRY_SOCKET/$IMAGE_NAME:$IMAGE_VERSION
+        docker push $REGISTRY_SOCKET/$IMAGE_NAME:latest
+
+    - name: Remove local image
+      if: always()
+      run: |
+        docker image rm $IMAGE_NAME:$IMAGE_VERSION
+
+

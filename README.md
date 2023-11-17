@@ -52,26 +52,51 @@ source ./scripts/export_envs.sh .env
 
 ### Start
 
+#### Local environment
+
+```
+docker compose \
+    -f docker-compose.yml \
+    -f docker-compose.local.yml \
+    -f {docker-compose.ovrd.use-local.yml|docker-compose.ovrd.use-build.yml} \
+    -f {docker-compose.ovrd.backend-from-jar|docker-compose.ovrd.backend.yml} \
+    *{profiles} up [-d]
+```
+
+#### Dev server environment
+
+```
+docker compose \
+    -f docker-compose.yml \
+    -f docker-compose.dev.yml \
+    -f docker-compose.ovrd.use-local.yml \
+    -f docker-compose.ovrd.backend-from-registry.yml \
+    *{profiles} \
+    up [-d]
+```
+
+* use`--profile registry` to start `docker-registry`.
+
+Profiles:
+
+```
+--profile app --profile debug --profile registry \
+```
+
 #### Profiles
 
 * use `--profile debug` to start `mongo-express` and `pgadmin`
 * use `--profile app` to start `application`
 * use `--profile calc` to start `calculation-service`
 
-#### Dev environment
+#### Docker-compose overrides
 
-```
-docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.ovrd.use-{build|local}.yml *{profiles} up [-d]
-```
+* `docker-compose.ovrd.use-build.yml` - builds container with initdb files
+* `docker-compose.ovrd.use-local.yml` - mounts initdb files to container
 
-#### Prod environment
-
-```
-docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.ovrd.use-local.yml *{profiles} up [-d]
-```
-
-* use`--profile registry` to start `docker-registry` (production).
-
+* `docker-compose.ovrd.backend.yml` - build project in docker container
+* `docker-compose.ovrd.backend-from-jar.yml` - copy existing jar files to docker container
+* `docker-compose.ovrd.backend-from-registry.yml` - download from registry
 
 ### Connection to running container
 
