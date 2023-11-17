@@ -37,6 +37,10 @@
         <jjwt.version>0.11.5</jjwt.version>
         <testcontainers.version>1.19.1</testcontainers.version>
         <redis.version>5.0.2</redis.version>
+        <api.docs.url>http://localhost:8097/api-docs</api.docs.url>
+        <springdoc.openapi.maven.plugin.version>1.4</springdoc.openapi.maven.plugin.version>
+        <springdoc.openapi.webmvc.core.version>1.7.0</springdoc.openapi.webmvc.core.version>
+        <spring.boot.maven.plugin.version>3.1.5</spring.boot.maven.plugin.version>
     </properties>
 
     <dependencies>
