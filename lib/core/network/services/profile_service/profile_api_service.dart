@@ -1,0 +1,16 @@
+
+import 'package:bluster_mobile/app/chopper_client.dart';
+import 'package:chopper/chopper.dart';
+
+part 'profile_api_service.chopper.dart';
+
+@ChopperApi(baseUrl: "/api/v1/user")
+abstract class ProfileApiService extends ChopperService{
+
+  @Get()
+  Future<Response> getProfile();
+
+  static ProfileApiService create() {
+    return _$ProfileApiService(chopperClient);
+  }
+}

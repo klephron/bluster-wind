@@ -1,8 +1,5 @@
-import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
+import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
-import '../features/profile/presentation/ui/profile_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -16,9 +13,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         fontFamily: 'Evolventa'
       ),
-      home: ChangeNotifierProvider(
-        create: (_) => CreatePostViewModel(),
-        child: const ProfileScreen())
+      home: const CreatePostScreen()
     );
   }
 }
