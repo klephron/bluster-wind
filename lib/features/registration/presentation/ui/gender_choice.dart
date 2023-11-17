@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -7,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class GenderChoice extends StatefulWidget {
-  const GenderChoice({Key? key}) : super(key: key);
+  final RegistrationViewModel viewModel;
+  const GenderChoice({Key? key, required this.viewModel}) : super(key: key);
 
   @override
   State<GenderChoice> createState() => _GenderChoiceState();
@@ -17,7 +19,10 @@ class _GenderChoiceState extends State<GenderChoice> {
   int selectedElement = -1;
 
   void selectElement(int index) {
-    setState(() { selectedElement = index; });
+    setState(() {
+      selectedElement = index;
+      widget.viewModel.gender = index == 0 ? "female" : "male";
+    });
   }
 
   @override

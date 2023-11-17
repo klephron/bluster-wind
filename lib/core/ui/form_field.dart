@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 
 class DataFormField extends StatefulWidget {
   final String hint;
+  final ValueChanged<String>? onChanged;
 
-  const DataFormField({Key? key, required this.hint}) : super(key: key);
+  const DataFormField({Key? key, required this.hint, this.onChanged}) : super(key: key);
 
   @override
   State<DataFormField> createState() => _DataFormFieldState();
@@ -35,6 +36,9 @@ class _DataFormFieldState extends State<DataFormField> {
                 hintStyle: const TextStyle(color: AppColors.textHint),
                 border: InputBorder.none,
               ),
+              onChanged: (text) {
+                widget.onChanged?.call(text);
+              },
             ),
           ),
         ],
