@@ -21,4 +21,5 @@ public class TagData implements Serializable {
 
     @Column(name = "title", nullable = false)
     private String title;
+
 }

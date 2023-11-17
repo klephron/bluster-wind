@@ -35,11 +35,11 @@ databaseChangeLog:
                   type: BIGINT
                   constraints:
                     nullable: false
-#              - column:
-#                  name: poll_id
-#                  type: BIGINT
-#                  constraints:
-#                    nullable: false
+        #              - column:
+        #                  name: poll_id
+        #                  type: BIGINT
+        #                  constraints:
+        #                    nullable: false
 
         - createTable:
             tableName: poll
@@ -166,6 +166,46 @@ databaseChangeLog:
             referencedTableName: tag
             referencedColumnNames: tag_id
             constraintName: fk_discussion_tag_tag
+
+        - createTable:
+            tableName: user_fav_tag
+            columns:
+              - column:
+                  name: fav_tag_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: tag_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: false
+
+        - addUniqueConstraint:
+            tableName: user_fav_tag
+            columnNames: tag_id, user_id
+            constraintName: uk_user_fav_tag_tag_id_user_id
+
+        - addForeignKeyConstraint:
+            baseTableName: user_fav_tag
+            baseColumnNames: tag_id
+            referencedTableName: tag
+            referencedColumnNames: tag_id
+            constraintName: fk_user_fav_tag_tag
+
+        - addForeignKeyConstraint:
+            baseTableName: user_fav_tag
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_user_fav_tag_user
 
         - createTable:
             tableName: discussion_comment
