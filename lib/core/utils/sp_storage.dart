@@ -1,26 +1,29 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesStorage {
-
   final String tokenKey = "token";
-  Future<String?> getToken() async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    return preferences.getString(tokenKey);
+  static SharedPreferences? prefs;
+  static Future init() async {
+    prefs = await SharedPreferences.getInstance();
+  }
+  SharedPreferencesStorage() {
+    init();
   }
 
-  Future<void> setToken(String token) async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    preferences.setString(tokenKey, token);
+  String? getToken() {
+    return prefs?.getString(tokenKey);
   }
 
-  Future<void> removeToken() async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    preferences.remove(tokenKey);
+  void setToken(String token) {
+    prefs?.setString(tokenKey, token);
   }
 
-  Future<void> clearStorage() async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    preferences.clear();
+  void removeToken() {
+    prefs?.remove(tokenKey);
+  }
+
+  void clearStorage() {
+    prefs?.clear();
   }
 }
 

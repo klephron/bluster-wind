@@ -9,6 +9,7 @@ import 'package:bluster_mobile/features/authorization/presentation/resources/str
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 class AuthorizationPage extends StatefulWidget {
   const AuthorizationPage({super.key});
 
@@ -16,9 +17,7 @@ class AuthorizationPage extends StatefulWidget {
   State<AuthorizationPage> createState() => _AuthorizationPageState();
 }
 
-
 class _AuthorizationPageState extends State<AuthorizationPage> {
-
   @override
   Widget build(BuildContext context) {
     final textThemes = getTheme().textTheme;
@@ -67,14 +66,31 @@ class _AuthorizationPageState extends State<AuthorizationPage> {
                     });
                   },
                 ),
+                Container(
+                  alignment: Alignment.centerLeft ,
+                  padding: const EdgeInsets.only(
+                      top: Dimen.paddingVertical5,
+                      left: Dimen.paddingHorizontal28,
+                  ),
+                  child: Text(
+                    viewModel.errorMessage,
+                    style:
+                        textThemes.bodyMedium?.copyWith(color: AppColors.red),
+                  ),
+                ),
                 const Padding(
-                  padding: EdgeInsets.only(top: Dimen.paddingVertical28),
+                  padding: EdgeInsets.only(top: Dimen.paddingVertical17),
                 ),
                 DefaultButton(
                   buttonText: AuthStrings.logIn,
                   onPressed: viewModel.isButtonEnabled
                       ? () async {
-                          await viewModel.login();
+                          {
+                            setState(() {
+                              viewModel.errorMessage = "";
+                            });
+                            await viewModel.login();
+                          }
                         }
                       : null,
                 ),
