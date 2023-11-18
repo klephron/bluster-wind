@@ -5,4 +5,6 @@ import 'package:bluster_mobile/core/network/utils/either.dart';
 
 abstract class ProfileInteractor{
   Future<Either<DataError, ProfileResponse>> getProfile();
+
+  Future<Either<DataError, ProfileResponse>> getProfileById(int userId);
 }

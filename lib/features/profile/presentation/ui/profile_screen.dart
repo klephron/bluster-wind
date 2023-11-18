@@ -3,27 +3,36 @@ import 'package:bluster_mobile/features/profile/presentation/resources/strings.d
 import 'package:bluster_mobile/features/profile/presentation/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/post_card_widget.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/subscribers_card_widget.dart';
+import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'avatar_card_widget.dart';
 
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (context) => ProfileViewModel(),
+      child: _ProfileScreen(),
+    );
+  }
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreen extends StatelessWidget {
   final theme = getTheme();
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<ProfileViewModel>(context);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(

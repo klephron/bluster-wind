@@ -4,6 +4,7 @@ import 'package:bluster_mobile/core/network/services/profile_service/profile_api
 import 'package:bluster_mobile/core/network/utils/either.dart';
 import 'package:bluster_mobile/core/network/utils/repository_request.dart';
 import 'package:bluster_mobile/features/profile/domain/repository/profile_repository.dart';
+import 'package:flutter/material.dart';
 
 class ProfileRepositoryImpl extends RepositoryRequest
     implements ProfileRepository {
@@ -15,6 +16,22 @@ class ProfileRepositoryImpl extends RepositoryRequest
 
     return response.when(
         left: (left) {
+          debugPrint("left $left");
+          return Either.left(left);
+        },
+        right: ( right) {
+          debugPrint("right $right");
+          return Either.right(ProfileResponse.fromJson(right));
+        }
+    );
+  }
+
+  @override
+  Future<Either<DataError, ProfileResponse>> getProfileById(int userId) async {
+    final response = await request(api.getProfileById(userId));
+
+    return response.when(
+        left: (left){
           return Either.left(left);
         },
         right: (right) {

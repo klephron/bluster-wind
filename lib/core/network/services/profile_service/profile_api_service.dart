@@ -10,6 +10,11 @@ abstract class ProfileApiService extends ChopperService{
   @Get()
   Future<Response> getProfile();
 
+  @Get(path: "/{userId}")
+  Future<Response> getProfileById(
+      @Path("userId") int userId
+      );
+
   static ProfileApiService create() {
     return _$ProfileApiService(chopperClient);
   }

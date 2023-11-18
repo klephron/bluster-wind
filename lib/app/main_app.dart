@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
 import 'package:flutter/material.dart';
 
 class MyApp extends StatelessWidget {
@@ -13,7 +14,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         fontFamily: 'Evolventa'
       ),
-      home: const CreatePostScreen()
+      home: const ProfileScreen()
     );
   }
 }

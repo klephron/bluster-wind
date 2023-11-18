@@ -9,13 +9,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'create_poll_widget.dart';
 import 'package:provider/provider.dart';
 
-// class CreatePostScreen extends StatefulWidget {
-//   const CreatePostScreen({super.key});
-//
-//   @override
-//   State<CreatePostScreen> createState() => _CreatePostScreenState();
-// }
-
 class CreatePostScreen extends StatelessWidget {
   const CreatePostScreen({super.key});
 
