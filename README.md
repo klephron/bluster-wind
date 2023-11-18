@@ -121,6 +121,11 @@ docker compose *{*.yml} *{profiles} down [--volumes]
 * Pgadmin: [`http://localhost:5050`](http://localhost:5050)
 * Mongo Express: [`http://localhost:8081`](http://localhost:8081)
 
+## Generation of openapi.yml file with api description
+```bash
+mvn clean install -DskipTests
+```
+> The file will appear in the `target` folder in the `application` module
 
 ## Start application without docker
 
