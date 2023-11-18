@@ -13,6 +13,7 @@ class Dimen {
   static const paddingVertical90 = 90.0;
   static const paddingVertical60 = 60.0;
   static const paddingVertical12 = 12.0;
+  static const paddingVertical17 = 17.0;
   static const paddingVertical35 = 35.0;
   static const paddingVertical28 = 28.0;
   static const paddingVertical32 = 32.0;
