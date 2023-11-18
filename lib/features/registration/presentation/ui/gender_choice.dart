@@ -22,6 +22,7 @@ class _GenderChoiceState extends State<GenderChoice> {
     setState(() {
       selectedElement = index;
       widget.viewModel.gender = index == 0 ? "female" : "male";
+      widget.viewModel.checkFields();
     });
   }
 

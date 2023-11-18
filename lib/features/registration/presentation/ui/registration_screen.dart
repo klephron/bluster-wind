@@ -57,6 +57,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       padding: EdgeInsets.only(top: Dimen.paddingVertical22)),
                   DataFormField(
                     hint: RegistrationStrings.phoneNumber,
+                    inputType: TextInputType.phone,
                     onChanged: (value) {
                       setState(() {
                         viewModel.phone = value;
@@ -68,6 +69,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     hint: RegistrationStrings.nickname,
                     onChanged: (value) {
                       setState(() {
+                        viewModel.checkUsername(value);
                         viewModel.username = value;
                         viewModel.checkFields();
                       });
@@ -75,6 +77,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   ),
                   DataFormField(
                     hint: RegistrationStrings.birthDate,
+                    inputType: TextInputType.datetime,
                     onChanged: (value) {
                       setState(() {
                         viewModel.birthDate = value;
@@ -107,8 +110,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             ),
             DataFormField(
               hint: RegistrationStrings.password,
+              inputType: TextInputType.visiblePassword,
               onChanged: (value) {
                 setState(() {
+                  viewModel.checkPassword(value);
                   viewModel.password = value;
                   viewModel.checkFields();
                 });
@@ -116,6 +121,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             ),
             DataFormField(
               hint: RegistrationStrings.confirmPassword,
+              inputType: TextInputType.visiblePassword,
               onChanged: (value) {
                 setState(() {
                   viewModel.confirmPassword = value;
@@ -140,9 +146,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     ? () async {
                         setState(() {
                           viewModel.checkConfirmPassword();
-                          log("Password not confirmed");
                         });
                         if (viewModel.isPasswordConfirmed) {
+                          viewModel.errorMessage = "";
                           await viewModel.register();
                         }
                       }

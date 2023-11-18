@@ -1,12 +1,19 @@
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class DataFormField extends StatefulWidget {
   final String hint;
   final ValueChanged<String>? onChanged;
+  final TextInputType? inputType;
 
-  const DataFormField({Key? key, required this.hint, this.onChanged}) : super(key: key);
+  const DataFormField(
+      {Key? key,
+      required this.hint,
+      this.onChanged,
+      this.inputType,})
+      : super(key: key);
 
   @override
   State<DataFormField> createState() => _DataFormFieldState();
@@ -31,6 +38,7 @@ class _DataFormFieldState extends State<DataFormField> {
           ),
           Expanded(
             child: TextField(
+              keyboardType: widget.inputType,
               decoration: InputDecoration(
                 hintText: widget.hint,
                 hintStyle: const TextStyle(color: AppColors.textHint),

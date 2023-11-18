@@ -18,6 +18,8 @@ class RegistrationViewModel extends ChangeNotifier {
 
   bool isButtonEnabled = false;
   bool isPasswordConfirmed = true;
+  bool isUsernameValid = false;
+  bool isPasswordValid = false;
 
   void checkFields() {
     isButtonEnabled = phone.isNotEmpty &&
@@ -26,37 +28,50 @@ class RegistrationViewModel extends ChangeNotifier {
         location.isNotEmpty &&
         gender.isNotEmpty &&
         password.isNotEmpty &&
-        confirmPassword.isNotEmpty;
+        confirmPassword.isNotEmpty &&
+        isUsernameValid &&
+        isPasswordValid;
     notifyListeners();
   }
 
-  void checkPassword() {
-    //TODO: >6 символов, проверка на латиницу и пробелы
+  void checkPassword(String input) {
+    RegExp passwordRegex = RegExp(r'^[a-zA-Z0-9]{6,}$');
+    if (!passwordRegex.hasMatch(input)) {
+      errorMessage = RegistrationStrings.invalidPassword;
+    } else {
+      isPasswordValid = true;
+      errorMessage = "";
+    }
+    notifyListeners();
   }
 
   void checkConfirmPassword() {
     if (password == confirmPassword) {
       isPasswordConfirmed = true;
-    }
-    else {
+    } else {
       errorMessage = RegistrationStrings.wrongPassword;
       isPasswordConfirmed = false;
     }
   }
 
-  void checkUsername() {
-    //TODO: проверка на латиницу
+  void checkUsername(String input) {
+    RegExp usernameRegex = RegExp(r'^[a-zA-Z][a-zA-Z0-9]{3,24}$');
+    if (!usernameRegex.hasMatch(input)) {
+      errorMessage = RegistrationStrings.invalidUsername;
+    } else {
+      isUsernameValid = true;
+      errorMessage = "";
+    }
+    notifyListeners();
   }
-
 
   String getErrorType(DataError? e) {
     String errorType = e?.when(
-      noData: () => "Нет данных",
-      network: (_, ne) => "Ошибка сети: ${ne?.message}",
-      other: (_, __) => "Неизвестная ошибка",
-    ) ??
+          noData: () => "Нет данных",
+          network: (_, ne) => "${ne?.message}",
+          other: (_, __) => "Неизвестная ошибка",
+        ) ??
         "";
-    log("ERROR TYPE: $errorType");
     return errorType;
   }
 
@@ -69,13 +84,11 @@ class RegistrationViewModel extends ChangeNotifier {
             location: location,
             sex: gender,
             password: password));
-    response.when(
-        left: (left) {
-          errorMessage = getErrorType(left);
-          notifyListeners();
-        },
-        right: (right) {
-          //TODO
-        });
+    response.when(left: (left) {
+      errorMessage = getErrorType(left);
+      notifyListeners();
+    }, right: (right) {
+      //TODO
+    });
   }
 }
