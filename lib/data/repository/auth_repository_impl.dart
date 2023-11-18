@@ -17,7 +17,7 @@ class AuthRepositoryImpl extends RepositoryRequest implements AuthRepository {
       if (right == null) {
         return Either.left(DataError.noData());
       }
-      spStorage.setToken(right.data);
+      spStorage.setToken(right["token"]);
       return Either.right(true);
     });
   }
