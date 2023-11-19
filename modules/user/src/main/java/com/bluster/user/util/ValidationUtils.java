@@ -5,12 +5,12 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class ValidationUtils {
 
-    private static final String usernamePattern = "^[a-zA-Z_]{4,25}$";
+    private static final String usernamePattern = "^[a-zA-Z0-9]{6,}$";
     public static boolean validateUsername(String username) {
         return username.matches(usernamePattern);
     }
 
-    private static final String passwordPattern = "^[a-zA-z]{6,}$";
+    private static final String passwordPattern = "^[a-zA-Z0-9]{6,}$";
     public static boolean validatePassword(String password) {
         return password.matches(passwordPattern);
     }
