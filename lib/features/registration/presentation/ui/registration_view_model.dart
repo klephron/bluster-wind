@@ -20,6 +20,7 @@ class RegistrationViewModel extends ChangeNotifier {
   bool isPasswordConfirmed = true;
   bool isUsernameValid = false;
   bool isPasswordValid = false;
+  bool isUserRegister = false;
 
   void checkFields() {
     isButtonEnabled = phone.isNotEmpty &&
@@ -88,7 +89,7 @@ class RegistrationViewModel extends ChangeNotifier {
       errorMessage = getErrorType(left);
       notifyListeners();
     }, right: (right) {
-      //TODO
+      isUserRegister = true;
     });
   }
 }

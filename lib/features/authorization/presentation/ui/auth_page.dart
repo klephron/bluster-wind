@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:bluster_mobile/core/ui/default_button.dart';
+import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
@@ -10,14 +11,15 @@ import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class AuthorizationPage extends StatefulWidget {
-  const AuthorizationPage({super.key});
+class AuthorizationScreen extends StatefulWidget {
+  const AuthorizationScreen({super.key});
 
   @override
-  State<AuthorizationPage> createState() => _AuthorizationPageState();
+  State<AuthorizationScreen> createState() => _AuthorizationScreenState();
 }
 
-class _AuthorizationPageState extends State<AuthorizationPage> {
+class _AuthorizationScreenState extends State<AuthorizationScreen> {
+
   @override
   Widget build(BuildContext context) {
     final textThemes = getTheme().textTheme;
@@ -67,10 +69,10 @@ class _AuthorizationPageState extends State<AuthorizationPage> {
                   },
                 ),
                 Container(
-                  alignment: Alignment.centerLeft ,
+                  alignment: Alignment.centerLeft,
                   padding: const EdgeInsets.only(
-                      top: Dimen.paddingVertical5,
-                      left: Dimen.paddingHorizontal28,
+                    top: Dimen.paddingVertical5,
+                    left: Dimen.paddingHorizontal28,
                   ),
                   child: Text(
                     viewModel.errorMessage,
@@ -90,6 +92,10 @@ class _AuthorizationPageState extends State<AuthorizationPage> {
                               viewModel.errorMessage = "";
                             });
                             await viewModel.login();
+                            if (context.mounted && viewModel.isAuth) {
+                              Navigator.pushReplacementNamed(
+                                  context, "/create_post");
+                            }
                           }
                         }
                       : null,
@@ -116,13 +122,16 @@ class _AuthorizationPageState extends State<AuthorizationPage> {
                     ],
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,
                     child: Padding(
-                      padding: EdgeInsets.only(bottom: Dimen.paddingVertical60),
+                      padding: const EdgeInsets.only(
+                          bottom: Dimen.paddingVertical60),
                       child: DefaultButton(
-                        onPressed: null,
+                        onPressed: () {
+                          Navigator.pushNamed(context, "/registration");
+                        },
                         buttonText: AuthStrings.register,
                       ),
                     ),
