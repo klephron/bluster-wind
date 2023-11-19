@@ -2,6 +2,8 @@ import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
+import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -18,8 +20,8 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Evolventa'
       ),
       home: ChangeNotifierProvider(
-        create: (_) => AuthorizationViewModel(),
-        child: const AuthorizationPage())
+        create: (_) => RegistrationViewModel(),
+        child: const RegistrationScreen())
     );
   }
 }

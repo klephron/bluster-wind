@@ -32,6 +32,8 @@ migrate_working_dir/
 .pub/
 /build/
 pubspec.lock
+*.chopper.dart
+*.freezed.dart
 
 # Symbolication related
 app.*.symbols

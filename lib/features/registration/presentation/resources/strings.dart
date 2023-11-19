@@ -11,4 +11,7 @@ class RegistrationStrings {
   static const chooseGender = "Выберите ваш пол";
   static const wrongPassword = "Пароль введён неверно";
   static const end = "Завершить";
+  static const invalidUsername =
+      "Неверное имя: имя должно быть длиной от 4 до 25 символов, содержать только латиницу и цифры и не начинаться с цифры";
+  static const invalidPassword = "Неверный пароль: пароль должен быть больше 6 символов, состоять из латиницы или цифр";
 }
