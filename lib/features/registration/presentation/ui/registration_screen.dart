@@ -150,6 +150,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         if (viewModel.isPasswordConfirmed) {
                           viewModel.errorMessage = "";
                           await viewModel.register();
+                          if (context.mounted && viewModel.isUserRegister) {
+                            Navigator.pop(context);
+                          }
                         }
                       }
                     : null,

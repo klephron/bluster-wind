@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
@@ -7,21 +10,32 @@ import 'package:bluster_mobile/features/registration/presentation/ui/registratio
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    String token = spStorage.getToken() ?? "";
+    String initialRoute = (token == "") ? "/auth" : "/create_post"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        fontFamily: 'Evolventa'
-      ),
-      home: ChangeNotifierProvider(
-        create: (_) => RegistrationViewModel(),
-        child: const RegistrationScreen())
+      theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),
+      initialRoute: initialRoute,
+      routes: {
+        '/auth': (context) => ChangeNotifierProvider(
+              create: (_) => AuthorizationViewModel(),
+              child: const AuthorizationScreen(),
+            ),
+        '/registration': (context) => ChangeNotifierProvider(
+              create: (_) => RegistrationViewModel(),
+              child: const RegistrationScreen(),
+            ),
+        '/create_post': (context) => ChangeNotifierProvider(
+              create: (_) => CreatePostViewModel(),
+              child: const CreatePostScreen(),
+            ),
+      },
     );
   }
 }
