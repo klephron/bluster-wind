@@ -1,6 +1,5 @@
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
-
-import 'package:bluster_mobile/features/discussion/ui/finished_poll_with_answers.dart';
+import 'package:bluster_mobile/features/discussion/ui/created_poll.dart';
 import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/features/discussion/ui/tags.dart';
 import 'package:bluster_mobile/features/discussion/ui/user_comment.dart';
@@ -49,9 +48,16 @@ class _DiscussionWindowState extends State<DiscussionWindow> {
                         style: getTheme().textTheme.titleMedium),
                     Text(DiscussionStrings.main_text_survey,
                         style: getTheme().textTheme.bodyMedium),
-                    FinishedPollWithAnswer(
-                        viewModel: viewModel, selectedAnswerIndex: 0),
-                    Container(
+                    //ExamplePolls(),
+                    PollWidget(
+                      options: [
+                        PollOption(text: DiscussionStrings.option1),
+                        PollOption(text: DiscussionStrings.option2),
+                      ],
+                    ),
+                    //FinishedPollWithAnswer(
+                    //  viewModel: viewModel, selectedAnswerIndex: 1),
+                    SizedBox(
                       width: Dimen.width303,
                       child: Column(
                         children: [
@@ -88,4 +94,3 @@ class _DiscussionWindowState extends State<DiscussionWindow> {
         ));
   }
 }
-//TODO - нормально на папки разбить,  сделать получше отступы,  

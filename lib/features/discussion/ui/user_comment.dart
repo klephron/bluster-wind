@@ -1,5 +1,5 @@
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
-import 'package:bluster_mobile/features/discussion/strings.dart';
+import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
