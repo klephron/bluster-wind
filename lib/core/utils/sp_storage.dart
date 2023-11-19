@@ -6,7 +6,9 @@ class SharedPreferencesStorage {
   static Future init() async {
     prefs = await SharedPreferences.getInstance();
   }
-  SharedPreferencesStorage();
+  SharedPreferencesStorage() {
+    init();
+  }
 
   String? getToken() {
     return prefs?.getString(tokenKey);

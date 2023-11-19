@@ -10,7 +10,6 @@ class AuthorizationViewModel extends ChangeNotifier {
 
   bool _loginFilled = false;
   bool _passwordFilled = false;
-  bool isAuth = false;
 
   String loginString = "";
   String passwordString = "";
@@ -43,7 +42,7 @@ class AuthorizationViewModel extends ChangeNotifier {
           notifyListeners();
         },
         right: (right) {
-          isAuth = true;
+          //TODO: SUCCESS HANDLING
     });
   }
 }
