@@ -15,12 +15,8 @@ export const App = observer(() => {
         </p>
       </div>
       <div className="flex flex-row justify-center gap-2">
-        <button onClick={() => counterStore.decrementCounter()}>
-          Decrement
-        </button>
-        <button onClick={() => counterStore.incrementCounter()}>
-          Increment
-        </button>
+        <button onClick={() => counterStore.decrementCounter()}>Decrement</button>
+        <button onClick={() => counterStore.incrementCounter()}>Increment</button>
       </div>
     </>
   );
