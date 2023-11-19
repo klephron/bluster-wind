@@ -11,11 +11,8 @@
     "generate-api": "openapi-generator-cli generate"
   },
   "dependencies": {
-<<<<<<< HEAD
     "@openapitools/openapi-generator-cli": "^2.7.0",
-=======
     "classnames": "^2.3.2",
->>>>>>> main
     "mobx": "^6.11.0",
     "mobx-react-lite": "^4.0.5",
     "react": "^18.2.0",
