@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/features/profile/presentation/model/post_card_model.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/post_card_widget.dart';
@@ -14,20 +15,30 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'avatar_card_widget.dart';
 
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+class ProfileScreen extends StatefulWidget {
+  final AccountType accountType;
+  final int? userId;
+  const ProfileScreen({super.key, required this.accountType, this.userId});
 
   @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => ProfileViewModel(),
-      child: _ProfileScreen(),
-    );
-  }
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreen extends StatelessWidget {
+class _ProfileScreenState extends State<ProfileScreen> {
   final theme = getTheme();
+
+  @override
+  void initState() {
+    super.initState();
+    switch (widget.accountType){
+      case AccountType.mine:
+        Provider.of<ProfileViewModel>(context, listen: false).getProfile();
+        break;
+      case AccountType.other:
+        Provider.of<ProfileViewModel>(context, listen: false).getProfileById(widget.userId ?? 0);
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +47,7 @@ class _ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          ProfileStrings.yourAccount,
+          widget.accountType == AccountType.mine ? ProfileStrings.yourAccount : viewModel.profileModel.username ?? "Null",
           style: theme.textTheme.bodyMedium,
         ),
         titleSpacing: 0,
@@ -56,16 +67,16 @@ class _ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Padding(
+                Padding(
                   padding:
-                  EdgeInsets.symmetric(horizontal: Dimen.paddingHorizontal13),
+                  const EdgeInsets.symmetric(horizontal: Dimen.paddingHorizontal13),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      AvatarCardWidget(),
-                      SizedBox(height: Dimen.height40),
-                      SubscribersCardWidget(),
+                      AvatarCardWidget(accountType: widget.accountType),
+                      const SizedBox(height: Dimen.height40),
+                      SubscribersCardWidget(accountType: widget.accountType),
                     ],
                   ),
                 ),

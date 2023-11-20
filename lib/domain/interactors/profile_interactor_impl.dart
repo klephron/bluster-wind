@@ -15,6 +15,16 @@ class ProfileInteractorImpl implements ProfileInteractor{
   Future<Either<DataError, ProfileResponse>> getProfileById(int userId) async{
     return await profileRepositoryImpl.getProfileById(userId);
   }
+
+  @override
+  Future<Either<DataError, bool>> followUser(int followId) async{
+    return await profileRepositoryImpl.followUser(followId);
+  }
+
+  @override
+  Future<Either<DataError, bool>> unfollowUser(int followId) async{
+    return await profileRepositoryImpl.unfollowUser(followId);
+  }
 }
 
 final profileInteractorImpl = ProfileInteractorImpl();

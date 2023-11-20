@@ -1,20 +1,25 @@
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
+import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class AvatarCardWidget extends StatefulWidget {
-  const AvatarCardWidget({super.key});
+  final AccountType accountType;
+
+  const AvatarCardWidget({super.key, required this.accountType});
 
   @override
   State<AvatarCardWidget> createState() => _AvatarCardWidgetState();
 }
 
 class _AvatarCardWidgetState extends State<AvatarCardWidget> {
-  bool isButtonSelected = false;
-
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<ProfileViewModel>(context);
+
     return Stack(
       children: [
         Container(
@@ -39,44 +44,61 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Nickname', style: getTheme().textTheme.titleMedium),
+                    Text(viewModel.profileModel.username ?? "",
+                        style: getTheme().textTheme.titleMedium),
                     const SizedBox(height: 5.0),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Девушка', style: getTheme().textTheme.bodyMedium),
+                        Text(viewModel.profileModel.sex ?? "",
+                            style: getTheme().textTheme.bodyMedium),
                         const SizedBox(height: 5.0),
-                        Text('Москва', style: getTheme().textTheme.bodyMedium),
+                        Text(viewModel.profileModel.location ?? "",
+                            style: getTheme().textTheme.bodyMedium),
                         const SizedBox(height: 5.0),
-                        Text('18 лет', style: getTheme().textTheme.bodyMedium),
+                        Text(viewModel.getAge() ?? "",
+                            style: getTheme().textTheme.bodyMedium),
                       ],
                     ),
                   ],
                 ),
               ),
-              Align(
-                alignment: Alignment.topRight,
-                child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      isButtonSelected = !isButtonSelected;
-                    });
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.all(2),
-                    width: 26.0,
-                    height: 26.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimen.radius5),
-                      color: isButtonSelected ? AppColors.red : AppColors.stroke,
-                    ),
-                    child: Icon(
-                      isButtonSelected ? Icons.add : Icons.check,
-                      color: isButtonSelected ?  AppColors.white : AppColors.grey,
+              if (widget.accountType == AccountType.other)
+                Align(
+                  alignment: Alignment.topRight,
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        if (viewModel.profileModel.isFollowed == true) {
+                          viewModel.unfollowUser(2);
+                          viewModel.profileModel.isFollowed = false;
+                        } else {
+                          viewModel.followUser(2);
+                          viewModel.profileModel.isFollowed = true;
+                        }
+                      });
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.all(2),
+                      width: 26.0,
+                      height: 26.0,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimen.radius5),
+                        color: viewModel.profileModel.isFollowed
+                            ? AppColors.red
+                            : AppColors.stroke,
+                      ),
+                      child: Icon(
+                        viewModel.profileModel.isFollowed
+                            ? Icons.add
+                            : Icons.check,
+                        color: viewModel.profileModel.isFollowed
+                            ? AppColors.white
+                            : AppColors.grey,
+                      ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

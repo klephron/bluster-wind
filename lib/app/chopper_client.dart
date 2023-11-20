@@ -15,7 +15,7 @@ final chopperClient = ChopperClient(
   services: [],
   converter: JsonDataConverter(factories),
   interceptors: [
-    HeadersInterceptor({'Bearer' : spStorage.getToken() ?? ""}),
+    HeadersInterceptor({'Authorization' : "Bearer ${spStorage.getToken() ?? "" }"}),
     HttpLoggingInterceptor()
   ],
   errorConverter: NetworkErrorConverter(),

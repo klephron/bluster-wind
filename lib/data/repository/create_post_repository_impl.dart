@@ -12,7 +12,7 @@ class CreatePostRepositoryImpl extends RepositoryRequest implements CreatePostRe
 
   @override
   Future<Either<DataError, bool>> createPost(CreatePostEntity entity) async{
-    final response = await request(api.createPost(entity.toRequest()));
+    final response = await request(api.createPost(entity.toRequest().toJson()));
     return response.when(
         left: (left) {
           return Either.left(left);

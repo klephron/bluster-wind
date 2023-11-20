@@ -10,6 +10,8 @@ class ProfileModel {
   int? followers = 0;
   int? followings = 0;
   String? accountType = "";
+  bool followsYou = false;
+  bool isFollowed = false;
 
   ProfileModel(
       {this.username,
@@ -20,7 +22,10 @@ class ProfileModel {
         this.location,
         this.followers,
         this.followings,
-        this.accountType});
+        this.accountType,
+        required this.followsYou,
+        required this.isFollowed
+      });
 
   void updateProfile(ProfileResponse response) {
     username = response.username ?? username;
@@ -32,5 +37,7 @@ class ProfileModel {
     followers = response.followers ?? followers;
     followings = response.followings ?? followings;
     accountType = response.accountType ?? accountType;
+    followsYou = response.followsYou ?? followsYou;
+    isFollowed = response.isFollowed ?? isFollowed;
   }
 }

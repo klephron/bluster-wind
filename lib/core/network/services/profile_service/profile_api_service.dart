@@ -15,6 +15,16 @@ abstract class ProfileApiService extends ChopperService{
       @Path("userId") int userId
       );
 
+  @Post(path: "/follow/{followId}")
+  Future<Response> followUser(
+      @Path("followId") int followId
+      );
+
+  @Post(path: "/unfollow/{followId}")
+  Future<Response> unfollowUser(
+      @Path("followId") int followId
+      );
+
   static ProfileApiService create() {
     return _$ProfileApiService(chopperClient);
   }

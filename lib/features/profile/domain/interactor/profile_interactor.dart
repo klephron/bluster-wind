@@ -7,4 +7,8 @@ abstract class ProfileInteractor{
   Future<Either<DataError, ProfileResponse>> getProfile();
 
   Future<Either<DataError, ProfileResponse>> getProfileById(int userId);
+
+  Future<Either<DataError, bool>> followUser(int followId);
+
+  Future<Either<DataError, bool>> unfollowUser(int followId);
 }

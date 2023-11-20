@@ -39,6 +39,34 @@ class ProfileRepositoryImpl extends RepositoryRequest
         }
     );
   }
+
+  @override
+  Future<Either<DataError, bool>> followUser(int followId) async {
+    final response = await request(api.followUser(followId));
+
+    return response.when(
+        left: (left) {
+          return Either.left(left);
+        },
+        right: (right) {
+          return Either.right(true);
+        }
+    );
+  }
+
+  @override
+  Future<Either<DataError, bool>> unfollowUser(int followId) async {
+    final response = await request(api.unfollowUser(followId));
+
+    return response.when(
+        left: (left) {
+          return Either.left(left);
+        },
+        right: (right) {
+          return Either.right(true);
+        }
+    );
+  }
 }
 
 final profileRepositoryImpl = ProfileRepositoryImpl();
