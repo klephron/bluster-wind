@@ -67,13 +67,14 @@ class _FeedScreenState extends State<FeedScreen> {
                       // refresh?
                     }
                   : () {
-                      viewModel.feedType = "home";
-                      viewModel.onChangeFeedType();
+                      setState(() {
+                        viewModel.feedType = "home";
+                      });
                     },
               icon: SvgPicture.asset(
-                "assets/home.svg",
-                colorFilter:
-                    ColorFilter.mode(viewModel.homeColor, BlendMode.srcIn),
+                viewModel.feedType == "home"
+                    ? "assets/home_filled.svg"
+                    : "assets/home.svg",
               ),
             ),
             InkWell(
@@ -98,13 +99,14 @@ class _FeedScreenState extends State<FeedScreen> {
                       // refresh?
                     }
                   : () {
-                      viewModel.feedType = "subs_feed";
-                      viewModel.onChangeFeedType();
+                      setState(() {
+                        viewModel.feedType = "subs_feed";
+                      });
                     },
               icon: SvgPicture.asset(
-                "assets/subs_feed.svg",
-                colorFilter:
-                    ColorFilter.mode(viewModel.subsColor, BlendMode.srcIn),
+                viewModel.feedType == "subs_feed"
+                    ? "assets/subs_feed_filled.svg"
+                    : "assets/subs_feed.svg",
               ),
             ),
             const Padding(padding: EdgeInsets.only(left: 97)),
