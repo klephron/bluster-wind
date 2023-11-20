@@ -10,5 +10,9 @@ public interface UserService {
 
     void unfollowUser(Long userId, Long followId);
 
+    Boolean isFollows(Long userId, Long anotherUserId);
+
+    Boolean isFollowed(Long userId, Long anotherUserId);
+
 
 }

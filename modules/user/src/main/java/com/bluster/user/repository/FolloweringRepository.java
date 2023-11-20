@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FolloweringRepository extends JpaRepository<FolloweringData, FolloweringData.FolloweringPK> {
+    boolean existsByFollowerIdAndFollowingId(Long followerId, Long followedId);
 }

@@ -1,6 +1,5 @@
 package com.bluster.user.service;
 
-import com.bluster.security.UserDetailsImpl;
 import com.bluster.user.exception.AlreadyFollowingException;
 import com.bluster.user.exception.IdenticalIdException;
 import com.bluster.user.exception.NotFollowingException;
@@ -11,8 +10,6 @@ import com.bluster.user.repository.FolloweringRepository;
 import com.bluster.user.repository.UserRepository;
 import com.bluster.user.service.api.UserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -76,5 +73,17 @@ public class UserServiceImpl implements UserService {
         FolloweringData followeringData = followeringRepository.findById(new FolloweringData.FolloweringPK(userId, followId))
             .orElseThrow(() -> new IllegalArgumentException("Cannot find follow record"));
         followeringRepository.delete(followeringData);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Boolean isFollows(Long userId, Long anotherUserId) {
+        return followeringRepository.existsByFollowerIdAndFollowingId(anotherUserId, userId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Boolean isFollowed(Long userId, Long anotherUserId) {
+        return followeringRepository.existsByFollowerIdAndFollowingId(userId, anotherUserId);
     }
 }

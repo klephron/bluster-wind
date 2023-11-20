@@ -1,5 +1,6 @@
 package com.bluster.user.controller.mapper;
 
+import com.bluster.user.controller.model.AnotherUserDTO;
 import com.bluster.user.controller.model.UserDTO;
 import com.bluster.user.model.UserData;
 import org.modelmapper.ModelMapper;
@@ -20,5 +21,21 @@ public class UserMapper extends ModelMapper {
             .followers((long) userData.getFollowers().size())
             .username(userData.getUsername())
             .build();
+  }
+
+  public AnotherUserDTO mapFromUserDataAnother(UserData userData, Boolean followsYou, Boolean isFollowed) {
+      return AnotherUserDTO.builder()
+          .accountType(userData.getAccountTypeId().getName().toString())
+          .sex(userData.getSex().getStringValue())
+          .email(userData.getEmail())
+          .phone(userData.getPhone())
+          .birthDate(userData.getBirthDate().toString())
+          .location(userData.getLocation())
+          .followings((long) userData.getFollowings().size())
+          .followers((long) userData.getFollowers().size())
+          .followsYou(followsYou)
+          .isFollowed(isFollowed)
+          .username(userData.getUsername())
+          .build();
   }
 }

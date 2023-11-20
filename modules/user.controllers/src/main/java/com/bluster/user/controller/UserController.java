@@ -2,6 +2,7 @@ package com.bluster.user.controller;
 
 import com.bluster.user.controller.api.UserApi;
 import com.bluster.user.controller.mapper.UserMapper;
+import com.bluster.user.controller.model.AnotherUserDTO;
 import com.bluster.user.controller.model.UserDTO;
 import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
@@ -30,6 +31,7 @@ public class UserController implements UserApi {
         UserDTO userDTO = userMapper.mapFromUserData(userData);
         return new ResponseEntity<>(userDTO, HttpStatus.OK);
     }
+
     @Override
     public void followUser(@PathVariable Long followId) {
         Long userId = userAuthService.getUserId();
@@ -45,7 +47,13 @@ public class UserController implements UserApi {
     }
 
     @Override
-    public ResponseEntity<UserDTO> getAnotherProfile(Long userId) {
-        return new ResponseEntity<>(userMapper.mapFromUserData(userService.getProfile(userId)), HttpStatus.OK);
+    public ResponseEntity<AnotherUserDTO> getAnotherProfile(Long userId) {
+        Long ownId = userAuthService.getUserId();
+        UserData profile = userService.getProfile(userId);
+
+        Boolean isFollows = userService.isFollows(ownId, userId);
+        Boolean isFollowed = userService.isFollowed(ownId, userId);
+
+        return new ResponseEntity<>(userMapper.mapFromUserDataAnother(profile, isFollows, isFollowed), HttpStatus.OK);
     }
 }
