@@ -1,7 +1,9 @@
 import 'package:bluster_mobile/core/network/converters/json_data_converter.dart';
 import 'package:bluster_mobile/core/network/converters/network_error_converter.dart';
-import 'package:bluster_mobile/core/network/interceptors/token_interceptor.dart';
+import 'package:bluster_mobile/core/network/interceptors/auth_token_interceptor.dart';
+import 'package:bluster_mobile/core/network/interceptors/logging_interceptor.dart';
 import 'package:bluster_mobile/core/network/response/network_response.dart';
+import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:chopper/chopper.dart';
 
 typedef JsonFactory<T> = T Function(Map<String, dynamic> json);
@@ -15,8 +17,9 @@ final chopperClient = ChopperClient(
   services: [],
   converter: JsonDataConverter(factories),
   interceptors: [
-    TokenInterceptor(),
-    HttpLoggingInterceptor(),
+    AuthTokenInterceptor(),
+    LoggingInterceptor(),// по необходимости
+    HttpLoggingInterceptor()
   ],
   errorConverter: NetworkErrorConverter(),
 );
