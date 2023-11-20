@@ -5,7 +5,7 @@ import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'bottom_post_settings.dart';
+import '../../../../core/ui/bottom_post_settings.dart';
 
 class PostCardWidget extends StatelessWidget {
   final PostCardModel data;

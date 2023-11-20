@@ -1,8 +1,8 @@
+import 'package:bluster_mobile/core/ui/post_card_widget.dart';
 import 'package:bluster_mobile/features/profile/presentation/model/post_card_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
-import 'package:bluster_mobile/features/profile/presentation/ui/bottom_post_settings.dart';
-import 'package:bluster_mobile/features/profile/presentation/ui/post_card_widget.dart';
+import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/subscribers_card_widget.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
