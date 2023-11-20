@@ -5,6 +5,8 @@ import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
+import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +19,9 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "") ? "/auth" : "/create_post"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
+    String initialRoute = (token == "")
+        ? "/auth"
+        : "/feed"; // для разрабов: сюда можно написать адрес экрана, с которым вы работаете, и он будет открываться по умолчанию
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),
@@ -34,6 +38,10 @@ class MainApp extends StatelessWidget {
         '/create_post': (context) => ChangeNotifierProvider(
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
+            ),
+        '/feed': (context) => ChangeNotifierProvider(
+              create: (_) => FeedViewModel(),
+              child: const FeedScreen(),
             ),
       },
     );

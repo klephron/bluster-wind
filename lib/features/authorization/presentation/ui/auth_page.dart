@@ -94,7 +94,7 @@ class _AuthorizationScreenState extends State<AuthorizationScreen> {
                             await viewModel.login();
                             if (context.mounted && viewModel.isAuth) {
                               Navigator.pushReplacementNamed(
-                                  context, "/create_post");
+                                  context, "/feed");
                             }
                           }
                         }

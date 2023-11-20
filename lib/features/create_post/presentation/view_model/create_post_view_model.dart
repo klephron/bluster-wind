@@ -11,6 +11,7 @@ class CreatePostViewModel extends ChangeNotifier {
   bool _descriptionFilled = false;
 
   bool isButtonEnabled = false;
+  bool isSuccess = false;
 
   int _selectedPollStyle = -1;
   String discussionTitle = "";
@@ -105,7 +106,7 @@ class CreatePostViewModel extends ChangeNotifier {
     response.when(left: (e) {
       // TODO: обработка ошибки
     }, right: (right) {
-      //TODO: обработка запроса с успешным выполнением
+      isSuccess = true;
     });
   }
 }

@@ -34,7 +34,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         leading: IconButton(
           icon: SvgPicture.asset("assets/close_icon.svg"),
           onPressed: () {
-            //Todo
+            Navigator.pop(context);
           },
         ),
         actions: <Widget>[
@@ -51,8 +51,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 foregroundColor: AppColors.grey,
               ),
               onPressed: viewModel.isButtonEnabled
-                  ? () {
-                      viewModel.createPost();
+                  ? () async {
+                      await viewModel.createPost();
+                      if (context.mounted && viewModel.isSuccess) Navigator.pop(context);
                     }
                   : null,
               child: Text(
