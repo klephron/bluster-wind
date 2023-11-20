@@ -1,0 +1,116 @@
+import 'dart:developer';
+
+import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
+import 'package:bluster_mobile/res/values/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
+
+class FeedScreen extends StatefulWidget {
+  const FeedScreen({Key? key}) : super(key: key);
+
+  @override
+  State<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends State<FeedScreen> {
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = Provider.of<FeedViewModel>(context);
+    return Scaffold(
+      appBar: AppBar(
+        elevation: 1.0,
+        backgroundColor: AppColors.white,
+        actions: [
+          IconButton(
+            onPressed: () {
+              //TODO NAV TO SEARCH
+            },
+            icon: SvgPicture.asset(
+              "assets/search.svg",
+            ),
+          ),
+          IconButton(
+            onPressed: () {
+              //TODO NAV TO NOTIFICATIONS
+            },
+            icon: SvgPicture.asset("assets/notifications.svg"),
+          ),
+        ],
+        leading: InkWell(
+          onTap: () {
+            //TODO NAV TO PROFILE
+          },
+          child: CircleAvatar(
+            radius: 15,
+            backgroundColor: Colors.transparent,
+            child: ClipOval(
+              child: Image.asset(
+                "assets/avatar_placeholder.jpg",
+                width: 29,
+                height: 29,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ),
+      ),
+      body: Container(),
+      bottomNavigationBar: BottomAppBar(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Padding(padding: EdgeInsets.only(left: 97)),
+            IconButton(
+              onPressed: (viewModel.feedType == "home")
+                  ? () {
+                      // refresh?
+                    }
+                  : () {
+                      viewModel.feedType = "home";
+                      viewModel.onChangeFeedType();
+                    },
+              icon: SvgPicture.asset(
+                "assets/home.svg",
+                colorFilter:
+                    ColorFilter.mode(viewModel.homeColor, BlendMode.srcIn),
+              ),
+            ),
+            InkWell(
+              onTap: () {
+                Navigator.pushNamed(context, "/create_post");
+              },
+              child: SizedBox(
+                width: 42,
+                height: 42,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SvgPicture.asset("assets/rect1.svg"),
+                    SvgPicture.asset("assets/plus.svg"),
+                  ],
+                ),
+              ),
+            ),
+            IconButton(
+              onPressed: (viewModel.feedType == "subs_feed")
+                  ? () {
+                      // refresh?
+                    }
+                  : () {
+                      viewModel.feedType = "subs_feed";
+                      viewModel.onChangeFeedType();
+                    },
+              icon: SvgPicture.asset(
+                "assets/subs_feed.svg",
+                colorFilter:
+                    ColorFilter.mode(viewModel.subsColor, BlendMode.srcIn),
+              ),
+            ),
+            const Padding(padding: EdgeInsets.only(left: 97)),
+          ],
+        ),
+      ),
+    );
+  }
+}
