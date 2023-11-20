@@ -8,13 +8,6 @@ class FeedViewModel extends ChangeNotifier {
   Color homeColor = AppColors.red;
   Color subsColor = AppColors.grey;
 
-  void onChangeFeedType() {
-    log(feedType);
-    homeColor = (feedType == "home") ? AppColors.red : AppColors.grey;
-    subsColor = (feedType == "subs_feed") ? AppColors.red : AppColors.grey;
-    notifyListeners();
-  }
-
   set feedType(value) {
     _feedType = value;
   }
