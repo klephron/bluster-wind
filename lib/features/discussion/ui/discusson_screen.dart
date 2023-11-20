@@ -1,4 +1,3 @@
-import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/discussion/ui/created_poll.dart';
 import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/features/discussion/ui/tags.dart';
@@ -7,7 +6,6 @@ import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:provider/provider.dart';
 
 class DiscussionWindow extends StatefulWidget {
   const DiscussionWindow({super.key});
@@ -19,7 +17,6 @@ class DiscussionWindow extends StatefulWidget {
 class _DiscussionWindowState extends State<DiscussionWindow> {
   @override
   Widget build(BuildContext context) {
-    final viewModel = Provider.of<CreatePostViewModel>(context);
     return Scaffold(
         appBar: AppBar(
           title: Text(
@@ -48,15 +45,12 @@ class _DiscussionWindowState extends State<DiscussionWindow> {
                         style: getTheme().textTheme.titleMedium),
                     Text(DiscussionStrings.main_text_survey,
                         style: getTheme().textTheme.bodyMedium),
-                    //ExamplePolls(),
                     PollWidget(
                       options: [
                         PollOption(text: DiscussionStrings.option1),
                         PollOption(text: DiscussionStrings.option2),
                       ],
                     ),
-                    //FinishedPollWithAnswer(
-                    //  viewModel: viewModel, selectedAnswerIndex: 1),
                     SizedBox(
                       width: Dimen.width303,
                       child: Column(
@@ -83,12 +77,10 @@ class _DiscussionWindowState extends State<DiscussionWindow> {
                       comment: DiscussionStrings.comment_string,
                       user_nickname: DiscussionStrings.nickname,
                       date: DiscussionStrings.date,
-                      viewModel: viewModel,
                     ),
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(top: Dimen.paddingVertical22),
-                      child: PostTegs(viewModel: viewModel),
+                    const Padding(
+                      padding: EdgeInsets.only(top: Dimen.paddingVertical22),
+                      child: PostTegs(),
                     ),
                   ])),
         ));
