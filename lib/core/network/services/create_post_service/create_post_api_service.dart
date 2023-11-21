@@ -9,7 +9,7 @@ abstract class CreatePostApiService extends ChopperService{
 
   @Post()
   Future<Response> createPost(
-      @Body() Map<String, dynamic> entity,
+      @Body() Map<String, dynamic> body,
   );
 
   static CreatePostApiService create() {

@@ -4,20 +4,21 @@ import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/features/create_post/presentation/resources/strings.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-
-class PollStyleWidget extends StatefulWidget {
-  final CreatePostViewModel viewModel;
-  const PollStyleWidget({super.key, required this.viewModel});
-
-  @override
-  State<PollStyleWidget> createState() => _PollStyleWidgetState();
-}
-
-class _PollStyleWidgetState extends State<PollStyleWidget> {
+class PollStyleWidget extends StatelessWidget {
+  const PollStyleWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<CreatePostViewModel>(context);
+
+    void selectElement(int index) {
+      if (viewModel.selectedPollStyle != index ) {
+        viewModel.selectedPollStyle = index;
+      }
+    }
+
     return Center(
       child: Column(
         children: [
@@ -29,7 +30,7 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                 children: [
                   PollStyleElement(
                     index: 0,
-                    isSelected: widget.viewModel.selectedPollStyle == 0,
+                    isSelected: viewModel.selectedPollStyle == 0,
                     onSelect: selectElement,
                     color: Colors.black,
                     text: CreatePostStrings.standart,
@@ -38,7 +39,7 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                   ),
                   PollStyleElement(
                     index: 1,
-                    isSelected: widget.viewModel.selectedPollStyle == 1,
+                    isSelected: viewModel.selectedPollStyle == 1,
                     onSelect: selectElement,
                     color: AppColors.moodGreen,
                     text: CreatePostStrings.closerToNature,
@@ -47,7 +48,7 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                   ),
                   PollStyleElement(
                     index: 2,
-                    isSelected: widget.viewModel.selectedPollStyle == 2,
+                    isSelected: viewModel.selectedPollStyle == 2,
                     onSelect: selectElement,
                     color: AppColors.moodYellow,
                     text: CreatePostStrings.sunnyMorning,
@@ -67,7 +68,7 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                 children: [
                   PollStyleElement(
                     index: 3,
-                    isSelected: widget.viewModel.selectedPollStyle == 3,
+                    isSelected: viewModel.selectedPollStyle == 3,
                     onSelect: selectElement,
                     color: AppColors.moodPink,
                     text: CreatePostStrings.gentleSakura,
@@ -76,7 +77,7 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                   ),
                   PollStyleElement(
                     index: 4,
-                    isSelected: widget.viewModel.selectedPollStyle == 4,
+                    isSelected: viewModel.selectedPollStyle == 4,
                     onSelect: selectElement,
                     color: AppColors.moodBlue,
                     text: CreatePostStrings.cozyWinter,
@@ -85,7 +86,7 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
                   ),
                   PollStyleElement(
                     index: 5,
-                    isSelected: widget.viewModel.selectedPollStyle == 5,
+                    isSelected: viewModel.selectedPollStyle == 5,
                     onSelect: selectElement,
                     color: AppColors.moodRed,
                     text: CreatePostStrings.combatReadiness,
@@ -99,12 +100,6 @@ class _PollStyleWidgetState extends State<PollStyleWidget> {
         ],
       ),
     );
-  }
-
-  void selectElement(int index) {
-      if (widget.viewModel.selectedPollStyle != index ) {
-        widget.viewModel.selectedPollStyle = index;
-      }
   }
 }
 

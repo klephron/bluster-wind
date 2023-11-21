@@ -1,10 +1,12 @@
-import 'dart:developer';
 
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
+import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
+import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +19,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "") ? "/auth" : "/create_post"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
+    String initialRoute = (token == "") ? "/auth" : "/profile"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),
@@ -35,6 +37,10 @@ class MainApp extends StatelessWidget {
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
+        '/profile': (context) => ChangeNotifierProvider(
+          create: (_) => ProfileViewModel(),
+          child: const ProfileScreen(accountType: AccountType.mine, userId: null),
+        ),
       },
     );
   }

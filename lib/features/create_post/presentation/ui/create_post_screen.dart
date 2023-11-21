@@ -9,13 +9,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'create_poll_widget.dart';
 import 'package:provider/provider.dart';
 
-class CreatePostScreen extends StatefulWidget {
+class CreatePostScreen extends StatelessWidget {
   const CreatePostScreen({super.key});
 
   @override
-  State<CreatePostScreen> createState() => _CreatePostScreenState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (context) => CreatePostViewModel(),
+      child: _CreatePostScreen(),
+    );
+  }
 }
-class _CreatePostScreenState extends State<CreatePostScreen> {
+
+class _CreatePostScreen extends StatelessWidget {
   final theme = getTheme();
 
   @override
@@ -86,8 +92,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       border: InputBorder.none,
                       isDense: true),
                   onChanged: (value) {
-                    if ((viewModel.discussionTitle.isEmpty && value.isNotEmpty) ||
-                        (viewModel.discussionTitle.isNotEmpty && value.isEmpty)) {
+                    if ((viewModel.discussionTitle.isEmpty &&
+                            value.isNotEmpty) ||
+                        (viewModel.discussionTitle.isNotEmpty &&
+                            value.isEmpty)) {
                       viewModel.discussionTitle = value;
                       viewModel.checkFields();
                     } else {
@@ -118,7 +126,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       }
                     }),
               ),
-              CreatePollWidget(viewModel: viewModel),
+              const CreatePollWidget(),
               Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(
@@ -129,10 +137,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 ),
               ),
               const SizedBox(height: 5),
-              /*ChangeNotifierProvider(
-                  create: (context) => CreatePostViewModel(),
-                  child: */
-              PollStyleWidget(viewModel: viewModel),
+              const PollStyleWidget(),
               const SizedBox(height: Dimen.height16),
               Text(
                 CreatePostStrings.enterTags,
