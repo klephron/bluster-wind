@@ -1,11 +1,11 @@
-import 'package:bluster_mobile/features/profile/presentation/model/post_card_model.dart';
+import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/ui/bottom_post_settings.dart';
+import '../../../../../core/ui/bottom_post_settings.dart';
 
 class PostCardWidget extends StatelessWidget {
   final PostCardModel data;

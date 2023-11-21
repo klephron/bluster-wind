@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
@@ -40,7 +39,7 @@ class MainApp extends StatelessWidget {
             ),
         '/profile': (context) => ChangeNotifierProvider(
           create: (_) => ProfileViewModel(),
-          child: const ProfileScreen(accountType: AccountType.other, userId: 1),
+          child: const ProfileScreen(accountType: AccountType.mine, userId: null),
         ),
       },
     );

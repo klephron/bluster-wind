@@ -2,7 +2,8 @@ import 'dart:developer';
 
 import 'package:bluster_mobile/core/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
-import 'package:bluster_mobile/features/profile/presentation/model/main_profile_model.dart';
+import 'package:bluster_mobile/features/profile/presentation/model/profile_model.dart';
+import 'package:bluster_mobile/utils/age_plural.dart';
 import 'package:flutter/cupertino.dart';
 
 class ProfileViewModel extends ChangeNotifier {
@@ -56,10 +57,7 @@ class ProfileViewModel extends ChangeNotifier {
 
   String? getAge() {
     DateTime today = DateTime.now();
-    if(profileModel.birthDate == null){
-      return null;
-    }
-    else if(profileModel.birthDate!.isEmpty){
+    if (profileModel.birthDate == null || profileModel.birthDate!.isEmpty) {
       return null;
     }
     DateTime birthDate = DateTime.parse(profileModel.birthDate ?? "");
@@ -69,16 +67,6 @@ class ProfileViewModel extends ChangeNotifier {
         (today.month == birthDate.month && today.day < birthDate.day)) {
       age--;
     }
-
-    String ageStr = age.toString();
-    if (age % 10 == 1 && age != 11) {
-      ageStr = '$age год';
-    } else if ((age % 10 >= 2 && age % 10 <= 4) && !(age >= 12 && age <= 14)) {
-      ageStr = '$age года';
-    } else {
-      ageStr = '$age лет';
-    }
-
-    return ageStr;
+    return age.pluralAge();
   }
 }
