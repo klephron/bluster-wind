@@ -1,12 +1,12 @@
-import React from "react";
+import { FC } from "react";
 
 
-interface Tags {
+interface TagGroupProps {
   labelName: string,
   tags: Array<string>;
 }
 
-const Tags: React.FC<Tags> = ({labelName, tags}) => {
+const TagGroup: FC<TagGroupProps> = ({labelName, tags}) => {
   return (
     <>
       <label className="block mb-2.5">{labelName}</label>
@@ -26,4 +26,4 @@ const Tags: React.FC<Tags> = ({labelName, tags}) => {
   )
 }
 
-export default Tags;
+export default TagGroup;

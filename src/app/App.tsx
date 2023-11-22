@@ -1,6 +1,6 @@
 import Button from "../shared/ui/components/Button/Button.tsx";
 import TextField from "../shared/ui/components/TextField/TextField.tsx";
-import Tags from "../shared/ui/components/Tags/Tags.tsx";
+import TagGroup from "../shared/ui/components/TagGroup/TagGroup.tsx";
 const App = () => {
 
   return (
@@ -11,9 +11,9 @@ const App = () => {
       <br /><br /><br />
       <TextField placeholder="Ваш номер телефона"/>
       <br /><br /><br />
-      <Tags labelName={"Любимые тэги"} tags={["#Одежда", "#Свидание", "#ВзаимоПомощь", ]}></Tags>
+      <TagGroup labelName={"Любимые тэги"} tags={["#Одежда", "#Свидание", "#ВзаимоПомощь", ]}></TagGroup>
       <br /><br /><br />
-      <Tags labelName={"Тэги поста"} tags={["#Одежда", "#Свидание ", "#ВзаимоПомощь", "#Свидание ", "#ВзаимоПомощь"]}></Tags>
+      <TagGroup labelName={"Тэги поста"} tags={["#Одежда", "#Свидание ", "#ВзаимоПомощь", "#Свидание ", "#ВзаимоПомощь"]}></TagGroup>
 
     </div>
   );
