@@ -11,7 +11,7 @@ const TextField = (props: React.HTMLProps<HTMLInputElement>) => {
         rounded-md
         border-solid
         border-2
-        border-round
+        border-stroke
         text-additional
         text-sm
         font-normal

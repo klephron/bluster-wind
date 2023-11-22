@@ -12,7 +12,7 @@ export default {
       mood3: "#A1C3DC",
       mood4: "#F89787",
       additional: "#BCBCBC",
-      round: "#E7E7E7",
+      stroke: "#E7E7E7",
       softGreen: "#BAE1BE",
     }
   },
