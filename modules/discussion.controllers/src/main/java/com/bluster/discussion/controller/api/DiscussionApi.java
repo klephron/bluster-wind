@@ -1,9 +1,6 @@
 package com.bluster.discussion.controller.api;
 
-import com.bluster.discussion.controller.model.DiscussionCreateDto;
-import com.bluster.discussion.controller.model.DiscussionDTO;
-import com.bluster.discussion.controller.model.ReactionsDTO;
-import com.bluster.discussion.controller.model.TagDTO;
+import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -29,7 +26,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 public interface DiscussionApi {
 
-    @PostMapping("/create")
+    @PostMapping("/poll")
     @Operation(
         summary = "Метод создания дискуссии с прикрепленным опросом",
         operationId = "",
@@ -40,7 +37,20 @@ public interface DiscussionApi {
             )
         }
     )
-    ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDto request);
+    ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDTO request);
+
+    @PostMapping("/survey")
+    @Operation(
+        summary = "Метод создания дискуссии с прикрепленными опросами",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "201",
+                description = "Создание поста прошло успешно"
+            )
+        }
+    )
+    ResponseEntity<Void> createDiscussionWithPagePoll(@RequestBody DiscussionCreateWithPollsDTO request);
 
     @GetMapping("/{tagName}")
     @Operation(
@@ -182,5 +192,5 @@ public interface DiscussionApi {
     @GetMapping("/user/{userId}")
     Page<DiscussionDTO> getDiscussionsByUser(@PathVariable Long userId, @
         RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
+                                             @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 }

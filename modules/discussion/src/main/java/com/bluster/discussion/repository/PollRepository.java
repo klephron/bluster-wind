@@ -10,4 +10,6 @@ import java.util.List;
 @Repository
 public interface PollRepository extends JpaRepository<PollData, Long> {
     List<PollData> findByExpirationDateBetween(OffsetDateTime now, OffsetDateTime futureDate);
+
+    PollData findByDiscussionId(Long discussionId);
 }

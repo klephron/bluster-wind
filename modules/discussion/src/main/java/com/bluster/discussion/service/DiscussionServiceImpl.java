@@ -4,10 +4,12 @@ import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.discussion.exception.NoAccessException;
 import com.bluster.discussion.exception.TagNotFoundException;
 import com.bluster.discussion.model.*;
+import com.bluster.discussion.model.dto.PollInfo;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.repository.PollOptionRepository;
+import com.bluster.discussion.repository.PollPageRepository;
 import com.bluster.discussion.repository.TagRepository;
 import com.bluster.discussion.service.api.*;
 import com.bluster.user.exception.UserNotFoundException;
@@ -19,8 +21,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,23 +36,29 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final ReactionService reactionService;
     private final ReactionCacheService reactionCacheService;
     private final AccessValidatorService accessValidatorService;
+    private final PollPageRepository pollPageRepository;
 
     @Override
     @Transactional
-    public void createDiscussionWithPoll(Long userId, DiscussionData discussion, PollData poll, List<PollOptionData> pollOptions) {
-
+    public void createDiscussionWithPagePoll(Long userId, PollInfo pollInfo) {
         UserData user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
-        discussion.setUser(user);
+        pollInfo.getDiscussionData().setUser(user);
 
-        DiscussionData savedDiscussion = discussionRepository.save(discussion);
-
-        poll = pollService.savePoll(poll);
-
-        for (PollOptionData option : pollOptions) {
-            option.setPoll(poll);
-            pollOptionRepository.save(option);
-            poll.getPollOption().add(option);
+        Set<PollOptionData> pollOptionData = new HashSet<>();
+        PollData pollData = pollService.savePoll(pollInfo.getPollData());
+        DiscussionData savedDiscussion = discussionRepository.save(pollInfo.getDiscussionData());
+        for (PollPageData pollPageData : pollInfo.getPollPageData()) {
+            for (PollOptionData option : pollPageData.getPollOptions()) {
+                option.setPoll(pollData);
+                option.setPollPageData(pollPageData);
+                pollOptionData.add(option);
+                pollData.getPollOption().add(option);
+            }
+            pollPageData.setPollData(pollData);
+            pollPageRepository.save(pollPageData);
         }
+
+        pollOptionRepository.saveAll(pollOptionData);
 
         reactionCacheService.createCounters(ReactableEnum.DISCUSSION, savedDiscussion.getId());
     }
@@ -150,7 +157,7 @@ public class DiscussionServiceImpl implements DiscussionService {
     @Override
     @Transactional(readOnly = true)
     public Page<DiscussionData> getDiscussionByUser(Long userId, Pageable pageable) {
-        if(!userRepository.existsById(userId)) {
+        if (!userRepository.existsById(userId)) {
             throw new UserNotFoundException(userId);
         }
 

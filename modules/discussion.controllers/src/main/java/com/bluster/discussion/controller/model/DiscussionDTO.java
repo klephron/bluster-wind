@@ -9,6 +9,7 @@ import lombok.*;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -21,7 +22,7 @@ import static com.bluster.discussion.controller.model.DiscussionDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Discussion")
 @JsonPropertyOrder({
-    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, POLL_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COMMENTS_PROPERTY, WATCH_COUNT_PROPERTY
+    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COMMENTS_PROPERTY, WATCH_COUNT_PROPERTY
 })
 public class DiscussionDTO {
 
@@ -51,6 +52,18 @@ public class DiscussionDTO {
 
     public static final String TAGS_PROPERTY = "tags";
     private Set<TagDTO> tags;
+
+    @JsonProperty(POLL_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public PollDTO getPoll() {
+        return poll;
+    }
+
+    @JsonProperty(POLL_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setPoll(PollDTO poll) {
+        this.poll = poll;
+    }
 
     @JsonProperty(COUNT_LIKES_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -137,22 +150,10 @@ public class DiscussionDTO {
         this.createdDate = OffsetDateTime.parse(createdDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
     }
 
-    @JsonProperty(POLL_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setPoll(PollDTO poll) {
-        this.poll = poll;
-    }
-
     @JsonProperty(TAGS_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTags(Set<TagDTO> tags) {
         this.tags = tags;
-    }
-
-    @JsonProperty(POLL_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public PollDTO getPoll() {
-        return poll;
     }
 
     @JsonProperty(TAGS_PROPERTY)

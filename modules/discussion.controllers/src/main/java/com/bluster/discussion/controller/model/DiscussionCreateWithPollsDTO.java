@@ -15,7 +15,7 @@ import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
-import static com.bluster.discussion.controller.model.DiscussionCreateDto.*;
+import static com.bluster.discussion.controller.model.DiscussionCreateWithPollsDTO.*;
 
 @ToString
 @EqualsAndHashCode
@@ -23,10 +23,10 @@ import static com.bluster.discussion.controller.model.DiscussionCreateDto.*;
 @NoArgsConstructor
 @JsonTypeName("DiscussionCreate")
 @JsonPropertyOrder({
-    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY, POLL_OPTIONS_PROPERTY,
-    POLL_DESIGN_PROPERTY, TAGS_PROPERTY, EXPIRATION_POLL_DATE_PROPERTY
+    DISCUSSION_TITLE_PROPERTY, DISCUSSION_TEXT_PROPERTY,
+    POLL_BUILD_PROPERTY, TAGS_PROPERTY,
 })
-public class DiscussionCreateDto {
+public class DiscussionCreateWithPollsDTO {
 
     public static final String DISCUSSION_TITLE_PROPERTY = "discussionTitle";
     private String discussionTitle;
@@ -34,17 +34,17 @@ public class DiscussionCreateDto {
     public static final String DISCUSSION_TEXT_PROPERTY = "discussionText";
     private String discussionText;
 
-    public static final String EXPIRATION_POLL_DATE_PROPERTY = "expirationPollDate";
-    private OffsetDateTime expirationPollDate;
+    public static final String TAGS_PROPERTY = "tags";
+    private Set<TagDTO> tags;
 
-    public static final String POLL_OPTIONS_PROPERTY = "pollOptions";
-    private Set<PollOptionDTO> pollOptions;
+    public static final String POLL_BUILD_PROPERTY = "votingPage";
+    private VotingPageDTO votingPage;
 
     public static final String POLL_DESIGN_PROPERTY = "pollDesign";
     private PollDesignEnum pollDesign;
 
-    public static final String TAGS_PROPERTY = "tags";
-    private Set<TagDTO> tags;
+    public static final String EXPIRATION_POLL_DATE_PROPERTY = "expirationPollDate";
+    private OffsetDateTime expirationPollDate;
 
     @JsonProperty(EXPIRATION_POLL_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -59,6 +59,30 @@ public class DiscussionCreateDto {
         this.expirationPollDate = OffsetDateTime.parse(expirationPollDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
     }
 
+    @JsonProperty(POLL_DESIGN_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public PollDesignEnum getPollDesign() {
+        return pollDesign;
+    }
+
+    @JsonProperty(POLL_DESIGN_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setPollDesign(PollDesignEnum pollDesign) {
+        this.pollDesign = pollDesign;
+    }
+
+    @JsonProperty(POLL_BUILD_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public VotingPageDTO getVotingPage() {
+        return votingPage;
+    }
+
+    @JsonProperty(POLL_BUILD_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setVotingPage(VotingPageDTO votingPage) {
+        this.votingPage = votingPage;
+    }
+
     @JsonProperty(DISCUSSION_TITLE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDiscussionTitle() {
@@ -69,12 +93,6 @@ public class DiscussionCreateDto {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDiscussionText() {
         return discussionText;
-    }
-
-    @JsonProperty(POLL_OPTIONS_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public Set<PollOptionDTO> getPollOptions() {
-        return pollOptions;
     }
 
     @JsonProperty(TAGS_PROPERTY)
@@ -95,28 +113,9 @@ public class DiscussionCreateDto {
         this.discussionText = discussionText;
     }
 
-    @JsonProperty(POLL_OPTIONS_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setPollOptions(Set<PollOptionDTO> pollOptions) {
-        this.pollOptions = pollOptions;
-    }
-
     @JsonProperty(TAGS_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTags(Set<TagDTO> tags) {
         this.tags = tags;
-    }
-
-    @JsonProperty(POLL_DESIGN_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    @Schema(example = "BLACK")
-    public PollDesignEnum getPollDesign() {
-        return pollDesign;
-    }
-
-    @JsonProperty(POLL_DESIGN_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setPollDesign(PollDesignEnum pollDesign) {
-        this.pollDesign = pollDesign;
     }
 }

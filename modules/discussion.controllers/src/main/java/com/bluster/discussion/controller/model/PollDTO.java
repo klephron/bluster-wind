@@ -7,7 +7,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 import static com.bluster.discussion.controller.model.PollDTO.*;
 
@@ -18,15 +19,15 @@ import static com.bluster.discussion.controller.model.PollDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Poll")
 @JsonPropertyOrder({
-    ID_PROPERTY, POLL_OPTION_PROPERTY, VOTE_INFO_PROPERTY, DESIGN_PROPERTY
+    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DESIGN_PROPERTY
 })
 public class PollDTO {
 
     public static final String ID_PROPERTY = "id";
     private Long id;
 
-    public static final String POLL_OPTION_PROPERTY = "pollOption";
-    private Set<PollOptionDTO> pollOption;
+    public static final String VOTING_PAGE_PROPERTY = "pollPages";
+    private List<PollPageDTO> pollPages = new ArrayList<>();
 
     public static final String VOTE_INFO_PROPERTY = "voteInfo";
     public PollVoteInfoDTO voteInfo;
@@ -58,16 +59,16 @@ public class PollDTO {
         this.id = id;
     }
 
-    @JsonProperty(POLL_OPTION_PROPERTY)
+    @JsonProperty(VOTING_PAGE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public Set<PollOptionDTO> getPollOption() {
-        return pollOption;
+    public List<PollPageDTO> getPollPages() {
+        return pollPages;
     }
 
-    @JsonProperty(POLL_OPTION_PROPERTY)
+    @JsonProperty(VOTING_PAGE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setPollOption(Set<PollOptionDTO> pollOption) {
-        this.pollOption = pollOption;
+    public void setPollPages(List<PollPageDTO> votingPages) {
+        this.pollPages = votingPages;
     }
 
     @JsonProperty(DESIGN_PROPERTY)

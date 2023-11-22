@@ -31,6 +31,9 @@ public class PollData {
     @OneToMany(mappedBy = "poll", fetch = FetchType.LAZY)
     private Set<PollOptionData> pollOption;
 
+    @OneToMany(mappedBy = "pollData", fetch = FetchType.LAZY)
+    private Set<PollPageData> pollPageData;
+
     @Column(name = "expiration_date")
     private OffsetDateTime expirationDate;
 

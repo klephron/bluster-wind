@@ -2,6 +2,8 @@ package com.bluster.discussion.service.api;
 
 import com.bluster.discussion.model.PollData;
 
+import java.util.List;
+
 public interface PollService {
 
     PollData savePoll(PollData pollData);
@@ -11,4 +13,6 @@ public interface PollService {
     void finishPollManually(Long pollId);
 
     PollData deleteOption(Long pollId, Long pollOptionId, Long userId);
+
+    PollData findByDiscussionId(Long discussionId);
 }

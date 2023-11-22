@@ -99,6 +99,28 @@ databaseChangeLog:
             onDelete: CASCADE
 
         - createTable:
+            tableName: poll_page
+            columns:
+              - column:
+                  name: poll_page_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: poll_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_page
+            baseColumnNames: poll_id
+            referencedTableName: poll
+            referencedColumnNames: poll_id
+            constraintName: fk_poll_page_poll
+            onDelete: CASCADE
+
+        - createTable:
             tableName: poll_option
             columns:
               - column:
@@ -114,6 +136,18 @@ databaseChangeLog:
                   type: BIGINT
                   constraints:
                     nullable: false
+              - column:
+                  name: poll_page_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_option
+            baseColumnNames: poll_page_id
+            referencedTableName: poll_page
+            referencedColumnNames: poll_page_id
+            constraintName: fk_poll_option_poll_page
 
         - addForeignKeyConstraint:
             baseTableName: poll_option

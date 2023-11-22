@@ -25,6 +25,10 @@ public class PollOptionData {
     @JoinColumn(name = "poll_id", nullable = false)
     private PollData poll;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "poll_page_id")
+    private PollPageData pollPageData;
+
     @ManyToOne
     @JoinTable(
         name = "poll_vote",

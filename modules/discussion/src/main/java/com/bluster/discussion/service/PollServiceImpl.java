@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 
 @Service
@@ -59,7 +60,8 @@ public class PollServiceImpl implements PollService {
     @Override
     @Transactional
     public void finishPollManually(Long pollId) {
-        PollData poll = pollRepository.findById(pollId).orElseThrow(EntityNotFoundException::new);
+        PollData poll = pollRepository.findById(pollId)
+            .orElseThrow(() -> new PollNotFoundException(pollId));
         if (poll.getPollExpiration() != null) {
             throw new PollAlreadyExpiredException(pollId);
         }
@@ -87,4 +89,9 @@ public class PollServiceImpl implements PollService {
             .orElseThrow(() -> new PollNotFoundException(pollId));
     }
 
+    @Override
+    @Transactional
+    public PollData findByDiscussionId(Long discussionId) {
+        return pollRepository.findByDiscussionId(discussionId);
+    }
 }
