@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/ui/default_comment.dart';
 import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
@@ -60,71 +61,20 @@ class _UserCommentState extends State<UserComment> {
             borderRadius: BorderRadius.circular(Dimen.radius10),
           ),
           child: Column(children: [
-            CommentString(widget: widget),
+            CommentString(
+                comment: widget.comment,
+                date: widget.date,
+                nickname: widget.user_nickname),
             Padding(
               padding: const EdgeInsets.only(bottom: 15),
-              child: CommentString(widget: widget),
+              child: CommentString(
+                  comment: widget.comment,
+                  date: widget.date,
+                  nickname: widget.user_nickname),
             )
           ]),
         ),
       ],
-    );
-  }
-}
-
-class CommentString extends StatelessWidget {
-  const CommentString({
-    super.key,
-    required this.widget,
-  });
-
-  final UserComment widget;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 15),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                height: 20,
-                width: 20,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset('assets/user_pic.jpg'),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  widget.user_nickname,
-                  style: getTheme().textTheme.bodyMedium,
-                ),
-              ),
-              Text(widget.date, style: getTheme().textTheme.bodySmall),
-              Padding(
-                  padding: const EdgeInsets.only(left: 160),
-                  child: IconButton(
-                    icon: const Icon(
-                      Icons.more_horiz,
-                    ),
-                    onPressed: () {},
-                  )),
-            ],
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(widget.comment,
-                style: const TextStyle(
-                  fontFamily: 'Evolventa',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                )),
-          ),
-        ],
-      ),
     );
   }
 }
