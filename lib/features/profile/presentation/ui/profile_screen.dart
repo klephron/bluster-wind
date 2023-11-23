@@ -61,7 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: SvgPicture.asset("assets/close_icon.svg"),
             splashRadius: Dimen.splashRadius20,
             onPressed: () {
-              //Todo
+              Navigator.pop(context);
             },
           ),
         ),

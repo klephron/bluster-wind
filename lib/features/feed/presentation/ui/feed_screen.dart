@@ -39,7 +39,7 @@ class _FeedScreenState extends State<FeedScreen> {
         ],
         leading: InkWell(
           onTap: () {
-            //TODO NAV TO PROFILE
+            Navigator.pushNamed(context, "/profile");
           },
           child: CircleAvatar(
             radius: 15,
