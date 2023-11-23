@@ -26,7 +26,11 @@ const RadioInput = ({ checked, name, label, onChange, value, ...props }: RadioIn
         <input
           name={name}
           type="radio"
-          className={classNames("appearance-none rounded-full w-4 h-4", checked ? "bg-elements" : "bg-round", props.className)}
+          className={classNames(
+            "appearance-none rounded-full w-4 h-4",
+            checked ? "bg-elements" : "bg-stroke",
+            props.className,
+          )}
           value={value}
           checked={checked}
           onChange={e => onChange?.(e)}

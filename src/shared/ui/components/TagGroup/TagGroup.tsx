@@ -1,12 +1,9 @@
-import { FC } from "react";
-
-
 interface TagGroupProps {
-  labelName: string,
+  labelName: string;
   tags: Array<string>;
 }
 
-const TagGroup: FC<TagGroupProps> = ({labelName, tags}) => {
+const TagGroup = ({ labelName, tags }: TagGroupProps) => {
   return (
     <>
       <label className="block mb-2.5">{labelName}</label>
@@ -20,10 +17,10 @@ const TagGroup: FC<TagGroupProps> = ({labelName, tags}) => {
           px-2
         "
       >
-        {tags.join(" ")}
+        {tags.map(tag => "#" + tag).join(" ")}
       </p>
     </>
-  )
-}
+  );
+};
 
 export default TagGroup;

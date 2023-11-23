@@ -1,8 +1,14 @@
 /** @type {import('tailwindcss').Config} */
+import defaultTheme from "tailwindcss/defaultTheme";
+
 export default {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['"Evolventa"', ...defaultTheme.fontFamily.sans],
+      },
+    },
     colors: {
       base1: "#000000",
       base2: "#FFFFFF",
@@ -14,7 +20,7 @@ export default {
       additional: "#BCBCBC",
       stroke: "#E7E7E7",
       softGreen: "#BAE1BE",
-    }
+    },
   },
   plugins: [],
 };

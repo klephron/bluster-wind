@@ -1,7 +1,6 @@
 import React from "react";
 
 const TextField = (props: React.HTMLProps<HTMLInputElement>) => {
-
   return (
     <input
       className="
@@ -12,11 +11,11 @@ const TextField = (props: React.HTMLProps<HTMLInputElement>) => {
         border-solid
         border-2
         border-stroke
-        text-additional
         text-sm
         font-normal
+        text-base1
+        placeholder-additional
         focus:outline-none
-        focus:text-base1
         focus:border-0
         focus:ring-2
         focus:ring-mood4

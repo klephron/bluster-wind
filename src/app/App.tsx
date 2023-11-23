@@ -5,9 +5,9 @@ import { useState } from "react";
 import TagGroup from "../shared/ui/components/TagGroup/TagGroup.tsx";
 const App = () => {
   const genders = [
-    { value: "woman", label: "Женский"},
-    { value: "man", label: "Мужской"},
-    { value: "other", label: "Другое"},
+    { value: "woman", label: "Женский" },
+    { value: "man", label: "Мужской" },
+    { value: "other", label: "Другое" },
   ];
   const [gender, setGender] = useState(genders[0].value);
 
@@ -21,7 +21,8 @@ const App = () => {
       <br />
       <br />
       <br />
-        {genders.map(({ value, label}) => (
+      <div className="flex flex-col gap-1">
+        {genders.map(({ value, label }) => (
           <RadioInput
             key={value}
             label={label}
@@ -31,10 +32,18 @@ const App = () => {
             name="gender"
           />
         ))}
-      <br /><br /><br />
-      <TagGroup labelName={"Любимые тэги"} tags={["#Одежда", "#Свидание", "#ВзаимоПомощь", ]}></TagGroup>
-      <br /><br /><br />
-      <TagGroup labelName={"Тэги поста"} tags={["#Одежда", "#Свидание ", "#ВзаимоПомощь", "#Свидание ", "#ВзаимоПомощь"]}></TagGroup>
+      </div>
+      <br />
+      <br />
+      <br />
+      <TagGroup labelName={"Любимые тэги"} tags={["Одежда", "Свидание", "ВзаимоПомощь"]}></TagGroup>
+      <br />
+      <br />
+      <br />
+      <TagGroup
+        labelName={"Тэги поста"}
+        tags={["Одежда", "Свидание ", "ВзаимоПомощь", "Свидание ", "ВзаимоПомощь"]}
+      ></TagGroup>
     </div>
   );
 };
