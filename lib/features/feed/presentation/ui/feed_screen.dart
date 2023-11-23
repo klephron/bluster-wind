@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
+import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -42,25 +43,31 @@ class _FeedScreenState extends State<FeedScreen> {
             Navigator.pushNamed(context, "/profile");
           },
           child: CircleAvatar(
-            radius: 15,
+            radius: Dimen.splashRadius15,
             backgroundColor: Colors.transparent,
             child: ClipOval(
               child: Image.asset(
                 "assets/avatar_placeholder.jpg",
-                width: 29,
-                height: 29,
+                width: Dimen.width29,
+                height: Dimen.height29,
                 fit: BoxFit.cover,
               ),
             ),
           ),
         ),
       ),
-      body: Container(),
+      body: ElevatedButton(
+        child: Text("Tap to get some response"),
+        onPressed: () async {
+          await viewModel.getFeed();
+        },
+      ),
       bottomNavigationBar: BottomAppBar(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Padding(padding: EdgeInsets.only(left: 97)),
+            const Padding(
+                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
             IconButton(
               onPressed: (viewModel.feedType == "home")
                   ? () {
@@ -82,8 +89,8 @@ class _FeedScreenState extends State<FeedScreen> {
                 Navigator.pushNamed(context, "/create_post");
               },
               child: SizedBox(
-                width: 42,
-                height: 42,
+                width: Dimen.width42,
+                height: Dimen.height42,
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
@@ -109,7 +116,8 @@ class _FeedScreenState extends State<FeedScreen> {
                     : "assets/subs_feed.svg",
               ),
             ),
-            const Padding(padding: EdgeInsets.only(left: 97)),
+            const Padding(
+                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
           ],
         ),
       ),
