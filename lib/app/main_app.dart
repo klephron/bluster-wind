@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
@@ -7,6 +5,9 @@ import 'package:bluster_mobile/features/create_post/presentation/view_model/crea
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
+import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
+import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:flutter/material.dart';
@@ -21,27 +22,36 @@ class MainApp extends StatelessWidget {
     String token = spStorage.getToken() ?? "";
     String initialRoute = (token == "")
         ? "/auth"
-        : "/feed"; // для разрабов: сюда можно написать адрес экрана, с которым вы работаете, и он будет открываться по умолчанию
+        : "/feed";
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),
       initialRoute: initialRoute,
       routes: {
-        '/auth': (context) => ChangeNotifierProvider(
+        '/auth': (context) =>
+            ChangeNotifierProvider(
               create: (_) => AuthorizationViewModel(),
               child: const AuthorizationScreen(),
             ),
-        '/registration': (context) => ChangeNotifierProvider(
+        '/registration': (context) =>
+            ChangeNotifierProvider(
               create: (_) => RegistrationViewModel(),
               child: const RegistrationScreen(),
             ),
-        '/create_post': (context) => ChangeNotifierProvider(
+        '/create_post': (context) =>
+            ChangeNotifierProvider(
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
-        '/feed': (context) => ChangeNotifierProvider(
+        '/feed': (context) =>
+            ChangeNotifierProvider(
               create: (_) => FeedViewModel(),
-              child: const FeedScreen(),
+              child: const FeedScreen(),),
+        '/profile': (context) =>
+            ChangeNotifierProvider(
+              create: (_) => ProfileViewModel(),
+              child: const ProfileScreen(
+                  accountType: AccountType.mine, userId: null),
             ),
       },
     );
