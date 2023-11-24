@@ -9,7 +9,9 @@ extension CreatePostEntityToRequest on CreatePostEntity {
       discussionText: discussionText,
       pollTitle: pollTitle,
       pollOptions: pollOptions.map((option) => option.toRequest()).toList(),
+      pollDesign: pollDesign,
       tags: tags.map((tag) => tag.toRequest()).toList(),
+      expirationPollDate: expirationPollDate
     );
   }
 }
@@ -17,6 +19,7 @@ extension CreatePostEntityToRequest on CreatePostEntity {
 extension on PollOptions {
   PollOptionsRequest toRequest() {
     return PollOptionsRequest(
+      id: id,
       title: title
     );
   }

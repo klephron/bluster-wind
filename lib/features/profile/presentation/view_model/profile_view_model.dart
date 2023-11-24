@@ -7,7 +7,7 @@ import 'package:bluster_mobile/utils/age_plural.dart';
 import 'package:flutter/cupertino.dart';
 
 class ProfileViewModel extends ChangeNotifier {
-  final ProfileModel profileModel = ProfileModel(followsYou: false, isFollowed: false);
+  final ProfileModel profileModel = ProfileModel();
 
   Future<void> getProfile() async {
     final response = await profileInteractorImpl.getProfile();
