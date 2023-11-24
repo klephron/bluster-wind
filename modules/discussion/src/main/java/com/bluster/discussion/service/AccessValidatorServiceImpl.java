@@ -1,10 +1,10 @@
 package com.bluster.discussion.service;
 
 import com.bluster.user.exception.AccountTypeNotFoundException;
-import com.bluster.discussion.exception.PollNotFoundException;
-import com.bluster.discussion.model.PollData;
+import com.bluster.poll.exception.PollNotFoundException;
+import com.bluster.poll.model.PollData;
 import com.bluster.discussion.repository.DiscussionRepository;
-import com.bluster.discussion.repository.PollRepository;
+import com.bluster.poll.repository.PollRepository;
 import com.bluster.discussion.service.api.AccessValidatorService;
 import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.AccountType;
@@ -43,7 +43,7 @@ public class AccessValidatorServiceImpl implements AccessValidatorService {
     public boolean checkAccessToPoll(Long pollId, Long userId) {
         PollData poll = pollRepository.findById(pollId)
             .orElseThrow(() -> new PollNotFoundException(pollId));
-        Long discussionId = poll.getDiscussion().getId();
+        Long discussionId = discussionRepository.findByPollId(pollId).getId();
         return checkAccessToDiscussion(discussionId, userId);
     }
 

@@ -35,11 +35,11 @@ databaseChangeLog:
                   type: BIGINT
                   constraints:
                     nullable: false
-        #              - column:
-        #                  name: poll_id
-        #                  type: BIGINT
-        #                  constraints:
-        #                    nullable: false
+              - column:
+                  name: poll_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
 
         - createTable:
             tableName: poll
@@ -49,9 +49,6 @@ databaseChangeLog:
                   type: BIGSERIAL
                   constraints:
                     primaryKey: true
-              - column:
-                  name: discussion_id
-                  type: BIGINT
               - column:
                   name: title
                   type: VARCHAR(255)
@@ -64,6 +61,13 @@ databaseChangeLog:
               - column:
                   name: design
                   type: varchar(50)
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion
+            baseColumnNames: poll_id
+            referencedTableName: poll
+            referencedColumnNames: poll_id
+            constraintName: fk_discussion_poll
 
         - createTable:
             tableName: poll_expiration
@@ -89,14 +93,6 @@ databaseChangeLog:
             referencedTableName: poll_expiration
             referencedColumnNames: poll_expiration_id
             constraintName: fk_poll_poll_expiration
-
-        - addForeignKeyConstraint:
-            baseTableName: poll
-            baseColumnNames: discussion_id
-            referencedTableName: discussion
-            referencedColumnNames: discussion_id
-            constraintName: fk_poll_discussion
-            onDelete: CASCADE
 
         - createTable:
             tableName: poll_page

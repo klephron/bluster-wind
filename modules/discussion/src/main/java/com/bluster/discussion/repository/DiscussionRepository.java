@@ -28,4 +28,6 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
     Page<DiscussionData> findByFollowingIds(@Param("followingIds") List<Long> followingIds, Pageable pageable);
 
     Page<DiscussionData> findAllByUserIdOrderByCreatedDateDesc(Long userId, Pageable pageable);
+
+    DiscussionData findByPollId(Long pollId);
 }

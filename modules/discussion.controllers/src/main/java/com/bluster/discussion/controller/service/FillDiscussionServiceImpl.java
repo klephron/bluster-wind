@@ -1,23 +1,24 @@
 package com.bluster.discussion.controller.service;
 
-import com.bluster.discussion.controller.mapper.*;
+import com.bluster.discussion.controller.mapper.CommentMapper;
+import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.model.DiscussionDTO;
-import com.bluster.discussion.controller.model.PollDTO;
-import com.bluster.discussion.controller.model.PollVoteInfoDTO;
-import com.bluster.discussion.exception.PollOptionNotFoundException;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.PollData;
-import com.bluster.discussion.model.PollPageData;
-import com.bluster.discussion.service.PollPageServiceImpl;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.discussion.service.api.DiscussionReactionService;
-import com.bluster.discussion.service.api.PollOptionService;
-import com.bluster.discussion.service.api.PollService;
+import com.bluster.poll.controller.mapper.PollMapper;
+import com.bluster.poll.controller.mapper.PollOptionMapper;
+import com.bluster.poll.controller.mapper.PollPageMapper;
+import com.bluster.poll.controller.model.PollDTO;
+import com.bluster.poll.controller.model.PollVoteInfoDTO;
+import com.bluster.poll.exception.PollOptionNotFoundException;
+import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.PollPageData;
+import com.bluster.poll.service.api.PollOptionService;
+import com.bluster.poll.service.api.PollPageService;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.stream.Collectors;
 
 
 @Service
@@ -31,16 +32,15 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
     private final CommentMapper commentMapper;
     private final PollOptionService pollOptionService;
     private final CommentService commentService;
-    private final PollService pollService;
     private final DiscussionReactionService discussionReactionService;
     private final UserAuthService userAuthService;
-    private final PollPageServiceImpl pollPageService;
+    private final PollPageService pollPageService;
 
     @Override
     public DiscussionDTO completeDiscussion(DiscussionData discussionData) {
         Long userId = userAuthService.getUserId();
         DiscussionDTO discussionDTO = discussionMapper.mapFromDiscussionData(discussionData);
-        PollData poll = pollService.findByDiscussionId(discussionData.getId());
+        PollData poll = discussionData.getPoll();
 
 
         PollDTO pollDTO = pollMapper.mapFromPollData(poll);

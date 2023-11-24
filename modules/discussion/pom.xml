@@ -71,6 +71,18 @@
 
         <dependency>
             <groupId>com.bluster</groupId>
+            <artifactId>poll</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>poll-expiration</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.bluster</groupId>
             <artifactId>core.controllers</artifactId>
             <version>${project.version}</version>
         </dependency>

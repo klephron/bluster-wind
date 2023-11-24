@@ -1,17 +1,21 @@
 package com.bluster.discussion.service;
 
 import com.bluster.discussion.exception.DiscussionNotFoundException;
-import com.bluster.discussion.exception.NoAccessException;
+import com.bluster.poll.exception.NoAccessException;
 import com.bluster.discussion.exception.TagNotFoundException;
 import com.bluster.discussion.model.*;
+import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.PollOptionData;
+import com.bluster.poll.model.PollPageData;
 import com.bluster.discussion.model.dto.PollInfo;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.repository.DiscussionRepository;
-import com.bluster.discussion.repository.PollOptionRepository;
-import com.bluster.discussion.repository.PollPageRepository;
+import com.bluster.poll.repository.PollOptionRepository;
+import com.bluster.poll.repository.PollPageRepository;
 import com.bluster.discussion.repository.TagRepository;
 import com.bluster.discussion.service.api.*;
+import com.bluster.poll.service.api.PollService;
 import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
@@ -46,6 +50,7 @@ public class DiscussionServiceImpl implements DiscussionService {
 
         Set<PollOptionData> pollOptionData = new HashSet<>();
         PollData pollData = pollService.savePoll(pollInfo.getPollData());
+        pollInfo.getDiscussionData().setPoll(pollData);
         DiscussionData savedDiscussion = discussionRepository.save(pollInfo.getDiscussionData());
         for (PollPageData pollPageData : pollInfo.getPollPageData()) {
             for (PollOptionData option : pollPageData.getPollOptions()) {

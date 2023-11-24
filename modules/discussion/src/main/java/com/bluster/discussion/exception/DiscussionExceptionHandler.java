@@ -1,6 +1,7 @@
 package com.bluster.discussion.exception;
 
 import com.bluster.controller.model.ErrorResponse;
+import com.bluster.poll.exception.NoAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

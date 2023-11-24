@@ -1,5 +1,6 @@
 package com.bluster.discussion.model;
 
+import com.bluster.poll.model.PollData;
 import com.bluster.user.model.UserData;
 import jakarta.persistence.*;
 import lombok.*;
@@ -44,7 +45,8 @@ public class DiscussionData {
     @JoinColumn(name = "user_id")
     private UserData user;
 
-    @OneToOne(mappedBy = "discussion", fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "poll_id")
     private PollData poll;
 
     @ManyToMany

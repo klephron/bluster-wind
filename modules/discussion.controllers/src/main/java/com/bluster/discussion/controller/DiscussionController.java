@@ -5,8 +5,11 @@ import com.bluster.discussion.controller.mapper.*;
 import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.controller.service.FillDiscussionService;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.PollData;
-import com.bluster.discussion.model.PollOptionData;
+import com.bluster.poll.controller.mapper.PollOptionMapper;
+import com.bluster.poll.controller.mapper.PollPageMapper;
+import com.bluster.poll.controller.model.PollPageDTO;
+import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.PollOptionData;
 import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.model.dto.PollInfo;
 import com.bluster.discussion.model.enums.ReactionEnum;
@@ -63,7 +66,6 @@ public class DiscussionController implements DiscussionApi {
 
         PollData pollData = PollData.builder()
             .title(discussion.getTitle())
-            .discussion(discussion)
             .pollOption(new HashSet<>())
             .expirationDate(request.getExpirationPollDate())
             .design(request.getPollDesign())
@@ -110,7 +112,6 @@ public class DiscussionController implements DiscussionApi {
 
         PollData poll = PollData.builder()
             .title(discussion.getTitle())
-            .discussion(discussion)
             .pollOption(new HashSet<>())
             .expirationDate(request.getExpirationPollDate())
             .design(request.getPollDesign())

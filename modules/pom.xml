@@ -19,6 +19,9 @@
         <module>core.controllers</module>
         <module>user.controllers</module>
         <module>discussion.controllers</module>
+        <module>poll</module>
+        <module>poll.controllers</module>
+        <module>poll-expiration</module>
     </modules>
 
     <properties>

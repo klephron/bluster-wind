@@ -1,8 +1,8 @@
 package com.bluster.discussion.model.dto;
 
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.PollData;
-import com.bluster.discussion.model.PollPageData;
+import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.PollPageData;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

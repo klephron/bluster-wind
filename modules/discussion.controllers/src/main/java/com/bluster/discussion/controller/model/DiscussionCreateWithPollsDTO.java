@@ -1,6 +1,6 @@
 package com.bluster.discussion.controller.model;
 
-import com.bluster.discussion.model.enums.PollDesignEnum;
+import com.bluster.poll.model.enums.PollDesignEnum;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
