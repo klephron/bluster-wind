@@ -19,7 +19,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "") ? "/auth" : "/profile"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
+    String initialRoute = (token == "") ? "/auth" : "/create_post"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),

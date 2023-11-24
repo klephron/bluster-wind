@@ -1,60 +1,62 @@
 import 'package:bluster_mobile/domain/interactors/create_post_interactor_impl.dart';
 import 'package:bluster_mobile/features/create_post/domain/entity/create_post_entity.dart';
+import 'package:bluster_mobile/features/create_post/presentation/model/create_post_model.dart';
+import 'package:bluster_mobile/features/create_post/presentation/resources/poll_design_color_enum.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 
 class CreatePostViewModel extends ChangeNotifier {
-  bool _allPollOptionsFilled = false;
-  bool _styleSelected = false;
-  bool _hashtagsFilled = false;
-  bool _headerFilled = false;
-  bool _descriptionFilled = false;
-
-  bool isButtonEnabled = false;
-
-  int _selectedPollStyle = -1;
-  String discussionTitle = "";
-  String discussionText = "";
-  String hashtags = "";
-  List<PollOptions> pollOptions = [
-    PollOptions(title: ""),
-    PollOptions(title: "")
-  ];
+  final CreatePostModel createPostModel = CreatePostModel();
+  DateTime selectedDate = DateTime.now();
+  String selectedHours = "00";
+  String selectedMinutes = "00";
+  int currentOptionId = 2;
+  bool timePickerOpened = false;
 
   set selectedPollStyle(index) {
-    _selectedPollStyle = index;
+    createPostModel.selectedPollStyle = index;
     checkFields();
   }
 
-  int get selectedPollStyle => _selectedPollStyle;
+  void updateObservers() {
+    notifyListeners();
+  }
+
+  int get selectedPollStyle => createPostModel.selectedPollStyle;
 
   Color get screenColor {
-    return getColorFromSelectedStyle(_selectedPollStyle);
+    return getColorFromSelectedStyle(createPostModel.selectedPollStyle);
   }
 
   void addAnswerField() {
-    pollOptions.add(PollOptions(title: ''));
+    createPostModel.pollOptions
+        .add(PollOptions(id: currentOptionId++, title: ''));
     checkFields();
   }
 
   void removeAnswerField() {
-    pollOptions.removeLast();
+    createPostModel.pollOptions.removeLast();
+    currentOptionId--;
     checkFields();
   }
 
   void checkFields() {
-    _allPollOptionsFilled =
-        pollOptions.every((field) => field.title.isNotEmpty);
-    _styleSelected = _selectedPollStyle != -1;
-    _hashtagsFilled = hashtags.isNotEmpty;
-    _headerFilled = discussionTitle.isNotEmpty;
-    _descriptionFilled = discussionText.isNotEmpty;
-
-    isButtonEnabled = _allPollOptionsFilled &&
-        _styleSelected &&
-        _hashtagsFilled &&
-        _headerFilled &&
-        _descriptionFilled;
+    createPostModel.allPollOptionsFilled =
+        createPostModel.pollOptions.every((field) => field.title.isNotEmpty);
+    createPostModel.styleSelected = createPostModel.selectedPollStyle != -1;
+    createPostModel.hashtagsFilled = createPostModel.hashtags.isNotEmpty;
+    createPostModel.headerFilled = createPostModel.discussionTitle.isNotEmpty;
+    createPostModel.descriptionFilled =
+        createPostModel.discussionText.isNotEmpty;
+    createPostModel.dateFilled = DateTime.parse(_convertDateTimeToString())
+        .isAfter(
+            DateTime.now()); //проверка: выбранное время позже текущего времени
+    createPostModel.isButtonEnabled = createPostModel.allPollOptionsFilled &&
+        createPostModel.styleSelected &&
+        createPostModel.hashtagsFilled &&
+        createPostModel.headerFilled &&
+        createPostModel.descriptionFilled &&
+        createPostModel.dateFilled;
     notifyListeners();
   }
 
@@ -92,15 +94,36 @@ class CreatePostViewModel extends ChangeNotifier {
     return pollTagsList;
   }
 
+  String _convertDateTimeToString() {
+    DateTime selectedDateTime = DateTime(
+      selectedDate.year,
+      selectedDate.month,
+      selectedDate.day,
+      int.parse(selectedHours),
+      int.parse(selectedMinutes),
+    );
+    return selectedDateTime.toUtc().toIso8601String();
+  }
+
+  String _convertPollDisignToString (int index){
+    if (index >= 0 && index < PollDesignColorEnum.values.length) {
+      return PollDesignColorEnum.values[index].name;
+    } else {
+      return PollDesignColorEnum.values[0].name;
+    }
+  }
+
   Future<void> createPost() async {
-    final tags = _convertStringToPollTags(hashtags);
+    final tags = _convertStringToPollTags(createPostModel.hashtags);
 
     final response = await createPostInteractorImpl.createPost(CreatePostEntity(
-        discussionTitle: discussionTitle,
-        discussionText: discussionText,
-        pollTitle: discussionTitle,
-        pollOptions: pollOptions,
-        tags: tags));
+        discussionTitle: createPostModel.discussionTitle,
+        discussionText: createPostModel.discussionText,
+        pollTitle: createPostModel.discussionTitle,
+        pollOptions: createPostModel.pollOptions,
+        pollDesign: _convertPollDisignToString(selectedPollStyle),
+        tags: tags,
+        expirationPollDate: _convertDateTimeToString()));
 
     response.when(left: (e) {
       // TODO: обработка ошибки
