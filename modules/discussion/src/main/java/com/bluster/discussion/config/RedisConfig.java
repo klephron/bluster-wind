@@ -17,10 +17,13 @@ public class RedisConfig {
     @Value("${spring.data.redis.port}")
     private Integer redisPort;
 
+    @Value("${spring.data.redis.host}")
+    private String redisHost;
+
     @Bean
     public JedisConnectionFactory connectionFactory() {
         RedisStandaloneConfiguration configuration = new RedisStandaloneConfiguration();
-        configuration.setHostName("localhost");
+        configuration.setHostName(redisHost);
         configuration.setPort(redisPort);
         return new JedisConnectionFactory(configuration);
     }
