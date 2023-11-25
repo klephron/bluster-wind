@@ -42,7 +42,6 @@ services:
   application:
     profiles: ["app"]
     restart: always
-    env_file: .env
     environment:
       BL_SERVER_APP_POSTGRES_HOST: ${BL_SERVER_APP_POSTGRES_HOST}
     ports:
@@ -52,7 +51,6 @@ services:
   calculation:
     profiles: ["calc"]
     restart: always
-    env_file: .env
     environment:
       BL_SERVER_CALC_POSTGRES_HOST: ${BL_SERVER_CALC_POSTGRES_HOST}
     ports:
