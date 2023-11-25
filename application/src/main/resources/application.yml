@@ -16,7 +16,7 @@ spring:
     show-sql: true
   data:
     redis:
-      host: "localhost"
+      host: ${BL_SERVER_REDIS_HOST}
       port: ${BL_SERVER_REDIS_PORT}
 
 springdoc:
