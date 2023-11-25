@@ -42,9 +42,23 @@ services:
   application:
     profiles: ["app"]
     restart: always
-    env_file: .env
     environment:
       BL_SERVER_APP_POSTGRES_HOST: ${BL_SERVER_APP_POSTGRES_HOST}
+
+      BL_SERVER_POSTGRES_USERNAME: ${BL_SERVER_POSTGRES_USERNAME}
+      BL_SERVER_POSTGRES_PASSWORD: ${BL_SERVER_POSTGRES_PASSWORD}
+      BL_SERVER_POSTGRES_HOST: ${BL_SERVER_POSTGRES_HOST}
+      BL_SERVER_POSTGRES_PORT: ${BL_SERVER_POSTGRES_PORT}
+      BL_SERVER_POSTGRES_DATABASE: ${BL_SERVER_POSTGRES_DATABASE}
+
+      BL_SERVER_REDIS_HOST: ${BL_SERVER_REDIS_HOST}
+      BL_SERVER_REDIS_PORT: ${BL_SERVER_REDIS_PORT}
+
+      BL_SERVER_JWT_SECRET_KEY: ${BL_SERVER_JWT_SECRET_KEY}
+      BL_SERVER_JWT_EXPIRATION: ${BL_SERVER_JWT_EXPIRATION}
+      BL_SERVER_JWT_REFRESH_EXPIRATION: ${BL_SERVER_JWT_REFRESH_EXPIRATION}
+
+      BL_SERVER_APP_PORT: ${BL_SERVER_APP_PORT}
     ports:
       - "${BL_SERVER_APP_PORT}:${BL_SERVER_APP_PORT}"
     command: 'java -jar application.jar'
@@ -52,9 +66,8 @@ services:
   calculation:
     profiles: ["calc"]
     restart: always
-    env_file: .env
     environment:
-      BL_SERVER_CALC_POSTGRES_HOST: ${BL_SERVER_CALC_POSTGRES_HOST}
+      BL_SERVER_CALC_PORT: ${BL_SERVER_CALC_PORT}
     ports:
       - "${BL_SERVER_CALC_PORT}:${BL_SERVER_CALC_PORT}"
     command: 'java -jar calculation.jar'
