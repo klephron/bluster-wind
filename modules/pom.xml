@@ -22,6 +22,8 @@
         <module>poll</module>
         <module>poll.controllers</module>
         <module>poll-expiration</module>
+        <module>report</module>
+        <module>report.controllers</module>
     </modules>
 
     <properties>

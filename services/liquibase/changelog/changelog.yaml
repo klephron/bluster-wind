@@ -13,4 +13,6 @@ databaseChangeLog:
           file: v0.0.1/update-user-schema.yaml
     - include:
           file: v0.0.1/create-user-banned-schema.yaml
+    - include:
+          file: v0.0.1/create-report-schema.yaml
 

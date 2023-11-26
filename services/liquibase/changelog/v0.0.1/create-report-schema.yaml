@@ -1,0 +1,141 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-report-schema
+      author: EgorK
+      changes:
+        - createTable:
+            tableName: report
+            columns:
+              - column:
+                  name: report_id
+                  type: BIGSERIAL
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: considered
+                  type: BOOL
+                  defaultValue: false
+
+        - createTable:
+            tableName: discussion_report
+            columns:
+              - column:
+                  name: report_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: discussion_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: cause
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: comment_report
+            columns:
+              - column:
+                  name: report_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: comment_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: cause
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: report
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_report_user
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_report
+            baseColumnNames: discussion_id
+            referencedTableName: discussion
+            referencedColumnNames: discussion_id
+            constraintName: fk_report_discussion
+
+        - addForeignKeyConstraint:
+            baseTableName: comment_report
+            baseColumnNames: comment_id
+            referencedTableName: discussion_comment
+            referencedColumnNames: disc_comm_id
+            constraintName: fk_report_comment
+
+        - createTable:
+            tableName: report_verdict
+            columns:
+              - column:
+                  name: verdict_id
+                  type: BIGSERIAL
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: report_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: admin_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - columns:
+                  name: review_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_satisfied
+                  type: BOOL
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: report_verdict
+            baseColumnNames: report_id
+            referencedTableName: report
+            referencedColumnNames: report_id
+            constraintName: fk_report_verdict_report
+
+        - addForeignKeyConstraint:
+            baseTableName: report_verdict
+            baseColumnNames: admin_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_report_verdict_user
+
+
+

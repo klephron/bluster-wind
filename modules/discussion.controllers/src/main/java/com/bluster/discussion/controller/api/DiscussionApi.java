@@ -1,5 +1,6 @@
 package com.bluster.discussion.controller.api;
 
+import com.bluster.controller.model.ErrorResponse;
 import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,7 +15,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import com.bluster.controller.model.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/api/v1/discussion")
