@@ -1,7 +1,7 @@
 #!/bin/bash
 
 COMPOSE_FILES="docker-compose.yml docker-compose.dev.yml docker-compose.ovrd.use-local.yml docker-compose.ovrd.backend-from-registry.yml"
-PROFILES="calc app registry debug"
+PROFILES="calc app registry debug keycloak"
 
 COMPOSE_FILES_F=""
 PROFILES_F=""

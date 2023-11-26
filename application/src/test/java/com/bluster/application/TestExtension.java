@@ -46,7 +46,7 @@ public class TestExtension implements BeforeAllCallback, CloseableResource, Afte
   static void configureProperties(DynamicPropertyRegistry registry) {
     String postgresHost = dockerComposeContainer.getServiceHost("postgres", 5432);
     Integer postgresPort = dockerComposeContainer.getServicePort("postgres", 5432);
-    String postgresDatabase = System.getenv("BL_SERVER_POSTGRES_DATABASE");
+    String postgresDatabase = System.getenv("BL_APP_POSTGRES_DATABASE");
     registry.add("spring.datasource.url",
         () -> String.format("jdbc:postgresql://%s:%d/%s", postgresHost, postgresPort, postgresDatabase));
   }

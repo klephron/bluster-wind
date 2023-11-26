@@ -3,9 +3,9 @@ spring:
     type: redis
 
   datasource:
-    url: jdbc:postgresql://${BL_SERVER_APP_POSTGRES_HOST}:${BL_SERVER_POSTGRES_PORT}/${BL_SERVER_POSTGRES_DATABASE}
-    username: ${BL_SERVER_POSTGRES_USERNAME}
-    password: ${BL_SERVER_POSTGRES_PASSWORD}
+    url: jdbc:postgresql://${BL_APP_POSTGRES_HOST}:${BL_APP_POSTGRES_PORT}/${BL_APP_POSTGRES_DATABASE}
+    username: ${BL_APP_POSTGRES_USERNAME}
+    password: ${BL_APP_POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
@@ -16,8 +16,8 @@ spring:
     show-sql: true
   data:
     redis:
-      host: ${BL_SERVER_REDIS_HOST}
-      port: ${BL_SERVER_REDIS_PORT}
+      host: ${BL_APP_REDIS_HOST}
+      port: ${BL_APP_REDIS_PORT}
 
 springdoc:
   api-docs:
@@ -30,9 +30,9 @@ springdoc:
 hs-server:
   security:
     jwt:
-      secret-key: ${BL_SERVER_JWT_SECRET_KEY}
-      expiration: ${BL_SERVER_JWT_EXPIRATION}
-      refresh-expiration: ${BL_SERVER_JWT_REFRESH_EXPIRATION}
+      secret-key: ${BL_APP_JWT_SECRET_KEY}
+      expiration: ${BL_APP_JWT_EXPIRATION}
+      refresh-expiration: ${BL_APP_JWT_REFRESH_EXPIRATION}
 
 server:
-  port: ${BL_SERVER_APP_PORT}
+  port: ${BL_APP_PORT}

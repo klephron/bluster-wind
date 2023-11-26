@@ -2,9 +2,9 @@ services:
   postgres:
     restart: 'unless-stopped'
     environment:
-      POSTGRES_USER: '${BL_SERVER_POSTGRES_USERNAME}'
-      POSTGRES_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
-      POSTGRES_DATABASE: '${BL_SERVER_POSTGRES_DATABASE}'
+      POSTGRES_USER: '${BL_POSTGRES_USERNAME}'
+      POSTGRES_PASSWORD: '${BL_POSTGRES_PASSWORD}'
+      POSTGRES_APP_DATABASE: '${BL_APP_POSTGRES_DATABASE}' # for application
     volumes:
       - 'postgres-data:/var/lib/postgresql/data'
 
@@ -14,9 +14,9 @@ services:
       - postgres
     restart: 'on-failure:3'
     environment:
-      LIQUIBASE_COMMAND_USERNAME: '${BL_SERVER_POSTGRES_USERNAME}'
-      LIQUIBASE_COMMAND_PASSWORD: '${BL_SERVER_POSTGRES_PASSWORD}'
-      LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_SERVER_POSTGRES_DATABASE}'
+      LIQUIBASE_COMMAND_USERNAME: '${BL_POSTGRES_USERNAME}'
+      LIQUIBASE_COMMAND_PASSWORD: '${BL_POSTGRES_PASSWORD}'
+      LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_APP_POSTGRES_DATABASE}'
     volumes:
       - './services/liquibase/changelog:/liquibase/changelog'
       - './services/liquibase/config:/liquibase/config'
@@ -32,9 +32,9 @@ services:
     image: 'mongo:7.0'
     restart: 'unless-stopped'
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${BL_SERVER_MONGO_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${BL_SERVER_MONGO_PASSWORD}
-      MONGO_INITDB_DATABASE: ${BL_SERVER_MONGO_DATABASE}
+      MONGO_INITDB_ROOT_USERNAME: ${BL_MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${BL_MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: ${BL_MONGO_DATABASE}
     volumes:
       - './services/mongo/entrypoint:/docker-entrypoint-initdb.d'
       - 'mongo-data:/data/db'
@@ -43,32 +43,32 @@ services:
     profiles: ["app"]
     restart: always
     environment:
-      BL_SERVER_APP_POSTGRES_HOST: ${BL_SERVER_APP_POSTGRES_HOST}
+      BL_APP_POSTGRES_HOST: ${BL_APP_POSTGRES_HOST}
 
-      BL_SERVER_POSTGRES_USERNAME: ${BL_SERVER_POSTGRES_USERNAME}
-      BL_SERVER_POSTGRES_PASSWORD: ${BL_SERVER_POSTGRES_PASSWORD}
-      BL_SERVER_POSTGRES_PORT: ${BL_SERVER_POSTGRES_PORT}
-      BL_SERVER_POSTGRES_DATABASE: ${BL_SERVER_POSTGRES_DATABASE}
+      BL_APP_POSTGRES_USERNAME: ${BL_POSTGRES_USERNAME}
+      BL_APP_POSTGRES_PASSWORD: ${BL_POSTGRES_PASSWORD}
+      BL_APP_POSTGRES_PORT: ${BL_POSTGRES_PORT}
+      BL_APP_POSTGRES_DATABASE: ${BL_APP_POSTGRES_DATABASE}
 
-      BL_SERVER_REDIS_HOST: ${BL_SERVER_REDIS_HOST}
-      BL_SERVER_REDIS_PORT: ${BL_SERVER_REDIS_PORT}
+      BL_APP_REDIS_HOST: ${BL_REDIS_HOST}
+      BL_APP_REDIS_PORT: ${BL_REDIS_PORT}
 
-      BL_SERVER_JWT_SECRET_KEY: ${BL_SERVER_JWT_SECRET_KEY}
-      BL_SERVER_JWT_EXPIRATION: ${BL_SERVER_JWT_EXPIRATION}
-      BL_SERVER_JWT_REFRESH_EXPIRATION: ${BL_SERVER_JWT_REFRESH_EXPIRATION}
+      BL_APP_JWT_SECRET_KEY: ${BL_JWT_SECRET_KEY}
+      BL_APP_JWT_EXPIRATION: ${BL_JWT_EXPIRATION}
+      BL_APP_JWT_REFRESH_EXPIRATION: ${BL_JWT_REFRESH_EXPIRATION}
 
-      BL_SERVER_APP_PORT: ${BL_SERVER_APP_PORT}
+      BL_APP_PORT: ${BL_APP_PORT}
     ports:
-      - "${BL_SERVER_APP_PORT}:${BL_SERVER_APP_PORT}"
+      - "${BL_APP_PORT}:${BL_APP_PORT}"
     command: 'java -jar application.jar'
 
   calculation:
     profiles: ["calc"]
     restart: always
     environment:
-      BL_SERVER_CALC_PORT: ${BL_SERVER_CALC_PORT}
+      BL_CALC_PORT: ${BL_CALC_PORT}
     ports:
-      - "${BL_SERVER_CALC_PORT}:${BL_SERVER_CALC_PORT}"
+      - "${BL_CALC_PORT}:${BL_CALC_PORT}"
     command: 'java -jar calculation.jar'
 
 volumes:
