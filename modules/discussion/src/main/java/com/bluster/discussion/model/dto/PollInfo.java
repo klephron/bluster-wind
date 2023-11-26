@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @AllArgsConstructor
-
 @Getter
 public class PollInfo {
     private final DiscussionData discussionData;

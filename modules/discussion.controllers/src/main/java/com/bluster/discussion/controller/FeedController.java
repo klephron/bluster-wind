@@ -5,6 +5,8 @@ import com.bluster.discussion.controller.model.DiscussionDTO;
 import com.bluster.discussion.controller.service.FillDiscussionService;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.service.DiscussionServiceImpl;
+import com.bluster.discussion.service.api.DiscussionService;
+import com.bluster.discussion.service.api.FeedService;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -18,14 +20,14 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin
 public class FeedController implements FeedApi {
 
-    private final DiscussionServiceImpl discussionService;
+    private final FeedService feedService;
     private final FillDiscussionService fillDiscussionService;
     private final UserAuthService userAuthService;
 
     @Override
     public Page<DiscussionDTO> getFeed(int page, int countOnPage) {
         Pageable pageable = PageRequest.of(page, countOnPage);
-        Page<DiscussionData> pageOfDiscussions = discussionService.getPageOfDiscussions(pageable);
+        Page<DiscussionData> pageOfDiscussions = feedService.getPageOfDiscussions(pageable);
         return pageOfDiscussions.map(fillDiscussionService::completeDiscussion);
     }
 
@@ -34,6 +36,6 @@ public class FeedController implements FeedApi {
         Long id = userAuthService.getUserId();
 
         Pageable pageable = PageRequest.of(page, countOnPage);
-        return discussionService.getSubscriptionFeed(pageable, id).map(fillDiscussionService::completeDiscussion);
+        return feedService.getSubscriptionFeed(pageable, id).map(fillDiscussionService::completeDiscussion);
     }
 }

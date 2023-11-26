@@ -4,6 +4,7 @@ import com.bluster.discussion.controller.mapper.CommentMapper;
 import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.model.DiscussionDTO;
 import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.discussion.service.api.DiscussionReactionService;
 import com.bluster.poll.controller.mapper.PollMapper;
@@ -65,7 +66,7 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
-        discussionDTO.setCountLikes(discussionReactionService.findReactionsByDiscussionIdAndUpvote(discussionData.getId()).size());
+        discussionDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
         // TODO: setWatchCount
 
         return discussionDTO;

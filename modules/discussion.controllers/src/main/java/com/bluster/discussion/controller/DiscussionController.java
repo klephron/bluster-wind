@@ -7,16 +7,15 @@ import com.bluster.discussion.controller.mapper.TagMapper;
 import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.controller.service.FillDiscussionService;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.TagData;
-import com.bluster.discussion.model.dto.PollInfo;
-import com.bluster.discussion.model.enums.ReactionEnum;
-import com.bluster.discussion.service.api.DiscussionService;
-import com.bluster.discussion.service.api.TagService;
+import com.bluster.discussion.service.api.*;
 import com.bluster.poll.controller.mapper.PollOptionMapper;
 import com.bluster.poll.controller.mapper.PollPageMapper;
 import com.bluster.poll.controller.model.PollPageDTO;
 import com.bluster.poll.model.PollData;
 import com.bluster.poll.model.PollOptionData;
+import com.bluster.discussion.model.TagData;
+import com.bluster.discussion.model.dto.PollInfo;
+import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -42,8 +41,11 @@ public class DiscussionController implements DiscussionApi {
 
     private final DiscussionService discussionService;
     private final FillDiscussionService fillDiscussionService;
+    private final DiscussionReactionService discussionReactionService;
     private final UserAuthService userAuthService;
     private final TagService tagService;
+    private final DiscussionTagService discussionTagService;
+    private final FeedService feedService;
     private final PollOptionMapper pollOptionMapper;
     private final TagMapper tagMapper;
     private final ReactionsMapper reactionsMapper;
@@ -93,7 +95,7 @@ public class DiscussionController implements DiscussionApi {
                 .collect(Collectors.toList()))
             .build();
 
-        discussionService.createDiscussionWithPagePoll(userId, pollInfo);
+        discussionService.create(userId, pollInfo);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
@@ -131,14 +133,14 @@ public class DiscussionController implements DiscussionApi {
                     .collect(Collectors.toSet()))))
             .build();
 
-        discussionService.createDiscussionWithPagePoll(userId, pollInfo);
+        discussionService.create(userId, pollInfo);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @Override
     public Page<DiscussionDTO> findByTag(@PathVariable String tagName, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<DiscussionData> pageOfDiscussions = discussionService.findByTag(tagName, pageable);
+        Page<DiscussionData> pageOfDiscussions = feedService.findByTag(tagName, pageable);
         return pageOfDiscussions.map(fillDiscussionService::completeDiscussion);
     }
 
@@ -152,7 +154,7 @@ public class DiscussionController implements DiscussionApi {
     public ResponseEntity<ReactionsDTO> react(Long discussionId, ReactionEnum reaction) {
         Long userId = userAuthService.getUserId();
 
-        ReactionsDTO reactionsDTO = reactionsMapper.mapToDTO(discussionService.react(discussionId, userId, reaction));
+        ReactionsDTO reactionsDTO = reactionsMapper.mapToDTO(discussionReactionService.react(discussionId, userId, reaction));
 
         return new ResponseEntity<>(reactionsDTO, HttpStatus.OK);
     }
@@ -161,7 +163,7 @@ public class DiscussionController implements DiscussionApi {
     public ResponseEntity<Void> deleteDiscussion(Long discussionId) {
         Long userId = userAuthService.getUserId();
 
-        discussionService.deleteDiscussion(discussionId, userId);
+        discussionService.delete(discussionId, userId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
@@ -170,14 +172,14 @@ public class DiscussionController implements DiscussionApi {
         Long userId = userAuthService.getUserId();
 
         TagData tagData = tagMapper.mapFromTagDTO(tag);
-        discussionService.deleteTag(discussionId, tagData, userId);
+        discussionTagService.deleteTagFromDiscussion(discussionId, tagData, userId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @Override
     public Page<DiscussionDTO> getDiscussionsByUser(Long userId, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<DiscussionData> pageOfDiscussions = discussionService.getDiscussionByUser(userId, pageable);
+        Page<DiscussionData> pageOfDiscussions = feedService.getDiscussionByUser(userId, pageable);
         return pageOfDiscussions.map(discussionMapper::mapFromDiscussionData);
     }
 

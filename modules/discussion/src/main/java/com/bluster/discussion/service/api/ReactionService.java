@@ -2,13 +2,11 @@ package com.bluster.discussion.service.api;
 
 import com.bluster.discussion.model.CommentReactionData;
 import com.bluster.discussion.model.ReactionData;
-
-import java.util.Map;
+import com.bluster.discussion.model.dto.api.ReactionCounters;
 
 public interface ReactionService {
 
-    Map<String, Long> reactDiscussion(ReactionData reactionData);
+    ReactionCounters reactDiscussion(ReactionData reactionData);
 
-    Map<String, Long> reactComment(CommentReactionData commentReactionData);
-
+    ReactionCounters reactComment(CommentReactionData commentReactionData);
 }

@@ -5,6 +5,7 @@ import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.discussion.model.CommentData;
 import com.bluster.discussion.model.CommentReactionData;
 import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.dto.api.ReactionCounters;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.repository.CommentRepository;
@@ -20,7 +21,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -53,7 +53,7 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     @Transactional
-    public Map<String, Long> reactToComment(Long commentId, Long userId, ReactionEnum reaction) {
+    public ReactionCounters reactToComment(Long commentId, Long userId, ReactionEnum reaction) {
         CommentData commentData = commentRepository.findById(commentId)
             .orElseThrow(() -> new CommentNotFoundException(commentId));
 

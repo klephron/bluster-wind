@@ -4,6 +4,8 @@ import com.bluster.discussion.exception.CommentReactionNotFoundException;
 import com.bluster.discussion.exception.DiscussionReactionNotFoundException;
 import com.bluster.discussion.model.CommentReactionData;
 import com.bluster.discussion.model.ReactionData;
+import com.bluster.discussion.model.dto.ReactionCountersImpl;
+import com.bluster.discussion.model.dto.api.ReactionCounters;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.repository.CommentReactionRepository;
@@ -13,9 +15,6 @@ import com.bluster.discussion.service.api.ReactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -27,7 +26,7 @@ public class ReactionServiceImpl implements ReactionService {
 
     @Override
     @Transactional
-    public Map<String, Long> reactDiscussion(ReactionData reactionData) {
+    public ReactionCounters reactDiscussion(ReactionData reactionData) {
         Long discussionId = reactionData.getDiscussion().getId();
         Long userId = reactionData.getUser().getId();
         ReactionEnum reaction = reactionData.getReaction();
@@ -46,9 +45,9 @@ public class ReactionServiceImpl implements ReactionService {
         }
 
         // todo
-        Map<String, Long> reactionsCounters = new HashMap<>();
+        ReactionCounters reactionsCounters = new ReactionCountersImpl();
         for(ReactionEnum counter: ReactionEnum.values()) {
-            reactionsCounters.put(counter.toString(),
+            reactionsCounters.put(counter,
                 reactionCacheService.getCounter(ReactableEnum.DISCUSSION, discussionId, counter));
         }
 
@@ -63,7 +62,7 @@ public class ReactionServiceImpl implements ReactionService {
 
     @Override
     @Transactional
-    public Map<String, Long> reactComment(CommentReactionData commentReactionData) {
+    public ReactionCounters reactComment(CommentReactionData commentReactionData) {
         Long commentId = commentReactionData.getComment().getId();
         Long userId = commentReactionData.getUser().getId();
         ReactionEnum reaction = commentReactionData.getReaction();
@@ -82,9 +81,9 @@ public class ReactionServiceImpl implements ReactionService {
             addCommentReaction(commentReactionData);
         }
 
-        Map<String, Long> reactionsCounters = new HashMap<>();
+        ReactionCounters reactionsCounters = new ReactionCountersImpl();
         for(ReactionEnum counter: ReactionEnum.values()) {
-            reactionsCounters.put(counter.toString(),
+            reactionsCounters.put(counter,
                 reactionCacheService.getCounter(ReactableEnum.COMMENT, commentId, counter));
         }
 
