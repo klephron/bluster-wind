@@ -1,7 +1,7 @@
 package com.bluster.discussion.service.api;
 
-import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
+import com.bluster.discussion.model.enums.ReactableEnum;
 
 public interface ReactionCacheService {
 

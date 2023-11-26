@@ -1,4 +1,4 @@
-package com.bluster.discussion.model;
+package com.bluster.tag.model;
 
 import jakarta.persistence.*;
 import lombok.*;

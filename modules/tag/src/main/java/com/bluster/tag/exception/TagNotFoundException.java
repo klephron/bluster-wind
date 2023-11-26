@@ -1,4 +1,4 @@
-package com.bluster.discussion.exception;
+package com.bluster.tag.exception;
 
 public class TagNotFoundException extends RuntimeException {
     public TagNotFoundException(String tagTitle) {

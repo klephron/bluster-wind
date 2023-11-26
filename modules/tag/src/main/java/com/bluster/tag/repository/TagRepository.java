@@ -1,6 +1,6 @@
-package com.bluster.discussion.repository;
+package com.bluster.tag.repository;
 
-import com.bluster.discussion.model.TagData;
+import com.bluster.tag.model.TagData;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

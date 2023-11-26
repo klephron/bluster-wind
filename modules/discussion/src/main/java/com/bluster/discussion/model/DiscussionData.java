@@ -1,6 +1,7 @@
 package com.bluster.discussion.model;
 
 import com.bluster.poll.model.PollData;
+import com.bluster.tag.model.TagData;
 import com.bluster.user.model.UserData;
 import jakarta.persistence.*;
 import lombok.*;

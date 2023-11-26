@@ -1,6 +1,5 @@
 package com.bluster.poll.service;
 
-import com.bluster.poll.exception.NoAccessException;
 import com.bluster.poll.exception.PollAlreadyExpiredException;
 import com.bluster.poll.exception.PollNotFoundException;
 import com.bluster.poll.model.PollData;

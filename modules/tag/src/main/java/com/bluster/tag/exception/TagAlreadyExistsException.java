@@ -1,4 +1,4 @@
-package com.bluster.discussion.exception;
+package com.bluster.tag.exception;
 
 public class TagAlreadyExistsException extends RuntimeException {
     public TagAlreadyExistsException() {

@@ -1,21 +1,21 @@
 package com.bluster.discussion.service;
 
+import com.bluster.discussion.model.dto.api.ReactionCounters;
+import com.bluster.discussion.repository.CommentRepository;
+import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.exception.CommentNotFoundException;
 import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.discussion.model.CommentData;
 import com.bluster.discussion.model.CommentReactionData;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.dto.api.ReactionCounters;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
-import com.bluster.discussion.repository.CommentRepository;
-import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.discussion.service.api.ReactionCacheService;
 import com.bluster.discussion.service.api.ReactionService;
 import com.bluster.user.exception.UserNotFoundException;
-import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
+import com.bluster.user.model.UserData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

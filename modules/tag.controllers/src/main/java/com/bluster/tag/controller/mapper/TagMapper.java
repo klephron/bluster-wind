@@ -1,7 +1,7 @@
-package com.bluster.discussion.controller.mapper;
+package com.bluster.tag.controller.mapper;
 
-import com.bluster.discussion.model.TagData;
-import com.bluster.discussion.controller.model.TagDTO;
+import com.bluster.tag.controller.model.TagDTO;
+import com.bluster.tag.model.TagData;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 

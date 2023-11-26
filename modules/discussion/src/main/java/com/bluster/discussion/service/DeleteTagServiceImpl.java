@@ -1,14 +1,14 @@
 package com.bluster.discussion.service;
 
-import com.bluster.discussion.exception.DiscussionNotFoundException;
-import com.bluster.discussion.exception.TagNotFoundException;
-import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.TagData;
 import com.bluster.discussion.repository.DiscussionRepository;
-import com.bluster.discussion.repository.TagRepository;
+import com.bluster.tag.repository.TagRepository;
 import com.bluster.discussion.service.api.AccessValidatorService;
-import com.bluster.discussion.service.api.DiscussionTagService;
 import com.bluster.poll.exception.NoAccessException;
+import com.bluster.discussion.exception.DiscussionNotFoundException;
+import com.bluster.tag.exception.TagNotFoundException;
+import com.bluster.discussion.model.DiscussionData;
+import com.bluster.tag.model.TagData;
+import com.bluster.discussion.service.api.DiscussionTagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -1,9 +1,10 @@
-package com.bluster.discussion.controller;
+package com.bluster.tag.controller;
 
-import com.bluster.discussion.controller.api.FavoriteTagApi;
-import com.bluster.discussion.controller.mapper.TagMapper;
-import com.bluster.discussion.controller.model.TagDTO;
-import com.bluster.discussion.service.api.FavoriteTagService;
+
+import com.bluster.tag.controller.api.FavoriteTagApi;
+import com.bluster.tag.controller.mapper.TagMapper;
+import com.bluster.tag.controller.model.TagDTO;
+import com.bluster.tag.service.api.FavoriteTagService;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

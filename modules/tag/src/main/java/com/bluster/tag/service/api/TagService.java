@@ -1,6 +1,6 @@
-package com.bluster.discussion.service.api;
+package com.bluster.tag.service.api;
 
-import com.bluster.discussion.model.TagData;
+import com.bluster.tag.model.TagData;
 
 import java.util.List;
 

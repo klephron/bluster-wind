@@ -4,8 +4,6 @@ import com.bluster.discussion.controller.api.FeedApi;
 import com.bluster.discussion.controller.model.DiscussionDTO;
 import com.bluster.discussion.controller.service.FillDiscussionService;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.service.DiscussionServiceImpl;
-import com.bluster.discussion.service.api.DiscussionService;
 import com.bluster.discussion.service.api.FeedService;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;

@@ -32,6 +32,16 @@
         </dependency>
         <dependency>
             <groupId>com.bluster</groupId>
+            <artifactId>tag</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>tag.controllers</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
             <artifactId>poll</artifactId>
             <version>${project.version}</version>
         </dependency>

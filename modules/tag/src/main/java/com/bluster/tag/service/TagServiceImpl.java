@@ -1,10 +1,10 @@
-package com.bluster.discussion.service;
+package com.bluster.tag.service;
 
-import com.bluster.discussion.exception.TagAlreadyExistsException;
-import com.bluster.discussion.exception.TagNotFoundException;
-import com.bluster.discussion.model.TagData;
-import com.bluster.discussion.repository.TagRepository;
-import com.bluster.discussion.service.api.TagService;
+import com.bluster.tag.exception.TagAlreadyExistsException;
+import com.bluster.tag.exception.TagNotFoundException;
+import com.bluster.tag.model.TagData;
+import com.bluster.tag.repository.TagRepository;
+import com.bluster.tag.service.api.TagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;

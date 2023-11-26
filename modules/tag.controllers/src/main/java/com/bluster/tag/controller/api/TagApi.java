@@ -1,6 +1,6 @@
-package com.bluster.discussion.controller.api;
+package com.bluster.tag.controller.api;
 
-import com.bluster.discussion.controller.model.TagDTO;
+import com.bluster.tag.controller.model.TagDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;

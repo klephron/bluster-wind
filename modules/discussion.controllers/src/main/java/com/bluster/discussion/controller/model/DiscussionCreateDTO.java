@@ -2,6 +2,7 @@ package com.bluster.discussion.controller.model;
 
 import com.bluster.poll.controller.model.PollOptionDTO;
 import com.bluster.poll.model.enums.PollDesignEnum;
+import com.bluster.tag.controller.model.TagDTO;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

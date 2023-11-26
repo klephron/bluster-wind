@@ -1,7 +1,7 @@
 package com.bluster.discussion.service;
 
-import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
+import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.service.api.ReactionCacheService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;

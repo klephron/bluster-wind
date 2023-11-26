@@ -1,4 +1,4 @@
-package com.bluster.discussion.controller.model;
+package com.bluster.tag.controller.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
-import static com.bluster.discussion.controller.model.TagDTO.TITLE_PROPERTY;
+import static com.bluster.tag.controller.model.TagDTO.TITLE_PROPERTY;
 
 @ToString
 @EqualsAndHashCode

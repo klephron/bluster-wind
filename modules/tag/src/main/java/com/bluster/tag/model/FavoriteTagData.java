@@ -1,4 +1,4 @@
-package com.bluster.discussion.model;
+package com.bluster.tag.model;
 
 import com.bluster.user.model.UserData;
 import jakarta.persistence.*;

@@ -1,10 +1,10 @@
-package com.bluster.discussion.controller;
+package com.bluster.tag.controller;
 
-import com.bluster.discussion.controller.api.TagApi;
-import com.bluster.discussion.controller.mapper.TagMapper;
-import com.bluster.discussion.controller.model.TagDTO;
-import com.bluster.discussion.model.TagData;
-import com.bluster.discussion.service.api.TagService;
+import com.bluster.tag.controller.api.TagApi;
+import com.bluster.tag.controller.mapper.TagMapper;
+import com.bluster.tag.controller.model.TagDTO;
+import com.bluster.tag.model.TagData;
+import com.bluster.tag.service.api.TagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

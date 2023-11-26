@@ -3,6 +3,7 @@ package com.bluster.discussion.controller.api;
 import com.bluster.controller.model.ErrorResponse;
 import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.model.enums.ReactionEnum;
+import com.bluster.tag.controller.model.TagDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

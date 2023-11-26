@@ -1,14 +1,10 @@
 package com.bluster.application.user.service;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import com.bluster.application.TestExtension;
-import com.bluster.user.request.RegisterRequest;
 import com.bluster.user.service.api.AuthService;
 
 import jakarta.transaction.Transactional;

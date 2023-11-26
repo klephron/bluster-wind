@@ -2,6 +2,7 @@ package com.bluster.application.user.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.bluster.user.request.RegisterRequest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +15,6 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 import com.bluster.application.TestExtension;
 import com.bluster.user.controller.model.UserDTO;
-import com.bluster.user.request.RegisterRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.transaction.Transactional;

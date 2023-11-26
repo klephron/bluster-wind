@@ -24,6 +24,8 @@
         <module>poll-expiration</module>
         <module>report</module>
         <module>report.controllers</module>
+        <module>tag</module>
+        <module>tag.controllers</module>
     </modules>
 
     <properties>

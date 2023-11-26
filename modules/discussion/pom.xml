@@ -44,19 +44,14 @@
 
         <dependency>
             <groupId>com.bluster</groupId>
-            <artifactId>core.controllers</artifactId>
+            <artifactId>tag</artifactId>
             <version>${project.version}</version>
         </dependency>
 
         <dependency>
-            <groupId>redis.clients</groupId>
-            <artifactId>jedis</artifactId>
-            <version>${redis.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-redis</artifactId>
+            <groupId>com.bluster</groupId>
+            <artifactId>core.controllers</artifactId>
+            <version>${project.version}</version>
         </dependency>
 
     </dependencies>

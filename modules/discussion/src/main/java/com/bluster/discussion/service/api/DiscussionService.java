@@ -1,6 +1,6 @@
 package com.bluster.discussion.service.api;
 
-import com.bluster.discussion.model.*;
+import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.model.dto.PollInfo;
 
 public interface DiscussionService {

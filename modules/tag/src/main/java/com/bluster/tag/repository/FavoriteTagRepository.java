@@ -1,6 +1,6 @@
-package com.bluster.discussion.repository;
+package com.bluster.tag.repository;
 
-import com.bluster.discussion.model.FavoriteTagData;
+import com.bluster.tag.model.FavoriteTagData;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
