@@ -1,0 +1,17 @@
+
+import 'package:bluster_mobile/app/chopper_client.dart';
+import 'package:chopper/chopper.dart';
+
+part 'comments_list_api_service.chopper.dart';
+
+@ChopperApi(baseUrl: "/api/v1/discussion")
+abstract class CommentsApiService extends ChopperService {
+  @Get(path: "/{discussionId}")
+  Future<Response> getComments(
+      @Path("discussionId") int discussionId,
+      );
+
+  static CommentsApiService create() {
+    return _$CommentsApiService(chopperClient);
+  }
+}

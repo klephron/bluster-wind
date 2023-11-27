@@ -1,0 +1,16 @@
+
+import 'package:bluster_mobile/core/network/dto/comments_list/comments_list_response.dart';
+import 'package:bluster_mobile/core/network/errors/data_error.dart';
+import 'package:bluster_mobile/core/network/utils/either.dart';
+import 'package:bluster_mobile/data/repository/comments_list_repository_impl.dart';
+import 'package:bluster_mobile/features/comments_list/domain/interactor/comments_list_interactor.dart';
+
+class CommentsListInteractorImpl implements CommentsListInteractor{
+
+  @override
+  Future<Either<DataError, CommentsResponse>> getComments(int discussionId) async{
+    return await commentsListRepositoryImpl.getComments(discussionId);
+  }
+}
+
+final commentsListInteractorImpl = CommentsListInteractorImpl();
