@@ -78,7 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        AvatarCardWidget(accountType: widget.accountType),
+                        AvatarCardWidget(accountType: widget.accountType, userId: widget.userId,),
                         const SizedBox(height: Dimen.height40),
                         SubscribersCardWidget(accountType: widget.accountType),
                       ],

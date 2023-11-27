@@ -7,7 +7,7 @@ extension CreatePostEntityToRequest on CreatePostEntity {
     return CreatePostRequest(
       discussionTitle: discussionTitle,
       discussionText: discussionText,
-      pollTitle: pollTitle,
+      //pollTitle: pollTitle,
       pollOptions: pollOptions.map((option) => option.toRequest()).toList(),
       pollDesign: pollDesign,
       tags: tags.map((tag) => tag.toRequest()).toList(),
@@ -19,7 +19,7 @@ extension CreatePostEntityToRequest on CreatePostEntity {
 extension on PollOptions {
   PollOptionsRequest toRequest() {
     return PollOptionsRequest(
-      id: id,
+      //id: id,
       title: title
     );
   }
