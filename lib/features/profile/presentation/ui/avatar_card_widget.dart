@@ -7,9 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class AvatarCardWidget extends StatefulWidget {
+  final int? userId;
   final AccountType accountType;
 
-  const AvatarCardWidget({super.key, required this.accountType});
+  const AvatarCardWidget(
+      {super.key, required this.accountType, this.userId});
 
   @override
   State<AvatarCardWidget> createState() => _AvatarCardWidgetState();
@@ -70,10 +72,10 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                     onTap: () {
                       setState(() {
                         if (viewModel.profileModel.isFollowed == true) {
-                          viewModel.unfollowUser(2); //TODO
+                          viewModel.unfollowUser(widget.userId ?? 0);
                           viewModel.profileModel.isFollowed = false;
                         } else {
-                          viewModel.followUser(2); //TODO
+                          viewModel.followUser(widget.userId ?? 0);
                           viewModel.profileModel.isFollowed = true;
                         }
                       });

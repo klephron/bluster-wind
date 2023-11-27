@@ -85,11 +85,7 @@ class CreatePostViewModel extends ChangeNotifier {
     final List<PollTags> pollTagsList = [];
 
     for (final word in words) {
-      if (word.isNotEmpty && !word.startsWith('#')) {
-        pollTagsList.add(PollTags(title: '#$word'));
-      } else if (word.startsWith('#')) {
-        pollTagsList.add(PollTags(title: word));
-      }
+      pollTagsList.add(PollTags(title: word));
     }
     return pollTagsList;
   }
@@ -105,7 +101,7 @@ class CreatePostViewModel extends ChangeNotifier {
     return selectedDateTime.toUtc().toIso8601String();
   }
 
-  String _convertPollDisignToString (int index){
+  String _convertPollDesignToString (int index){
     if (index >= 0 && index < PollDesignColorEnum.values.length) {
       return PollDesignColorEnum.values[index].name;
     } else {
@@ -121,7 +117,7 @@ class CreatePostViewModel extends ChangeNotifier {
         discussionText: createPostModel.discussionText,
         pollTitle: createPostModel.discussionTitle,
         pollOptions: createPostModel.pollOptions,
-        pollDesign: _convertPollDisignToString(selectedPollStyle),
+        pollDesign: _convertPollDesignToString(selectedPollStyle),
         tags: tags,
         expirationPollDate: _convertDateTimeToString()));
 
