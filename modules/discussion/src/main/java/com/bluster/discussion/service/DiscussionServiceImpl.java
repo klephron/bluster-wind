@@ -4,6 +4,8 @@ import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.service.api.AccessValidatorService;
 import com.bluster.poll.exception.NoAccessException;
+import com.bluster.poll.exception.PollOptionsEmptyException;
+import com.bluster.poll.exception.PollPageEmptyException;
 import com.bluster.poll.model.PollData;
 import com.bluster.poll.model.PollOptionData;
 import com.bluster.poll.model.PollPageData;
@@ -43,11 +45,18 @@ public class DiscussionServiceImpl implements DiscussionService {
         UserData user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
         pollInfo.getDiscussionData().setUser(user);
 
+        if (pollInfo.getPollPageData().isEmpty()) {
+            throw new PollPageEmptyException();
+        }
+
         Set<PollOptionData> pollOptionData = new HashSet<>();
         PollData pollData = pollService.savePoll(pollInfo.getPollData());
         pollInfo.getDiscussionData().setPoll(pollData);
         DiscussionData savedDiscussion = discussionRepository.save(pollInfo.getDiscussionData());
         for (PollPageData pollPageData : pollInfo.getPollPageData()) {
+            if (pollPageData.getPollOptions().isEmpty()) {
+                throw new PollOptionsEmptyException();
+            }
             for (PollOptionData option : pollPageData.getPollOptions()) {
                 option.setPoll(pollData);
                 option.setPollPageData(pollPageData);
