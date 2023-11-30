@@ -1,22 +1,21 @@
 package com.bluster.discussion.controller.service;
 
+import com.bluster.discussion.controller.mapper.CommentMapper;
+import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.model.DiscussionDTO;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.discussion.service.api.DiscussionReactionService;
-import com.bluster.poll.exception.PollOptionNotFoundException;
-import com.bluster.poll.model.PollData;
-import com.bluster.poll.model.PollPageData;
-import com.bluster.poll.service.api.PollOptionService;
-import com.bluster.poll.service.api.PollPageService;
-import com.bluster.discussion.controller.mapper.CommentMapper;
-import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.poll.controller.mapper.PollMapper;
 import com.bluster.poll.controller.mapper.PollOptionMapper;
 import com.bluster.poll.controller.mapper.PollPageMapper;
 import com.bluster.poll.controller.model.PollDTO;
 import com.bluster.poll.controller.model.PollVoteInfoDTO;
+import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.PollPageData;
+import com.bluster.poll.service.api.PollOptionService;
+import com.bluster.poll.service.api.PollPageService;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -45,13 +44,13 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
 
 
         PollDTO pollDTO = pollMapper.mapFromPollData(poll);
-        PollVoteInfoDTO pollVoteInfoDTO = pollDTO.getVoteInfo();
+        PollVoteInfoDTO pollVoteInfoDTO = new PollVoteInfoDTO();
 
         if (poll.getPollExpiration() != null) {
             pollVoteInfoDTO.setPollExpired(true);
             pollVoteInfoDTO.setVoteOptionId(pollOptionMapper.mapFromPollOptionData(
                 pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
-                    .orElseThrow(PollOptionNotFoundException::new)));
+                    .orElse(null)));
             pollVoteInfoDTO.setDateExpired(poll.getExpirationDate());
         }
         pollDTO.setVoteInfo(pollVoteInfoDTO);
