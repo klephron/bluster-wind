@@ -48,7 +48,8 @@ class CommentCardWidget extends StatelessWidget {
                   .textTheme
                   .bodySmall
           ),
-        )
+        ),
+        const SizedBox(height: 30)
       ],
     );
   }
