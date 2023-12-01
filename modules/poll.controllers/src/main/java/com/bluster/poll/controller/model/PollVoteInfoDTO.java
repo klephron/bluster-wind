@@ -17,7 +17,7 @@ import static com.bluster.poll.controller.model.PollVoteInfoDTO.*;
 @NoArgsConstructor
 @JsonTypeName("PollVoteInfo")
 @JsonPropertyOrder({
-    USER_VOTE_PROPERTY, POLL_EXPIRED_PROPERTY, DATE_EXPIRED_PROPERTY
+    USER_VOTE_PROPERTY, POLL_EXPIRED_PROPERTY
 })
 public class PollVoteInfoDTO {
 
@@ -25,10 +25,7 @@ public class PollVoteInfoDTO {
     public PollOptionDTO voteOption;
 
     public static final String POLL_EXPIRED_PROPERTY = "pollExpired";
-    public Boolean pollExpired;
-
-    public static final String DATE_EXPIRED_PROPERTY = "dateExpired";
-    public OffsetDateTime dateExpired;
+    public boolean pollExpired = false;
 
     @JsonProperty(USER_VOTE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -52,17 +49,5 @@ public class PollVoteInfoDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPollExpired(Boolean pollExpired) {
         this.pollExpired = pollExpired;
-    }
-
-    @JsonProperty(DATE_EXPIRED_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public OffsetDateTime getDateExpired() {
-        return dateExpired;
-    }
-
-    @JsonProperty(DATE_EXPIRED_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setDateExpired(OffsetDateTime dateExpired) {
-        this.dateExpired = dateExpired;
     }
 }

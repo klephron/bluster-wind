@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +20,7 @@ import static com.bluster.poll.controller.model.PollDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Poll")
 @JsonPropertyOrder({
-    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DESIGN_PROPERTY
+    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DESIGN_PROPERTY, DATE_EXPIRED_PROPERTY
 })
 public class PollDTO {
 
@@ -34,6 +35,21 @@ public class PollDTO {
 
     public static final String DESIGN_PROPERTY = "design";
     public PollDesignEnum design;
+
+    public static final String DATE_EXPIRED_PROPERTY = "dateExpired";
+    public OffsetDateTime dateExpired;
+
+    @JsonProperty(DATE_EXPIRED_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public OffsetDateTime getDateExpired() {
+        return dateExpired;
+    }
+
+    @JsonProperty(DATE_EXPIRED_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setDateExpired(OffsetDateTime dateExpired) {
+        this.dateExpired = dateExpired;
+    }
 
     @JsonProperty(ID_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)

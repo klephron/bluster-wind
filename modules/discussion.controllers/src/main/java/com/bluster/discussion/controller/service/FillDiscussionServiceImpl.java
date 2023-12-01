@@ -51,8 +51,8 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             pollVoteInfoDTO.setVoteOptionId(pollOptionMapper.mapFromPollOptionData(
                 pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
                     .orElse(null)));
-            pollVoteInfoDTO.setDateExpired(poll.getExpirationDate());
         }
+        pollDTO.setDateExpired(poll.getExpirationDate());
         pollDTO.setVoteInfo(pollVoteInfoDTO);
 
         discussionDTO.setPoll(pollDTO);
