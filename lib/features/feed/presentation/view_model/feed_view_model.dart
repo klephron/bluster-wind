@@ -7,11 +7,11 @@ import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class FeedViewModel extends ChangeNotifier {
-  final FeedModel feedModel = FeedModel();
+  final FeedModel feedModel = FeedModel(content: []);
 
   String feedType = "home";
   int page = 0;
-  int countOnPage = 2;
+  int countOnPage = 1;
 
   void onChangeFeedScreen() {
 

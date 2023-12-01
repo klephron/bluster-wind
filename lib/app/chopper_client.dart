@@ -13,7 +13,7 @@ final Map<Type, JsonFactory> factories = {
 };
 
 final chopperClient = ChopperClient(
-  baseUrl: Uri.parse("http://90.156.229.249:8097"),
+  baseUrl: Uri.parse("http://90.156.229.249:8871"),
   services: [],
   converter: JsonDataConverter(factories),
   interceptors: [
