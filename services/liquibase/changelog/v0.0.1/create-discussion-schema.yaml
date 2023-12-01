@@ -55,6 +55,8 @@ databaseChangeLog:
               - column:
                   name: expiration_date
                   type: TIMESTAMP
+                  constraints:
+                    nullable: false
               - column:
                   name: poll_expiration_id
                   type: BIGINT
