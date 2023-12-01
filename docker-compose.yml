@@ -53,6 +53,23 @@ services:
       - './services/mongo/entrypoint:/docker-entrypoint-initdb.d'
       - 'mongo-data:/data/db'
 
+  keycloak:
+    profiles: ["keycloak"]
+    image: bitnami/keycloak:22
+    depends_on:
+      - postgres
+    environment:
+      KEYCLOAK_ADMIN_USER: ${BL_KEYCLOAK_ADMIN_USER:-keycloak}
+      KEYCLOAK_ADMIN_PASSWORD: ${BL_KEYCLOAK_ADMIN_PASSWORD:-keycloak}
+
+      KEYCLOAK_DATABASE_HOST: postgres
+
+      KEYCLOAK_DATABASE_NAME: ${BL_KEYCLOAK_POSTGRES_DATABASE:-db_keycloak}
+      KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_USERNAME:-keycloak}
+      KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD:-keycloak}
+    ports:
+      - '${BL_KEYCLOAK_PORT:-8080}:8080'
+
   application:
     build:
       context: .
@@ -72,26 +89,12 @@ services:
       BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY:-asdasdASSDASD12313123ADADASDA13131sfsaf12} # 40 symbols
       BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION:-86400000} # day
       BL_APP_JWT_REFRESH_EXPIRATION: ${BL_APP_JWT_REFRESH_EXPIRATION:-604800000} # week
+      BL_APP_PORT: 8871
+
     ports:
       - "${BL_APP_PORT:-8871}:8871"
     command: 'java -jar application.jar'
 
-  keycloak:
-    profiles: ["keycloak"]
-    image: bitnami/keycloak:22
-    depends_on:
-      - postgres
-    environment:
-      KEYCLOAK_ADMIN_USER: ${BL_KEYCLOAK_ADMIN_USER:-keycloak}
-      KEYCLOAK_ADMIN_PASSWORD: ${BL_KEYCLOAK_ADMIN_PASSWORD:-keycloak}
-
-      KEYCLOAK_DATABASE_HOST: postgres
-
-      KEYCLOAK_DATABASE_NAME: ${BL_KEYCLOAK_POSTGRES_DATABASE:-db_keycloak}
-      KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_USERNAME:-keycloak}
-      KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD:-keycloak}
-    ports:
-      - '${BL_KEYCLOAK_PORT:-8080}:8080'
 
 volumes:
   postgres-data:
