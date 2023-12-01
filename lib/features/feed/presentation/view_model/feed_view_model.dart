@@ -11,7 +11,7 @@ class FeedViewModel extends ChangeNotifier {
 
   String feedType = "home";
   int page = 0;
-  int countOnPage = 1;
+  int countOnPage = 8;
 
   void onChangeFeedScreen() {
 
