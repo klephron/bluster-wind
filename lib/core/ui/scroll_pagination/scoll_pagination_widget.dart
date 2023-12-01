@@ -63,18 +63,27 @@ class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      controller: _scrollController,
-      itemCount: widget.content.length + (_isLoading? 1 : 0),
-      itemBuilder: (context, index) {
-        if (index < widget.content.length) {
-          return widget.itemBuilder(widget.content[index]);
-        } else {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+    return NotificationListener<ScrollUpdateNotification>(
+      onNotification: (notification) {
+        if (notification.metrics.pixels >=
+            notification.metrics.maxScrollExtent - 1) {
+          _fetchData();
         }
+        return false;
       },
+      child: ListView.builder(
+        controller: _scrollController,
+        itemCount: widget.content.length + (_isLoading ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index < widget.content.length) {
+            return widget.itemBuilder(widget.content[index]);
+          } else {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+        },
+      ),
     );
   }
 }

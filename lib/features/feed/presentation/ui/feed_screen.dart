@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -60,10 +62,21 @@ class _FeedScreenState extends State<FeedScreen> {
       body: ScrollPaginationWidget(
         onLastPage: () {},
         fetchData: viewModel.getFeed,
-        increasePage: () {viewModel.page++;},
+        increasePage: () {
+          viewModel.page++;
+        },
         content: viewModel.feedModel.content,
         itemBuilder: (data) {
-          return Text(data.toString());
+          return PostCardWidget(
+              data: PostCardModel(
+                  name: data["name"] ?? "nAme",
+                  title: data["title"] ?? "null2",
+                  text: data["text"] ?? "text",
+                  createdDate: data["createdDate"].toString(),
+                  commentsAmount: 1,
+                  viewsAmount: 1,
+                  votesAmount: 1,
+                  image: "image"));
         },
       ),
       bottomNavigationBar: BottomAppBar(

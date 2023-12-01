@@ -1,10 +1,12 @@
+import 'dart:developer';
+
 import 'package:bluster_mobile/core/network/dto/feed/feed_response.dart';
 
 class FeedModel {
   int? totalPages = 0;
   int? totalElements = 0;
   int? size = 0;
-  List<dynamic>? content = [];
+  List<dynamic> content = [];
   int? number = 0;
   Map<String, dynamic>? sort = {};
   int? numberOfElements = 0;
@@ -17,7 +19,7 @@ class FeedModel {
       {this.totalPages,
       this.totalElements,
       this.size,
-      this.content,
+      required this.content,
       this.number,
       this.sort,
       this.numberOfElements,
@@ -30,7 +32,7 @@ class FeedModel {
     totalPages = response.totalPages ?? totalPages;
     totalElements = response.totalElements ?? totalElements;
     size = response.size ?? size;
-    content = response.content ?? content;
+    content.addAll(response.content ?? []);
     numberOfElements = response.numberOfElements ?? numberOfElements;
     number = response.number ?? number;
     sort = response.sort ?? sort;
