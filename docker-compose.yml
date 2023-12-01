@@ -1,22 +1,30 @@
 services:
   postgres:
+    image: 'postgres:16.0-alpine'
     restart: 'unless-stopped'
     environment:
-      POSTGRES_USER: '${BL_APP_POSTGRES_USERNAME}'
-      POSTGRES_PASSWORD: '${BL_APP_POSTGRES_PASSWORD}'
-      POSTGRES_APP_DATABASE: '${BL_APP_POSTGRES_DATABASE}' # for application
+      POSTGRES_PASSWORD: postgres
+      BL_APP_POSTGRES_USERNAME: '${BL_APP_POSTGRES_USERNAME:-backend}'
+      BL_APP_POSTGRES_PASSWORD: '${BL_APP_POSTGRES_PASSWORD:-backend}'
+      BL_APP_POSTGRES_DATABASE: '${BL_APP_POSTGRES_DATABASE:-db_backend}'
+      BL_KEYCLOAK_POSTGRES_DATABASE: ${BL_KEYCLOAK_POSTGRES_DATABASE:-db_keycloak}
+      BL_KEYCLOAK_POSTGRES_USERNAME: ${BL_KEYCLOAK_POSTGRES_USERNAME:-keycloak}
+      BL_KEYCLOAK_POSTGRES_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD:-keycloak}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
     volumes:
+      - './services/postgresql/entrypoint/:/docker-entrypoint-initdb.d'
       - 'postgres-data:/var/lib/postgresql/data'
 
   liquibase:
     image: 'liquibase/liquibase:4.24-alpine'
     depends_on:
       - postgres
-    restart: 'on-failure:3'
+    restart: 'on-failure'
     environment:
-      LIQUIBASE_COMMAND_USERNAME: '${BL_APP_POSTGRES_USERNAME}'
-      LIQUIBASE_COMMAND_PASSWORD: '${BL_APP_POSTGRES_PASSWORD}'
-      LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_APP_POSTGRES_DATABASE}'
+      LIQUIBASE_COMMAND_USERNAME: '${BL_APP_POSTGRES_USERNAME:-backend}'
+      LIQUIBASE_COMMAND_PASSWORD: '${BL_APP_POSTGRES_PASSWORD:-backend}'
+      LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_APP_POSTGRES_DATABASE:-db_backend}'
     volumes:
       - './services/liquibase/changelog:/liquibase/changelog'
       - './services/liquibase/config:/liquibase/config'
@@ -25,6 +33,8 @@ services:
   redis:
     image: 'redis:7.2.1-alpine'
     restart: 'unless-stopped'
+    ports:
+      - '${REDIS_PORT:-6379}:6379'
     volumes:
       - 'redis-data:/data'
 
@@ -32,50 +42,60 @@ services:
     image: 'mongo:7.0'
     restart: 'unless-stopped'
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${BL_MONGO_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${BL_MONGO_PASSWORD}
-      MONGO_INITDB_DATABASE: ${BL_MONGO_DATABASE}
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      BL_MONGO_USERNAME: ${BL_MONGO_USERNAME:-backend}
+      BL_MONGO_PASSWORD: ${BL_MONGO_PASSWORD:-backend}
+      BL_MONGO_DATABASE: ${BL_MONGO_DATABASE:-db_backend}
+    ports:
+      - '${MONGO_PORT:-27017}:27017'
     volumes:
       - './services/mongo/entrypoint:/docker-entrypoint-initdb.d'
       - 'mongo-data:/data/db'
 
   application:
-    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend-from-jar.dockerfile
     restart: always
     environment:
-      BL_APP_POSTGRES_HOST: ${BL_APP_POSTGRES_HOST}
+      BL_APP_POSTGRES_HOST: postgres
 
-      BL_APP_POSTGRES_USERNAME: ${BL_APP_POSTGRES_USERNAME}
-      BL_APP_POSTGRES_PASSWORD: ${BL_APP_POSTGRES_PASSWORD}
-      BL_APP_POSTGRES_PORT: ${BL_APP_POSTGRES_PORT}
-      BL_APP_POSTGRES_DATABASE: ${BL_APP_POSTGRES_DATABASE}
+      BL_APP_POSTGRES_USERNAME: ${BL_APP_POSTGRES_USERNAME:-backend}
+      BL_APP_POSTGRES_PASSWORD: ${BL_APP_POSTGRES_PASSWORD:-backend}
+      BL_APP_POSTGRES_PORT: 5432
+      BL_APP_POSTGRES_DATABASE: ${BL_APP_POSTGRES_DATABASE:-db_backend}
 
-      BL_APP_REDIS_HOST: ${BL_APP_REDIS_HOST}
-      BL_APP_REDIS_PORT: ${BL_APP_REDIS_PORT}
+      BL_APP_REDIS_HOST: redis
+      BL_APP_REDIS_PORT: 6379
 
-      BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY}
-      BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION}
-      BL_APP_JWT_REFRESH_EXPIRATION: ${BL_APP_JWT_REFRESH_EXPIRATION}
-
-      BL_APP_PORT: ${BL_APP_PORT}
+      BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY:-asdasdASSDASD12313123ADADASDA13131sfsaf12} # 40 symbols
+      BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION:-86400000} # day
+      BL_APP_JWT_REFRESH_EXPIRATION: ${BL_APP_JWT_REFRESH_EXPIRATION:-604800000} # week
     ports:
-      - "${BL_APP_PORT}:${BL_APP_PORT}"
+      - "${BL_APP_PORT:-8871}:8871"
     command: 'java -jar application.jar'
 
-  calculation:
-    profiles: ["calc"]
-    restart: always
+  keycloak:
+    image: bitnami/keycloak:22
+    depends_on:
+      - postgres
     environment:
-      BL_CALC_PORT: ${BL_CALC_PORT}
+      KEYCLOAK_ADMIN_USER: ${BL_KEYCLOAK_ADMIN_USER:-keycloak}
+      KEYCLOAK_ADMIN_PASSWORD: ${BL_KEYCLOAK_ADMIN_PASSWORD:-keycloak}
+
+      KEYCLOAK_DATABASE_HOST: postgres
+
+      KEYCLOAK_DATABASE_NAME: ${BL_KEYCLOAK_POSTGRES_DATABASE:-db_keycloak}
+      KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_USERNAME:-keycloak}
+      KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD:-keycloak}
     ports:
-      - "${BL_CALC_PORT}:${BL_CALC_PORT}"
-    command: 'java -jar calculation.jar'
+      - '${BL_KEYCLOAK_PORT:-8080}:8080'
 
 volumes:
   postgres-data:
   redis-data:
   mongo-data:
-  pgadmin-data:
 
 networks:
   default:

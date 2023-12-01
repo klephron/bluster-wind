@@ -1,6 +1,0 @@
-services:
-  application:
-    image: ${REGISTRY_SOCKET}/bluster-backend-jar:latest
-
-  calculation:
-    image: ${REGISTRY_SOCKET}/bluster-backend-jar:latest

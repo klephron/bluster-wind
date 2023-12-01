@@ -35,4 +35,4 @@ hs-server:
       refresh-expiration: ${BL_APP_JWT_REFRESH_EXPIRATION}
 
 server:
-  port: ${BL_APP_PORT}
+  port: 8871

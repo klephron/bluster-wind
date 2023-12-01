@@ -1,5 +1,0 @@
-services:
-  postgres:
-    build:
-      context: services/postgresql
-      dockerfile: dockerfile
