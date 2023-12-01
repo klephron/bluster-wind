@@ -152,6 +152,7 @@ services:
       BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY}
       BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION}
       BL_APP_JWT_REFRESH_EXPIRATION: ${BL_APP_JWT_REFRESH_EXPIRATION}
+      BL_APP_PORT: 8871
     ports:
       - "${BL_APP_PORT}:8871"
     command: 'java -jar application.jar'
