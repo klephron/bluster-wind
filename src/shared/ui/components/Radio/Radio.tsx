@@ -5,7 +5,7 @@ interface RadioInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "t
   label: ReactNode;
 }
 
-const RadioInput = ({ checked, name, label, onChange, value, ...props }: RadioInputProps) => {
+const RadioInput = ({ checked, name, label, onChange, value, className, ...props }: RadioInputProps) => {
   return (
     <div>
       <label
@@ -29,7 +29,7 @@ const RadioInput = ({ checked, name, label, onChange, value, ...props }: RadioIn
           className={classNames(
             "appearance-none rounded-full w-4 h-4",
             checked ? "bg-elements" : "bg-stroke",
-            props.className,
+            className,
           )}
           value={value}
           checked={checked}

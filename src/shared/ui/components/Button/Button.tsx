@@ -5,13 +5,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   theme: "primary" | "secondary";
 }
 
-const Button = ({ theme, children, ...props }: ButtonProps) => {
+const Button = ({ theme, children, className, ...props }: ButtonProps) => {
   const styles = {
     primary: "bg-elements text-base2",
     secondary: "bg-round text-base1",
   };
   return (
-    <button {...props} className={classNames("w-48 h-10 rounded", styles[theme])}>
+    <button {...props} className={classNames("w-48 h-10 rounded", styles[theme], className)}>
       {children}
     </button>
   );

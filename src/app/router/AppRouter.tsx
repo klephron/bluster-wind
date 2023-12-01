@@ -1,10 +1,11 @@
-import { AppRoutes, RoutePaths } from "@/shared/config";
+import { UserPage } from "@pages/user";
+import { AppRoutes, RoutePaths } from "@shared/config";
 import { Route, Routes, RouteProps } from "react-router-dom";
 
 const routes: Record<AppRoutes, RouteProps> = {
   [AppRoutes.USER]: {
     path: RoutePaths.user,
-    element: <>User Page</>,
+    element: <UserPage />,
   },
   [AppRoutes.REGISTER]: {
     path: RoutePaths.register,

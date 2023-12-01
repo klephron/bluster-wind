@@ -20,6 +20,7 @@ export default {
       additional: "#BCBCBC",
       stroke: "#E7E7E7",
       softGreen: "#BAE1BE",
+      textPrimary: "#363636",
     },
   },
   plugins: [],

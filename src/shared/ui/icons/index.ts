@@ -1,3 +1,4 @@
+import Add from "./svg/Add.svg?react";
 import ArrowDown from "./svg/ArrowDown.svg?react";
 import ArrowUp from "./svg/ArrowUp.svg?react";
 import Bell from "./svg/Bell.svg?react";
@@ -21,6 +22,7 @@ import Video from "./svg/Video.svg?react";
 import Views from "./svg/Views.svg?react";
 
 export {
+  Add,
   ArrowDown,
   ArrowUp,
   Bell,

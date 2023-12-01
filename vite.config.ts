@@ -9,27 +9,27 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "@/app",
+        find: "@app",
         replacement: fileURLToPath(new URL("./src/app/", import.meta.url)),
       },
       {
-        find: "@/pages",
+        find: "@pages",
         replacement: fileURLToPath(new URL("./src/pages", import.meta.url)),
       },
       {
-        find: "@/widgets",
+        find: "@widgets",
         replacement: fileURLToPath(new URL("./src/widgets/", import.meta.url)),
       },
       {
-        find: "@/features",
+        find: "@features",
         replacement: fileURLToPath(new URL("./src/features", import.meta.url)),
       },
       {
-        find: "@/entities",
+        find: "@entities",
         replacement: fileURLToPath(new URL("./src/entities", import.meta.url)),
       },
       {
-        find: "@/shared",
+        find: "@shared",
         replacement: fileURLToPath(new URL("./src/shared", import.meta.url)),
       },
     ],
