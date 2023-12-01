@@ -160,6 +160,7 @@ volumes:
   postgres-data:
   redis-data:
   mongo-data:
+  pgadmin-data:
   registry-data:
     external: true
 
