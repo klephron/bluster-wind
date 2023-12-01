@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -56,10 +57,13 @@ class _FeedScreenState extends State<FeedScreen> {
           ),
         ),
       ),
-      body: ElevatedButton(
-        child: Text("Tap to get some response"),
-        onPressed: () async {
-          await viewModel.getFeed();
+      body: ScrollPaginationWidget(
+        onLastPage: () {},
+        fetchData: viewModel.getFeed,
+        increasePage: () {viewModel.page++;},
+        content: viewModel.feedModel.content,
+        itemBuilder: (data) {
+          return Text(data.toString());
         },
       ),
       bottomNavigationBar: BottomAppBar(

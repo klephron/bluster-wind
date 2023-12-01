@@ -10,11 +10,15 @@ class FeedViewModel extends ChangeNotifier {
   final FeedModel feedModel = FeedModel();
 
   String feedType = "home";
-  final int _page = 0;
-  final int _countOnPage = 5;
+  int page = 0;
+  int countOnPage = 2;
+
+  void onChangeFeedScreen() {
+
+  }
 
   Future<void> getFeed() async {
-    final fun = feedType == "home" ? feedRepositoryImpl.getHomeFeed(_page, _countOnPage) : feedRepositoryImpl.getSubsFeed(_page, _countOnPage);
+    final fun = feedType == "home" ? feedRepositoryImpl.getHomeFeed(page, countOnPage) : feedRepositoryImpl.getSubsFeed(page, countOnPage);
     final response = await fun;
     response.when(left: (left) {
       log("$left");
