@@ -4,6 +4,7 @@ import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class PollWidget extends StatefulWidget {
   final List<PollOption> options;
@@ -15,10 +16,29 @@ class PollWidget extends StatefulWidget {
 }
 
 class _PollWidgetState extends State<PollWidget> {
+  String? voteResult;
   int? selectedOption;
   bool voted = false;
   bool showInfo = false;
   String buttonText = 'Проголосовать';
+  Future<void> vote() async {
+    if (selectedOption != null) {
+      final response = await http.post(
+        Uri.parse('http://90.156.229.249:8871/api/poll/vote'),
+        body: {'option': widget.options[selectedOption!].text},
+      );
+
+      if (response.statusCode == 200) {
+        setState(() {
+          voteResult = 'Ваш голос был успешно отправлен';
+        });
+      } else {
+        setState(() {
+          voteResult = 'Ошибка при отправке голоса';
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,9 +103,9 @@ class _PollWidgetState extends State<PollWidget> {
                   setState(() {
                     voted = true;
                     showInfo = true;
-                    buttonText = DiscussionStrings
-                        .button_text; //TODO добавить позже отображение статистики, не оч понятно, как приходить данные для опроса будут
+                    buttonText = DiscussionStrings.button_text;
                   });
+                  vote();
                 }
               }),
           const SizedBox(
