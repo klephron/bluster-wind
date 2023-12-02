@@ -22,6 +22,7 @@ class Dimen {
   static const paddingVertical13 = 13.0;
   static const paddingVertical22 = 22.0;
   static const paddingVertical8 = 8.0;
+  static const paddingVertical6 = 6.0;
   static const paddingVertical5 = 5.0;
   static const paddingLeftPollStyle = 9.0;
 

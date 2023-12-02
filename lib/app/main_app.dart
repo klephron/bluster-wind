@@ -27,7 +27,6 @@ class MainApp extends StatelessWidget {
         primarySwatch: Colors.red,
         fontFamily: 'Evolventa',
         highlightColor: Colors.transparent,
-        splashColor: Colors.transparent,
       ),
       initialRoute: initialRoute,
       routes: {

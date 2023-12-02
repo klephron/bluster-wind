@@ -70,18 +70,23 @@ class _FeedScreenState extends State<FeedScreen> {
           totalElements: viewModel.feedModel.totalElements ?? 0,
           content: viewModel.feedModel.content,
           itemBuilder: (data) {
-            return PostCardWidget(
-              data: PostCardModel(
-                  id: data["id"] ?? 1,
-                  name: data["name"] ?? "nAme",
-                  title: data["title"] ?? "null2",
-                  text: data["text"] ?? "text",
-                  createdDate: data["createdDate"].toString(),
-                  commentsAmount: data["id"] ?? 1,
-                  // Временно для тестов
-                  viewsAmount: data["watchAmount"] ?? 0,
-                  votesAmount: data["countLikes"] ?? 0,
-                  image: "image"),
+            return Container(
+              padding: const EdgeInsets.only(
+                  left: Dimen.paddingHorizontal12,
+                  right: Dimen.paddingHorizontal13,
+                  top: Dimen.paddingVertical6),
+              child: PostCardWidget(
+                data: PostCardModel(
+                    id: data["id"] ?? 1,
+                    name: data["name"] ?? "name",
+                    title: data["title"] ?? "title",
+                    text: data["text"] ?? "text",
+                    createdDate: data["createdDate"].toString(),
+                    commentsAmount: data["id"] ?? 1, // Временно для тестов
+                    viewsAmount: data["watchAmount"] ?? 0,
+                    votesAmount: data["countLikes"] ?? 0,
+                    image: "image"),
+              ),
             );
           },
         ),
