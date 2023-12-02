@@ -39,11 +39,10 @@ jobs:
       - name: Run SSH commands
         uses: appleboy/ssh-action@v1.0.0
         with:
-          username: ${{ secrets.SSH_USER }}
           host: ${{ secrets.SSH_HOST }}
           port: ${{ secrets.SSH_PORT }}
-          key: ${{ secrets.SSH_KEY }}
-          passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
           script: |
             cd ~bluster/bluster-backend
             git pull
