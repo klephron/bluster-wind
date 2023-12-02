@@ -1,4 +1,4 @@
-name: Build and push image to registry
+name: Dev build, push, redeploy
 
 on: workflow_dispatch
 
@@ -31,3 +31,22 @@ jobs:
       run: |
         docker image prune -f
 
+  deploy-application-latest:
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Run SSH commands
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          username: ${{ secrets.SSH_USER }}
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.SSH_KEY }}
+          passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
+          script: |
+            cd ~bluster/bluster-backend
+            git pull
+            source ./scripts/export_env.sh /var/bluster/env_backend
+            ./scripts/compose_up_latest.sh application
+          script_stop: true
