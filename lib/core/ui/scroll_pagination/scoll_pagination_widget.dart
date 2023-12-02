@@ -8,14 +8,16 @@ class ScrollPaginationWidget extends StatefulWidget {
   final Function fetchData;
   final Widget Function(dynamic) itemBuilder;
   final Function increasePage;
-  final dynamic content;
+  final int totalElements;
+  final List<dynamic> content;
 
-  ScrollPaginationWidget({
+  const ScrollPaginationWidget({
     Key? key,
     required this.onLastPage,
     required this.fetchData,
     required this.itemBuilder,
     required this.increasePage,
+    required this.totalElements,
     required this.content,
   }) : super(key: key);
 
@@ -26,6 +28,7 @@ class ScrollPaginationWidget extends StatefulWidget {
 class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
   final ScrollController _scrollController = ScrollController();
   bool _isLoading = false;
+  bool _fetchAllowed = true;
 
   @override
   void initState() {
@@ -49,7 +52,7 @@ class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
   }
 
   Future<void> _fetchData() async {
-    if (!_isLoading) {
+    if (!_isLoading && _fetchAllowed) {
       setState(() {
         _isLoading = true;
       });
@@ -72,9 +75,17 @@ class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
         return false;
       },
       child: ListView.builder(
+        physics: const ClampingScrollPhysics(),
         controller: _scrollController,
         itemCount: widget.content.length + (_isLoading ? 1 : 0),
         itemBuilder: (context, index) {
+          if (widget.content.length == widget.totalElements &&
+              widget.totalElements != 0) {
+            _fetchAllowed = false;
+            widget.onLastPage();
+          } else {
+            _fetchAllowed = true;
+          }
           if (index < widget.content.length) {
             return widget.itemBuilder(widget.content[index]);
           } else {

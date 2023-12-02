@@ -59,25 +59,32 @@ class _FeedScreenState extends State<FeedScreen> {
           ),
         ),
       ),
-      body: ScrollPaginationWidget(
-        onLastPage: () {},
-        fetchData: viewModel.getFeed,
-        increasePage: () {
-          viewModel.page++;
-        },
-        content: viewModel.feedModel.content,
-        itemBuilder: (data) {
-          return PostCardWidget(
+      body: RefreshIndicator(
+        onRefresh: viewModel.refresh,
+        child: ScrollPaginationWidget(
+          onLastPage: () {},
+          fetchData: viewModel.getFeed,
+          increasePage: () {
+            viewModel.page++;
+          },
+          totalElements: viewModel.feedModel.totalElements ?? 0,
+          content: viewModel.feedModel.content,
+          itemBuilder: (data) {
+            return PostCardWidget(
               data: PostCardModel(
+                  id: data["id"] ?? 1,
                   name: data["name"] ?? "nAme",
                   title: data["title"] ?? "null2",
                   text: data["text"] ?? "text",
                   createdDate: data["createdDate"].toString(),
-                  commentsAmount: 1,
-                  viewsAmount: 1,
-                  votesAmount: 1,
-                  image: "image"));
-        },
+                  commentsAmount: data["id"] ?? 1,
+                  // Временно для тестов
+                  viewsAmount: data["watchAmount"] ?? 0,
+                  votesAmount: data["countLikes"] ?? 0,
+                  image: "image"),
+            );
+          },
+        ),
       ),
       bottomNavigationBar: BottomAppBar(
         child: Row(
@@ -93,6 +100,7 @@ class _FeedScreenState extends State<FeedScreen> {
                   : () {
                       setState(() {
                         viewModel.feedType = "home";
+                        viewModel.refresh();
                       });
                     },
               icon: SvgPicture.asset(
@@ -125,6 +133,7 @@ class _FeedScreenState extends State<FeedScreen> {
                   : () {
                       setState(() {
                         viewModel.feedType = "subs_feed";
+                        viewModel.refresh();
                       });
                     },
               icon: SvgPicture.asset(

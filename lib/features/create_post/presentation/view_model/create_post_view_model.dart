@@ -12,6 +12,7 @@ class CreatePostViewModel extends ChangeNotifier {
   String selectedMinutes = "00";
   int currentOptionId = 2;
   bool timePickerOpened = false;
+  bool isSuccess = false;
 
   set selectedPollStyle(index) {
     createPostModel.selectedPollStyle = index;
@@ -124,7 +125,7 @@ class CreatePostViewModel extends ChangeNotifier {
     response.when(left: (e) {
       // TODO: обработка ошибки
     }, right: (right) {
-      //TODO: обработка запроса с успешным выполнением
+      isSuccess = true;
     });
   }
 }

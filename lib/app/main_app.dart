@@ -20,35 +20,34 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "")
-        ? "/auth"
-        : "/feed";
+    String initialRoute = (token == "") ? "/auth" : "/feed";
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),
+      theme: ThemeData(
+        primarySwatch: Colors.red,
+        fontFamily: 'Evolventa',
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
+      ),
       initialRoute: initialRoute,
       routes: {
-        '/auth': (context) =>
-            ChangeNotifierProvider(
+        '/auth': (context) => ChangeNotifierProvider(
               create: (_) => AuthorizationViewModel(),
               child: const AuthorizationScreen(),
             ),
-        '/registration': (context) =>
-            ChangeNotifierProvider(
+        '/registration': (context) => ChangeNotifierProvider(
               create: (_) => RegistrationViewModel(),
               child: const RegistrationScreen(),
             ),
-        '/create_post': (context) =>
-            ChangeNotifierProvider(
+        '/create_post': (context) => ChangeNotifierProvider(
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
-        '/feed': (context) =>
-            ChangeNotifierProvider(
+        '/feed': (context) => ChangeNotifierProvider(
               create: (_) => FeedViewModel(),
-              child: const FeedScreen(),),
-        '/profile': (context) =>
-            ChangeNotifierProvider(
+              child: const FeedScreen(),
+            ),
+        '/profile': (context) => ChangeNotifierProvider(
               create: (_) => ProfileViewModel(),
               child: const ProfileScreen(
                   accountType: AccountType.mine, userId: null),

@@ -13,8 +13,12 @@ class FeedViewModel extends ChangeNotifier {
   int page = 0;
   int countOnPage = 8;
 
-  void onChangeFeedScreen() {
 
+  Future<void> refresh() async {
+    feedModel.content.clear();
+    page = 0;
+    getFeed();
+    page++;
   }
 
   Future<void> getFeed() async {

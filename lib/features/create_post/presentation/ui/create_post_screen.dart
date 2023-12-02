@@ -41,7 +41,7 @@ class _CreatePostScreen extends StatelessWidget {
         leading: IconButton(
           icon: SvgPicture.asset("assets/close_icon.svg"),
           onPressed: () {
-            //Todo
+            Navigator.pop(context);
           },
         ),
         actions: <Widget>[
@@ -69,8 +69,10 @@ class _CreatePostScreen extends StatelessWidget {
                 foregroundColor: AppColors.grey,
               ),
               onPressed: viewModel.createPostModel.isButtonEnabled
-                  ? () {
-                      viewModel.createPost();
+                  ? () async {
+                      await viewModel.createPost();
+                      if (context.mounted && viewModel.isSuccess)
+                        Navigator.pop(context);
                     }
                   : null,
               child: Text(
