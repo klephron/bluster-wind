@@ -132,8 +132,8 @@ services:
     ports:
       - '${BL_KEYCLOAK_PORT}:8443'
     volumes:
-      - '${SSL_PATH}/certs/server.cert:/opt/bitnami/keycloak/certs/tls.crt'
-      - '${SSL_PATH}/certs/server.key:/opt/bitnami/keycloak/certs/tls.key'
+      - '${BL_SSL_PATH}/certs/server.cert:/opt/bitnami/keycloak/certs/tls.crt'
+      - '${BL_SSL_PATH}/certs/server.key:/opt/bitnami/keycloak/certs/tls.key'
 
   application:
     image: ${BL_REGISTRY_IMAGE_APP}
