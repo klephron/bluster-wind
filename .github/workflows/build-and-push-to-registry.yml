@@ -1,0 +1,33 @@
+name: Build and push image to registry
+
+on: workflow_dispatch
+
+jobs:
+  build-and-push:
+    runs-on: self-hosted
+
+    env:
+      push_image: ${{ secrets.REGISTRY_IMAGE_APP }}
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Run build without tests
+      run: mvn clean package -DskipTests
+
+    - name: Run docker build and add tags
+      run: |
+        docker build -t ${{ env.push_image }}:${{ github.sha }} -f backend-from-jar.dockerfile .
+        docker tag ${{ env.push_image }}:${{ github.sha }}  ${{ env.push_image }}:latest
+
+    - name: Push docker to registry
+      run: |
+        docker push ${{ env.push_image }}:${{ github.sha }}
+        docker push ${{ env.push_image }}:latest
+
+    - name: Remove local images
+      if: always()
+      run: |
+        docker image prune -f
+
