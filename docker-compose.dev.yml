@@ -1,13 +1,55 @@
 services:
   postgres:
+    image: 'postgres:16.0-alpine'
+    restart: 'unless-stopped'
     environment:
-      POSTGRES_KEYCLOAK_DATABASE: ${BL_KEYCLOAK_POSTGRES_DB_NAME}
-      POSTGRES_KEYCLOAK_USER: ${BL_KEYCLOAK_POSTGRES_DB_USER}
-      POSTGRES_KEYCLOAK_PASSWORD: ${BL_KEYCLOAK_POSTGRES_DB_PASSWORD}
+      POSTGRES_PASSWORD: postgres
+      BL_APP_POSTGRES_USERNAME: '${BL_APP_POSTGRES_USERNAME}'
+      BL_APP_POSTGRES_PASSWORD: '${BL_APP_POSTGRES_PASSWORD}'
+      BL_APP_POSTGRES_DATABASE: '${BL_APP_POSTGRES_DATABASE}'
+      BL_KEYCLOAK_POSTGRES_DATABASE: ${BL_KEYCLOAK_POSTGRES_DATABASE}
+      BL_KEYCLOAK_POSTGRES_USERNAME: ${BL_KEYCLOAK_POSTGRES_USERNAME}
+      BL_KEYCLOAK_POSTGRES_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD}
+    volumes:
+      - './services/postgresql/entrypoint/:/docker-entrypoint-initdb.d'
+      - 'postgres-data:/var/lib/postgresql/data'
+
+  liquibase:
+    image: 'liquibase/liquibase:4.24-alpine'
+    depends_on:
+      - postgres
+    restart: 'on-failure'
+    environment:
+      LIQUIBASE_COMMAND_USERNAME: '${BL_APP_POSTGRES_USERNAME}'
+      LIQUIBASE_COMMAND_PASSWORD: '${BL_APP_POSTGRES_PASSWORD}'
+      LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_APP_POSTGRES_DATABASE}'
+    volumes:
+      - './services/liquibase/changelog:/liquibase/changelog'
+      - './services/liquibase/config:/liquibase/config'
+    command: '--defaults-file=/liquibase/config/liquibase.properties update'
+
+  redis:
+    image: 'redis:7.2.1-alpine'
+    restart: 'unless-stopped'
+    volumes:
+      - 'redis-data:/data'
+
+  mongo:
+    image: 'mongo:7.0'
+    restart: 'unless-stopped'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${BL_MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${BL_MONGO_ROOT_PASSWORD}
+      BL_MONGO_USERNAME: ${BL_MONGO_USERNAME}
+      BL_MONGO_PASSWORD: ${BL_MONGO_PASSWORD}
+      BL_MONGO_DATABASE: ${BL_MONGO_DATABASE}
+    volumes:
+      - './services/mongo/entrypoint:/docker-entrypoint-initdb.d'
+      - 'mongo-data:/data/db'
 
   pgadmin:
-    image: 'dpage/pgadmin4'
     profiles: ["debug"]
+    image: 'dpage/pgadmin4'
     depends_on:
       - postgres
     restart: 'unless-stopped'
@@ -19,29 +61,29 @@ services:
       PGADMIN_ENABLE_TLS: true
     volumes:
       - 'pgadmin-data:/var/lib/pgadmin'
-      - '${SSL_PATH}/certs/server.cert:/certs/server.cert'
-      - '${SSL_PATH}/certs/server.key:/certs/server.key'
+      - '${BL_SSL_PATH}/certs/server.cert:/certs/server.cert'
+      - '${BL_SSL_PATH}/certs/server.key:/certs/server.key'
 
   mongo-express:
-    image: 'mongo-express'
     profiles: ["debug"]
+    image: 'mongo-express'
     depends_on:
       - mongo
     restart: 'unless-stopped'
     ports:
-      - '${BL_MONGO_EXPRESS_PORT}:8081'
+      - '${BL_ME_PORT}:8081'
     environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: ${BL_MONGO_USERNAME}
-      ME_CONFIG_MONGODB_ADMINPASSWORD: ${BL_MONGO_PASSWORD}
-      ME_CONFIG_MONGODB_URL: 'mongodb://${BL_MONGO_USERNAME}:${BL_MONGO_PASSWORD}@mongo:27017/'
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${BL_MONGO_ROOT_USERNAME}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${BL_MONGO_ROOT_PASSWORD}
+      ME_CONFIG_MONGODB_URL: 'mongodb://${BL_MONGO_ROOT_USERNAME}:${BL_MONGO_ROOT_PASSWORD}@mongo:27017/'
       ME_CONFIG_SITE_SSL_ENABLED: true
       ME_CONFIG_SITE_SSL_CRT_PATH: '/root/server.cert'
       ME_CONFIG_SITE_SSL_KEY_PATH: '/root/server.key'
       ME_CONFIG_BASICAUTH_USERNAME: ${BL_ME_USERNAME}
       ME_CONFIG_BASICAUTH_PASSWORD: ${BL_ME_PASSWORD}
     volumes:
-      - '${SSL_PATH}/certs/server.cert:/root/server.cert'
-      - '${SSL_PATH}/certs/server.key:/root/server.key'
+      - '${BL_SSL_PATH}/certs/server.cert:/root/server.cert'
+      - '${BL_SSL_PATH}/certs/server.key:/root/server.key'
 
   registry:
     profiles: ["registry"]
@@ -51,13 +93,13 @@ services:
       - '${BL_REGISTRY_PORT}:5000'
     volumes:
       - './services/registry/config.yml:/etc/docker/registry/config.yml'
-      - '${SSL_PATH}/certs/server.cert:/root/server.cert'
-      - '${SSL_PATH}/certs/server.key:/root/server.key'
+      - '${BL_SSL_PATH}/certs/server.cert:/root/server.cert'
+      - '${BL_SSL_PATH}/certs/server.key:/root/server.key'
       - 'registry-data:/var/lib/registry'
 
   registry-ui:
-    image: joxit/docker-registry-ui
     profiles: ["registry"]
+    image: joxit/docker-registry-ui
     depends_on:
       - registry
     ports:
@@ -69,19 +111,19 @@ services:
       NGINX_PROXY_PASS_URL: https://registry:5000
 
   keycloak:
-    image: bitnami/keycloak:22
     profiles: ["keycloak"]
+    image: bitnami/keycloak:22
     depends_on:
       - postgres
     environment:
-      KEYCLOAK_ADMIN_USER: ${BL_KEYCLOAK_ADMIN}
-      KEYCLOAK_ADMIN_PASSWORD: ${BL_KEYCLOAK_PASSWORD}
+      KEYCLOAK_ADMIN_USER: ${BL_KEYCLOAK_ADMIN_USER}
+      KEYCLOAK_ADMIN_PASSWORD: ${BL_KEYCLOAK_ADMIN_PASSWORD}
 
-      KEYCLOAK_DATABASE_HOST: ${BL_KEYCLOAK_POSTGRES_HOST}
+      KEYCLOAK_DATABASE_HOST: postgres
 
-      KEYCLOAK_DATABASE_NAME: ${BL_KEYCLOAK_POSTGRES_DB_NAME}
-      KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_DB_USER}
-      KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_DB_PASSWORD}
+      KEYCLOAK_DATABASE_NAME: ${BL_KEYCLOAK_POSTGRES_DATABASE}
+      KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_USERNAME}
+      KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD}
 
       KEYCLOAK_ENABLE_HTTPS: true
       KEYCLOAK_HTTPS_USE_PEM: true
@@ -93,6 +135,38 @@ services:
       - '${SSL_PATH}/certs/server.cert:/opt/bitnami/keycloak/certs/tls.crt'
       - '${SSL_PATH}/certs/server.key:/opt/bitnami/keycloak/certs/tls.key'
 
+  application:
+    image: ${BL_REGISTRY_IMAGE_APP}
+    restart: always
+    environment:
+      BL_APP_POSTGRES_HOST: postgres
+
+      BL_APP_POSTGRES_USERNAME: ${BL_APP_POSTGRES_USERNAME}
+      BL_APP_POSTGRES_PASSWORD: ${BL_APP_POSTGRES_PASSWORD}
+      BL_APP_POSTGRES_PORT: 5432
+      BL_APP_POSTGRES_DATABASE: ${BL_APP_POSTGRES_DATABASE}
+
+      BL_APP_REDIS_HOST: redis
+      BL_APP_REDIS_PORT: 6379
+
+      BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY}
+      BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION}
+      BL_APP_JWT_REFRESH_EXPIRATION: ${BL_APP_JWT_REFRESH_EXPIRATION}
+      BL_APP_PORT: 8871
+    ports:
+      - "${BL_APP_PORT}:8871"
+    command: 'java -jar application.jar'
+
+
 volumes:
+  postgres-data:
+  redis-data:
+  mongo-data:
+  pgadmin-data:
   registry-data:
     external: true
+
+
+networks:
+  default:
+    driver: bridge
