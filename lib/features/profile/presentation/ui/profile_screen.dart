@@ -61,7 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: SvgPicture.asset("assets/close_icon.svg"),
             splashRadius: Dimen.splashRadius20,
             onPressed: () {
-              //Todo
+              Navigator.pop(context);
             },
           ),
         ),
@@ -78,7 +78,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        AvatarCardWidget(accountType: widget.accountType, userId: widget.userId,),
+                        AvatarCardWidget(
+                          accountType: widget.accountType,
+                          userId: widget.userId,
+                        ),
                         const SizedBox(height: Dimen.height40),
                         SubscribersCardWidget(accountType: widget.accountType),
                       ],
@@ -167,6 +170,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         // TODO лента своих/чужих постов
                         PostCardWidget(
                             data: PostCardModel(
+                          id: 100500,
                           name: "ПОПОПО",
                           title: 'Выберите что мне надеть',
                           text:
