@@ -16,3 +16,5 @@ class FeedInteractorImpl implements FeedInteractor {
     return await feedRepositoryImpl.getSubsFeed(page, countOnPage);
   }
 }
+
+final feedInteractorImpl = FeedInteractorImpl();
