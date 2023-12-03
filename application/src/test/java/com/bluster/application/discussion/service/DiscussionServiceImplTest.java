@@ -1,7 +1,7 @@
 package com.bluster.application.discussion.service;
 
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.model.dto.PollInfo;
+import com.bluster.discussion.model.dto.DiscussionCreationInfo;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.service.DiscussionServiceImpl;
@@ -85,13 +85,13 @@ class DiscussionServiceImplTest {
         Set<PollOptionData> pollOptionData1 = new HashSet<>();
         pollOptionData1.add(pollOptionData);
 
-        PollInfo pollInfo = PollInfo.builder()
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
             .poll(PollData.builder().build())
             .discussion(DiscussionData.builder().build())
             .pages(List.of(PollPageData.builder().pollOptions(pollOptionData1).build()))
             .build();
 
-        discussionService.create(1L, pollInfo);
+        discussionService.create(1L, discussionCreationInfo);
 
         verify(discussionRepository, times(1)).save(any(DiscussionData.class));
         verify(pollOptionRepository, times(1)).saveAll(anySet());
@@ -112,13 +112,13 @@ class DiscussionServiceImplTest {
         pollPageDataList.add(PollPageData.builder().pollOptions(pollOptionData1).build());
         pollPageDataList.add(PollPageData.builder().pollOptions(pollOptionData1).build());
 
-        PollInfo pollInfo = PollInfo.builder()
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
             .poll(PollData.builder().build())
             .discussion(DiscussionData.builder().build())
             .pages(pollPageDataList)
             .build();
 
-        discussionService.create(1L, pollInfo);
+        discussionService.create(1L, discussionCreationInfo);
 
         verify(discussionRepository, times(1)).save(any(DiscussionData.class));
         verify(pollOptionRepository, times(1)).saveAll(anySet());
@@ -132,12 +132,12 @@ class DiscussionServiceImplTest {
         when(pollService.savePoll(any(PollData.class))).thenReturn(pollData);
         when(discussionRepository.save(any(DiscussionData.class))).thenReturn(discussionData);
 
-        PollInfo pollInfo = PollInfo.builder()
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
             .poll(PollData.builder().build())
             .discussion(DiscussionData.builder().build())
             .pages(new ArrayList<>())
             .build();
-        assertThrows(PollPageEmptyException.class, () -> discussionService.create(1L, pollInfo));
+        assertThrows(PollPageEmptyException.class, () -> discussionService.create(1L, discussionCreationInfo));
     }
 
     @Test
@@ -146,11 +146,11 @@ class DiscussionServiceImplTest {
         when(pollService.savePoll(any(PollData.class))).thenReturn(pollData);
         when(discussionRepository.save(any(DiscussionData.class))).thenReturn(discussionData);
 
-        PollInfo pollInfo = PollInfo.builder()
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
             .poll(PollData.builder().build())
             .discussion(DiscussionData.builder().build())
             .pages(List.of(PollPageData.builder().pollOptions(new HashSet<>()).build()))
             .build();
-        assertThrows(PollOptionsEmptyException.class, () -> discussionService.create(1L, pollInfo));
+        assertThrows(PollOptionsEmptyException.class, () -> discussionService.create(1L, discussionCreationInfo));
     }
 }

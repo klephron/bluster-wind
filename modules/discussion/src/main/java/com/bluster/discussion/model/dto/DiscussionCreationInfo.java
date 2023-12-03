@@ -11,7 +11,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @Getter
-public class PollInfo {
+public class DiscussionCreationInfo {
     private final DiscussionData discussionData;
     private final PollData pollData;
     private final List<PollPageData> pollPageData;
@@ -45,8 +45,8 @@ public class PollInfo {
             return this;
         }
 
-        public PollInfo build() {
-            return new PollInfo(discussionData, pollData, pollPageData);
+        public DiscussionCreationInfo build() {
+            return new DiscussionCreationInfo(discussionData, pollData, pollPageData);
         }
     }
 }

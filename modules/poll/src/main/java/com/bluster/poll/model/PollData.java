@@ -1,6 +1,6 @@
 package com.bluster.poll.model;
 
-import com.bluster.poll.model.enums.PollDesignEnum;
+import com.bluster.user.model.UserData;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,6 +21,10 @@ public class PollData {
     @Column(name = "poll_id")
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private UserData user;
+
     @Column(name = "title")
     private String title;
 
@@ -36,8 +40,4 @@ public class PollData {
     @JoinColumn(name = "poll_expiration_id", referencedColumnName = "poll_expiration_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private PollExpirationData pollExpiration;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "design")
-    private PollDesignEnum design;
 }

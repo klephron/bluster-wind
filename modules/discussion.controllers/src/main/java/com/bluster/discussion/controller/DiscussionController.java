@@ -1,19 +1,25 @@
 package com.bluster.discussion.controller;
 
 import com.bluster.discussion.controller.api.DiscussionApi;
-import com.bluster.poll.model.PollData;
-import com.bluster.poll.model.PollOptionData;
 import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.mapper.ReactionsMapper;
-import com.bluster.discussion.controller.model.*;
+import com.bluster.discussion.controller.model.DiscussionCreateDTO;
+import com.bluster.discussion.controller.model.DiscussionCreateWithPollsDTO;
+import com.bluster.discussion.controller.model.DiscussionDTO;
+import com.bluster.discussion.controller.model.ReactionsDTO;
 import com.bluster.discussion.controller.service.FillDiscussionService;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.service.api.*;
+import com.bluster.discussion.model.dto.DiscussionCreationInfo;
+import com.bluster.discussion.model.enums.ReactionEnum;
+import com.bluster.discussion.service.api.DiscussionReactionService;
+import com.bluster.discussion.service.api.DiscussionService;
+import com.bluster.discussion.service.api.DiscussionTagService;
+import com.bluster.discussion.service.api.FeedService;
 import com.bluster.poll.controller.mapper.PollOptionMapper;
 import com.bluster.poll.controller.mapper.PollPageMapper;
 import com.bluster.poll.controller.model.PollPageDTO;
-import com.bluster.discussion.model.dto.PollInfo;
-import com.bluster.discussion.model.enums.ReactionEnum;
+import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.PollOptionData;
 import com.bluster.tag.controller.mapper.TagMapper;
 import com.bluster.tag.controller.model.TagDTO;
 import com.bluster.tag.model.TagData;
@@ -54,6 +60,67 @@ public class DiscussionController implements DiscussionApi {
     private final DiscussionMapper discussionMapper;
     private final PollPageMapper pollPageMapper;
 
+    @Override
+    public ResponseEntity<Void> createDiscussion(DiscussionCreateDTO request) {
+        Long userId = userAuthService.getUserId();
+
+        DiscussionData discussion = DiscussionData.builder()
+            .title(request.getDiscussionTitle())
+            .text(request.getDiscussionText())
+            .design(request.getDiscussionDesign())
+            .tags(new HashSet<>())
+            .build();
+
+        assert discussion.getTags() != null;
+        discussion.getTags().addAll(request.getTags().stream()
+            .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
+            .toList());
+
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
+            .discussion(discussion)
+            .build();
+
+        discussionService.create(userId, discussionCreationInfo);
+        return new ResponseEntity<>(HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDTO request) {
+        Long userId = userAuthService.getUserId();
+
+        DiscussionData discussion = DiscussionData.builder()
+            .title(request.getDiscussionTitle())
+            .text(request.getDiscussionText())
+            .design(request.getDiscussionDesign())
+            .tags(new HashSet<>())
+            .build();
+
+        assert discussion.getTags() != null;
+        discussion.getTags().addAll(request.getTags().stream()
+            .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
+            .toList());
+
+        PollData poll = PollData.builder()
+            .title(discussion.getTitle())
+            .pollOption(new HashSet<>())
+            .expirationDate(request.getExpirationPollDate())
+            .build();
+
+        Set<PollOptionData> pollOptions = request.getPollOptions().stream()
+            .map(pollOptionMapper::mapFromPollOptionDTO).collect(Collectors.toSet());
+
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
+            .discussion(discussion)
+            .poll(poll)
+            .page(pollPageMapper.mapFromPollPageDTO(new PollPageDTO(
+                pollOptions.stream()
+                    .map(pollOptionMapper::mapFromPollOptionData)
+                    .collect(Collectors.toSet()))))
+            .build();
+
+        discussionService.create(userId, discussionCreationInfo);
+        return new ResponseEntity<>(HttpStatus.CREATED);
+    }
 
     @Override
     public ResponseEntity<Void> createDiscussionWithPagePoll(DiscussionCreateWithPollsDTO request) {
@@ -62,6 +129,7 @@ public class DiscussionController implements DiscussionApi {
         DiscussionData discussion = DiscussionData.builder()
             .title(request.getDiscussionTitle())
             .text(request.getDiscussionText())
+            .design(request.getDiscussionDesign())
             .tags(new HashSet<>())
             .build();
 
@@ -74,7 +142,6 @@ public class DiscussionController implements DiscussionApi {
             .title(discussion.getTitle())
             .pollOption(new HashSet<>())
             .expirationDate(request.getExpirationPollDate())
-            .design(request.getPollDesign())
             .build();
 
         List<PollPageDTO> pollPages = new ArrayList<>();
@@ -89,7 +156,7 @@ public class DiscussionController implements DiscussionApi {
                 .collect(Collectors.toSet())));
         }
 
-        PollInfo pollInfo = PollInfo.builder()
+        DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
             .discussion(discussion)
             .poll(pollData)
             .pages(pollPages.stream()
@@ -97,45 +164,7 @@ public class DiscussionController implements DiscussionApi {
                 .collect(Collectors.toList()))
             .build();
 
-        discussionService.create(userId, pollInfo);
-        return new ResponseEntity<>(HttpStatus.CREATED);
-    }
-
-    @Override
-    public ResponseEntity<Void> createDiscussionWithPoll(@RequestBody DiscussionCreateDTO request) {
-        Long userId = userAuthService.getUserId();
-
-        DiscussionData discussion = DiscussionData.builder()
-            .title(request.getDiscussionTitle())
-            .text(request.getDiscussionText())
-            .tags(new HashSet<>())
-            .build();
-
-        assert discussion.getTags() != null;
-        discussion.getTags().addAll(request.getTags().stream()
-            .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
-            .toList());
-
-        PollData poll = PollData.builder()
-            .title(discussion.getTitle())
-            .pollOption(new HashSet<>())
-            .expirationDate(request.getExpirationPollDate())
-            .design(request.getPollDesign())
-            .build();
-
-        Set<PollOptionData> pollOptions = request.getPollOptions().stream()
-            .map(pollOptionMapper::mapFromPollOptionDTO).collect(Collectors.toSet());
-
-        PollInfo pollInfo = PollInfo.builder()
-            .discussion(discussion)
-            .poll(poll)
-            .page(pollPageMapper.mapFromPollPageDTO(new PollPageDTO(
-                pollOptions.stream()
-                    .map(pollOptionMapper::mapFromPollOptionData)
-                    .collect(Collectors.toSet()))))
-            .build();
-
-        discussionService.create(userId, pollInfo);
+        discussionService.create(userId, discussionCreationInfo);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 

@@ -1,6 +1,7 @@
 package com.bluster.discussion.controller.model;
 
 import com.bluster.poll.controller.model.PollDTO;
+import com.bluster.poll.model.enums.DiscussionDesignEnum;
 import com.bluster.tag.controller.model.TagDTO;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -23,7 +24,7 @@ import static com.bluster.discussion.controller.model.DiscussionDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Discussion")
 @JsonPropertyOrder({
-    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COMMENTS_PROPERTY, WATCH_COUNT_PROPERTY
+    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATE_DATE_PROPERTY, DESIGN_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COMMENTS_PROPERTY, WATCH_COUNT_PROPERTY
 })
 public class DiscussionDTO {
 
@@ -38,6 +39,9 @@ public class DiscussionDTO {
 
     public static final String CREATE_DATE_PROPERTY = "createdDate";
     private OffsetDateTime createdDate;
+
+    public static final String DESIGN_PROPERTY = "discussionDesign";
+    public DiscussionDesignEnum design;
 
     public static final String POLL_PROPERTY = "poll";
     private PollDTO poll;
@@ -127,6 +131,13 @@ public class DiscussionDTO {
         return createdDate;
     }
 
+    @JsonProperty(DESIGN_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "BLACK")
+    public DiscussionDesignEnum getDesign() {
+        return design;
+    }
+
     @JsonProperty(ID_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(Long id) {
@@ -149,6 +160,12 @@ public class DiscussionDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedDate(String createdDate) {
         this.createdDate = OffsetDateTime.parse(createdDate, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+    }
+
+    @JsonProperty(DESIGN_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setDesign(DiscussionDesignEnum design) {
+        this.design = design;
     }
 
     @JsonProperty(TAGS_PROPERTY)

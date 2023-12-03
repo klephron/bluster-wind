@@ -1,9 +1,15 @@
 package com.bluster.discussion.service;
 
+import com.bluster.discussion.exception.DiscussionNotFoundException;
+import com.bluster.discussion.exception.NoAccessToDiscussionException;
 import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.dto.DiscussionCreationInfo;
+import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.repository.DiscussionRepository;
-import com.bluster.discussion.service.api.AccessValidatorService;
-import com.bluster.poll.exception.NoAccessException;
+import com.bluster.discussion.service.api.DiscussionAccessValidatorService;
+import com.bluster.discussion.service.api.DiscussionService;
+import com.bluster.discussion.service.api.ReactionCacheService;
+import com.bluster.poll.exception.InvalidExpirationDateException;
 import com.bluster.poll.exception.PollOptionsEmptyException;
 import com.bluster.poll.exception.PollPageEmptyException;
 import com.bluster.poll.model.PollData;
@@ -12,11 +18,6 @@ import com.bluster.poll.model.PollPageData;
 import com.bluster.poll.repository.PollOptionRepository;
 import com.bluster.poll.repository.PollPageRepository;
 import com.bluster.poll.service.api.PollService;
-import com.bluster.discussion.exception.DiscussionNotFoundException;
-import com.bluster.discussion.model.dto.PollInfo;
-import com.bluster.discussion.model.enums.ReactableEnum;
-import com.bluster.discussion.service.api.DiscussionService;
-import com.bluster.discussion.service.api.ReactionCacheService;
 import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
@@ -24,6 +25,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -36,38 +38,47 @@ public class DiscussionServiceImpl implements DiscussionService {
     private final PollOptionRepository pollOptionRepository;
     private final UserRepository userRepository;
     private final ReactionCacheService reactionCacheService;
-    private final AccessValidatorService accessValidatorService;
+    private final DiscussionAccessValidatorService accessValidatorService;
     private final PollPageRepository pollPageRepository;
 
     @Override
     @Transactional
-    public void create(Long userId, PollInfo pollInfo) {
+    public void create(Long userId, DiscussionCreationInfo discussionCreationInfo) {
         UserData user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
-        pollInfo.getDiscussionData().setUser(user);
+        discussionCreationInfo.getDiscussionData().setUser(user);
 
-        if (pollInfo.getPollPageData().isEmpty()) {
-            throw new PollPageEmptyException();
+        if(discussionCreationInfo.getPollData() != null && discussionCreationInfo.getPollPageData() != null) {
+            discussionCreationInfo.getPollData().setUser(user);
+
+            if (discussionCreationInfo.getPollPageData().isEmpty()) {
+                throw new PollPageEmptyException();
+            }
+            if (discussionCreationInfo.getPollData().getExpirationDate().isBefore(OffsetDateTime.now())) {
+                throw new InvalidExpirationDateException();
+            }
+
+            Set<PollOptionData> pollOptionData = new HashSet<>();
+            PollData pollData = pollService.savePoll(discussionCreationInfo.getPollData());
+            discussionCreationInfo.getDiscussionData().setPoll(pollData);
+            for (PollPageData pollPageData : discussionCreationInfo.getPollPageData()) {
+                if (pollPageData.getPollOptions().isEmpty()) {
+                    throw new PollOptionsEmptyException();
+                }
+                for (PollOptionData option : pollPageData.getPollOptions()) {
+                    option.setPoll(pollData);
+                    option.setPollPageData(pollPageData);
+                    pollOptionData.add(option);
+                    pollData.getPollOption().add(option);
+                }
+                pollPageData.setPollData(pollData);
+                pollPageRepository.save(pollPageData);
+            }
+
+            pollOptionRepository.saveAll(pollOptionData);
         }
 
-        Set<PollOptionData> pollOptionData = new HashSet<>();
-        PollData pollData = pollService.savePoll(pollInfo.getPollData());
-        pollInfo.getDiscussionData().setPoll(pollData);
-        DiscussionData savedDiscussion = discussionRepository.save(pollInfo.getDiscussionData());
-        for (PollPageData pollPageData : pollInfo.getPollPageData()) {
-            if (pollPageData.getPollOptions().isEmpty()) {
-                throw new PollOptionsEmptyException();
-            }
-            for (PollOptionData option : pollPageData.getPollOptions()) {
-                option.setPoll(pollData);
-                option.setPollPageData(pollPageData);
-                pollOptionData.add(option);
-                pollData.getPollOption().add(option);
-            }
-            pollPageData.setPollData(pollData);
-            pollPageRepository.save(pollPageData);
-        }
+        DiscussionData savedDiscussion = discussionRepository.save(discussionCreationInfo.getDiscussionData());
 
-        pollOptionRepository.saveAll(pollOptionData);
 
         reactionCacheService.createCounters(ReactableEnum.DISCUSSION, savedDiscussion.getId());
     }
@@ -86,7 +97,7 @@ public class DiscussionServiceImpl implements DiscussionService {
         }
 
         if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
-            throw new NoAccessException();
+            throw new NoAccessToDiscussionException();
         }
 
         discussionRepository.deleteById(discussionId);

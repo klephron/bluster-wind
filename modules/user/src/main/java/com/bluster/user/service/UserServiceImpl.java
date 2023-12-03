@@ -1,9 +1,6 @@
 package com.bluster.user.service;
 
-import com.bluster.user.exception.AlreadyFollowingException;
-import com.bluster.user.exception.IdenticalIdException;
-import com.bluster.user.exception.NotFollowingException;
-import com.bluster.user.exception.UserNotFoundException;
+import com.bluster.user.exception.*;
 import com.bluster.user.model.FolloweringData;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.FolloweringRepository;
@@ -38,9 +35,9 @@ public class UserServiceImpl implements UserService {
         }
 
         UserData user = userRepository.findById(userId)
-            .orElseThrow(() -> new IllegalArgumentException("Invalid user Id: " + userId));
+            .orElseThrow(() -> new UserNotFoundException(userId));
         UserData follow = userRepository.findById(followId)
-            .orElseThrow(() -> new IllegalArgumentException("Invalid follow user Id: " + followId));
+            .orElseThrow(() -> new UserNotFoundException(userId));
 
         if (user.getFollowings().stream().anyMatch(f -> f.getFollowing().getId().equals(followId))) {
             throw new AlreadyFollowingException(userId, followId);

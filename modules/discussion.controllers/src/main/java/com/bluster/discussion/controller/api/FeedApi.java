@@ -1,6 +1,6 @@
 package com.bluster.discussion.controller.api;
 
-import com.bluster.discussion.controller.model.DiscussionDTO;
+import com.bluster.discussion.controller.model.DiscussionFeedDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -33,7 +33,7 @@ public interface FeedApi {
         }
     )
     @GetMapping()
-    Page<DiscussionDTO> getFeed(@RequestParam(defaultValue = "0") int page,
+    Page<DiscussionFeedDTO> getFeed(@RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "5") @Min(1) @Max(100) int countOnPage);
 
     @Operation(
@@ -47,6 +47,6 @@ public interface FeedApi {
         }
     )
     @GetMapping("/subscriptions")
-    Page<DiscussionDTO> getSubscriptionFeed(@RequestParam(defaultValue = "0") int page,
-                                            @RequestParam(defaultValue = "5") @Min(1) @Max(100) int countOnPage);
+    Page<DiscussionFeedDTO> getSubscriptionFeed(@RequestParam(defaultValue = "0") int page,
+                                                @RequestParam(defaultValue = "5") @Min(1) @Max(100) int countOnPage);
 }

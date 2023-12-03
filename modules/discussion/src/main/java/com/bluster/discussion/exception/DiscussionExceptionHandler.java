@@ -1,8 +1,6 @@
 package com.bluster.discussion.exception;
 
 import com.bluster.controller.model.ErrorResponse;
-import com.bluster.poll.exception.NoAccessException;
-import com.bluster.tag.exception.TagNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -31,13 +29,8 @@ public class DiscussionExceptionHandler {
         return new ResponseEntity<>(new ErrorResponse("Discussion reaction not found"), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    @ExceptionHandler(NoAccessException.class)
-    ResponseEntity<ErrorResponse> noAccessExceptionHandler(NoAccessException e) {
-        return new ResponseEntity<>(new ErrorResponse("No access to this entity"), HttpStatus.FORBIDDEN);
-    }
-
-    @ExceptionHandler(TagNotFoundException.class)
-    ResponseEntity<ErrorResponse> tagNotFoundHandler(TagNotFoundException e) {
-        return new ResponseEntity<>(new ErrorResponse(e.getMessage()), HttpStatus.NOT_FOUND);
+    @ExceptionHandler(NoAccessToDiscussionException.class)
+    ResponseEntity<ErrorResponse> noAccessExceptionHandler(NoAccessToDiscussionException e) {
+        return new ResponseEntity<>(new ErrorResponse("No access to this discussion"), HttpStatus.FORBIDDEN);
     }
 }

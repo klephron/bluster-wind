@@ -1,7 +1,10 @@
 package com.bluster.discussion.controller.api;
 
 import com.bluster.controller.model.ErrorResponse;
-import com.bluster.discussion.controller.model.*;
+import com.bluster.discussion.controller.model.DiscussionCreateDTO;
+import com.bluster.discussion.controller.model.DiscussionCreateWithPollsDTO;
+import com.bluster.discussion.controller.model.DiscussionDTO;
+import com.bluster.discussion.controller.model.ReactionsDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.tag.controller.model.TagDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -26,6 +29,19 @@ import org.springframework.web.bind.annotation.*;
 @SecurityRequirement(name = "bearerAuth")
 @Validated
 public interface DiscussionApi {
+
+    @PostMapping("")
+    @Operation(
+        summary = "Метод создания дискуссии",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "201",
+                description = "Создание поста прошло успешно"
+            )
+        }
+    )
+    ResponseEntity<Void> createDiscussion(@RequestBody DiscussionCreateDTO request);
 
     @PostMapping("/poll")
     @Operation(

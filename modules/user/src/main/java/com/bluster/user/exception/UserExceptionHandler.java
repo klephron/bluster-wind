@@ -38,4 +38,19 @@ public class UserExceptionHandler {
     ResponseEntity<ErrorResponse> phoneNotValidHandler(PhoneNotValidException e) {
         return new ResponseEntity<>(new ErrorResponse("Phone not valid"), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(AlreadyFollowingException.class)
+    ResponseEntity<ErrorResponse> alreadyFollowingHandler(AlreadyFollowingException e) {
+        return new ResponseEntity<>(new ErrorResponse("User already following"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(IdenticalIdException.class)
+    ResponseEntity<ErrorResponse> identicalIdHandler(IdenticalIdException e) {
+        return new ResponseEntity<>(new ErrorResponse("Unable to follow/unfollow to yourself"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(NotFollowingException.class)
+    ResponseEntity<ErrorResponse> notFollowingHandler(NotFollowingException e) {
+        return new ResponseEntity<>(new ErrorResponse("User isn't your follower"), HttpStatus.BAD_REQUEST);
+    }
 }

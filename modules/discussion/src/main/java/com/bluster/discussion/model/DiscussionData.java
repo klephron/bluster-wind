@@ -1,6 +1,7 @@
 package com.bluster.discussion.model;
 
 import com.bluster.poll.model.PollData;
+import com.bluster.poll.model.enums.DiscussionDesignEnum;
 import com.bluster.tag.model.TagData;
 import com.bluster.user.model.UserData;
 import jakarta.persistence.*;
@@ -34,6 +35,10 @@ public class DiscussionData {
     @Column(name = "created_date")
     @CreationTimestamp
     private OffsetDateTime createdDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "design")
+    private DiscussionDesignEnum design;
 
     @Column(name = "updated_date")
     @UpdateTimestamp

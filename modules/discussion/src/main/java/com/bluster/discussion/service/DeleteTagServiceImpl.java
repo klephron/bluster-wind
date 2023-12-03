@@ -2,8 +2,8 @@ package com.bluster.discussion.service;
 
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.tag.repository.TagRepository;
-import com.bluster.discussion.service.api.AccessValidatorService;
-import com.bluster.poll.exception.NoAccessException;
+import com.bluster.discussion.service.api.DiscussionAccessValidatorService;
+import com.bluster.discussion.exception.NoAccessToDiscussionException;
 import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.tag.exception.TagNotFoundException;
 import com.bluster.discussion.model.DiscussionData;
@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class DeleteTagServiceImpl implements DiscussionTagService {
 
     private final DiscussionRepository discussionRepository;
-    private final AccessValidatorService accessValidatorService;
+    private final DiscussionAccessValidatorService accessValidatorService;
     private final TagRepository tagRepository;
 
     @Override
@@ -28,7 +28,7 @@ public class DeleteTagServiceImpl implements DiscussionTagService {
             .orElseThrow(() -> new DiscussionNotFoundException(discussionId));
 
         if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
-            throw new NoAccessException();
+            throw new NoAccessToDiscussionException();
         }
 
         if (!tagRepository.existsByTitle(tag.getTitle())) {
@@ -36,7 +36,7 @@ public class DeleteTagServiceImpl implements DiscussionTagService {
         }
 
         if (!accessValidatorService.checkAccessToDiscussion(discussionId, userId)) {
-            throw new NoAccessException();
+            throw new NoAccessToDiscussionException();
         }
 
         discussion.getTags().remove(

@@ -1,6 +1,5 @@
 package com.bluster.poll.controller.model;
 
-import com.bluster.poll.model.enums.PollDesignEnum;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -20,7 +19,7 @@ import static com.bluster.poll.controller.model.PollDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Poll")
 @JsonPropertyOrder({
-    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DESIGN_PROPERTY, DATE_EXPIRED_PROPERTY
+    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DATE_EXPIRED_PROPERTY
 })
 public class PollDTO {
 
@@ -32,9 +31,6 @@ public class PollDTO {
 
     public static final String VOTE_INFO_PROPERTY = "voteInfo";
     public PollVoteInfoDTO voteInfo;
-
-    public static final String DESIGN_PROPERTY = "design";
-    public PollDesignEnum design;
 
     public static final String DATE_EXPIRED_PROPERTY = "dateExpired";
     public OffsetDateTime dateExpired;
@@ -85,17 +81,5 @@ public class PollDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPollPages(List<PollPageDTO> votingPages) {
         this.pollPages = votingPages;
-    }
-
-    @JsonProperty(DESIGN_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public PollDesignEnum getDesign() {
-        return design;
-    }
-
-    @JsonProperty(DESIGN_PROPERTY)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setDesign(PollDesignEnum design) {
-        this.design = design;
     }
 }

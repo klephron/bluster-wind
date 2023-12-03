@@ -3,6 +3,7 @@ package com.bluster.discussion.controller.service;
 import com.bluster.discussion.controller.mapper.CommentMapper;
 import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.model.DiscussionDTO;
+import com.bluster.discussion.controller.model.DiscussionFeedDTO;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.service.api.CommentService;
@@ -42,23 +43,24 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
         DiscussionDTO discussionDTO = discussionMapper.mapFromDiscussionData(discussionData);
         PollData poll = discussionData.getPoll();
 
+        if(poll != null) {
+            PollDTO pollDTO = pollMapper.mapFromPollData(poll);
+            PollVoteInfoDTO pollVoteInfoDTO = new PollVoteInfoDTO();
 
-        PollDTO pollDTO = pollMapper.mapFromPollData(poll);
-        PollVoteInfoDTO pollVoteInfoDTO = new PollVoteInfoDTO();
+            if (poll.getPollExpiration() != null) {
+                pollVoteInfoDTO.setPollExpired(true);
+                pollVoteInfoDTO.setVoteOptionId(pollOptionMapper.mapFromPollOptionData(
+                    pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
+                        .orElse(null)));
+            }
+            pollDTO.setDateExpired(poll.getExpirationDate());
+            pollDTO.setVoteInfo(pollVoteInfoDTO);
 
-        if (poll.getPollExpiration() != null) {
-            pollVoteInfoDTO.setPollExpired(true);
-            pollVoteInfoDTO.setVoteOptionId(pollOptionMapper.mapFromPollOptionData(
-                pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
-                    .orElse(null)));
-        }
-        pollDTO.setDateExpired(poll.getExpirationDate());
-        pollDTO.setVoteInfo(pollVoteInfoDTO);
+            discussionDTO.setPoll(pollDTO);
 
-        discussionDTO.setPoll(pollDTO);
-
-        for (PollPageData pollPageData : pollPageService.findByPoll(poll)) {
-            discussionDTO.getPoll().getPollPages().add(pollPageMapper.mapFromPollPageData(pollPageData));
+            for (PollPageData pollPageData : pollPageService.findByPoll(poll)) {
+                discussionDTO.getPoll().getPollPages().add(pollPageMapper.mapFromPollPageData(pollPageData));
+            }
         }
 
         discussionDTO.setComments(commentService.findByDiscussion(discussionData).stream()
@@ -69,5 +71,20 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
         // TODO: setWatchCount
 
         return discussionDTO;
+    }
+
+    @Override
+    public DiscussionFeedDTO completeDiscussionFeed(DiscussionData discussionData) {
+        DiscussionFeedDTO discussionFeedDTO = discussionMapper.mapToDiscussionFeedDTO(discussionData);
+
+        discussionFeedDTO.setPollInside(discussionData.getPoll() != null);
+
+        discussionFeedDTO.setComments(commentService.findByDiscussion(discussionData).stream()
+            .map(commentMapper::mapFromCommentData)
+            .limit(3)
+            .toList());
+        discussionFeedDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
+
+        return discussionFeedDTO;
     }
 }

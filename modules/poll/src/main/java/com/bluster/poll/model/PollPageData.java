@@ -19,7 +19,6 @@ public class PollPageData {
     @Column(name = "poll_page_id")
     private Long id;
 
-    @Column(name = "poll_options")
     @OneToMany(mappedBy = "pollPageData", fetch = FetchType.LAZY)
     private Set<PollOptionData> pollOptions;
 
