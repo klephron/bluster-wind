@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 class PollExpirationObserverImpl implements PollExpirationObserver {
 
-    private static final int POLL_LOOKUP_DELAY_MINUTES = 30;
+    private static final int POLL_LOOKUP_DELAY_MINUTES = 15;
 
     private final PollRepository pollRepository;
     private final PollQueueWorker pollQueueWorker;
