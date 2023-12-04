@@ -23,6 +23,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -50,8 +53,9 @@ public class CommentServiceImpl implements CommentService {
 
             putNotificationQueue.put(NotificationData.builder()
                 .recipient(parentComment.getUser().getUsername())
-                .content("User" + comment.getUser().getUsername() + " responded to your comment")
+                .content("User " + comment.getUser().getUsername() + " responded to your comment")
                 .type(NotificationType.REPLY)
+                .createdAt(Date.from(Instant.now()))
                 .build());
 
             comment.setParentComment(parentComment);
@@ -62,6 +66,7 @@ public class CommentServiceImpl implements CommentService {
                 .recipient(discussion.getUser().getUsername())
                 .content("User" + comment.getUser().getUsername() + " wrote the first comment under the post")
                 .type(NotificationType.FIRST_COMMENT)
+                .createdAt(Date.from(Instant.now()))
                 .build());
         }
 

@@ -18,6 +18,8 @@ spring:
     redis:
       host: ${BL_APP_REDIS_HOST}
       port: ${BL_APP_REDIS_PORT}
+    mongodb:
+      database: ${BL_MONGO_DATABASE:-db_backend}
 
 springdoc:
   api-docs:

@@ -27,7 +27,6 @@ public class NotificationQueue implements PutNotificationQueue, PollNotification
     }
 
     @Override
-    @Transactional
     public void put(NotificationData notificationData) {
         notificationRepository.save(notificationData);
         queue.add(notificationData);

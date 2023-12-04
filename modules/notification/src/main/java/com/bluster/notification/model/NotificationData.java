@@ -1,13 +1,16 @@
 package com.bluster.notification.model;
 
 import com.bluster.notification.model.enums.NotificationType;
+import jakarta.persistence.PrePersist;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
+import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 
@@ -34,9 +37,8 @@ public class NotificationData {
     @Field("isViewed")
     private boolean isViewed = false;
 
-    @CreatedDate
     @Field("createdAt")
-    @Indexed(name="dateFieldIndex", expireAfterSeconds = 2592000)
+    @Indexed(name = "createdAtIndex", expireAfterSeconds = 2592000)
     private Date createdAt;
 
     @Field("type")
