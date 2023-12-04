@@ -47,6 +47,26 @@
         </dependency>
         <dependency>
             <groupId>com.bluster</groupId>
+            <artifactId>notification-queue</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>notification</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>notification.controllers</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
+            <artifactId>poll-expiration</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.bluster</groupId>
             <artifactId>report.controllers</artifactId>
             <version>${project.version}</version>
         </dependency>

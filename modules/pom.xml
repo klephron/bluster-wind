@@ -26,6 +26,9 @@
         <module>report.controllers</module>
         <module>tag</module>
         <module>tag.controllers</module>
+        <module>notification</module>
+        <module>notification-queue</module>
+        <module>notification.controllers</module>
     </modules>
 
     <properties>

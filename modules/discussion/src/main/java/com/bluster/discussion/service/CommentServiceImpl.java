@@ -1,21 +1,24 @@
 package com.bluster.discussion.service;
 
-import com.bluster.discussion.model.dto.api.ReactionCounters;
-import com.bluster.discussion.repository.CommentRepository;
-import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.exception.CommentNotFoundException;
 import com.bluster.discussion.exception.DiscussionNotFoundException;
 import com.bluster.discussion.model.CommentData;
 import com.bluster.discussion.model.CommentReactionData;
 import com.bluster.discussion.model.DiscussionData;
+import com.bluster.discussion.model.dto.api.ReactionCounters;
 import com.bluster.discussion.model.enums.ReactableEnum;
 import com.bluster.discussion.model.enums.ReactionEnum;
+import com.bluster.discussion.repository.CommentRepository;
+import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.discussion.service.api.ReactionCacheService;
 import com.bluster.discussion.service.api.ReactionService;
+import com.bluster.notification.model.NotificationData;
+import com.bluster.notification.model.enums.NotificationType;
+import com.bluster.notification.service.api.PutNotificationQueue;
 import com.bluster.user.exception.UserNotFoundException;
-import com.bluster.user.repository.UserRepository;
 import com.bluster.user.model.UserData;
+import com.bluster.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +34,7 @@ public class CommentServiceImpl implements CommentService {
     private final DiscussionRepository discussionRepository;
     private final ReactionService reactionService;
     private final ReactionCacheService reactionCacheService;
+    private final PutNotificationQueue putNotificationQueue;
 
     @Override
     @Transactional
@@ -43,7 +47,22 @@ public class CommentServiceImpl implements CommentService {
         if (parentCommentId != null) {
             CommentData parentComment = commentRepository.findById(parentCommentId)
                 .orElseThrow(() -> new CommentNotFoundException(parentCommentId));
+
+            putNotificationQueue.put(NotificationData.builder()
+                .recipient(parentComment.getUser().getUsername())
+                .content("User" + comment.getUser().getUsername() + " responded to your comment")
+                .type(NotificationType.REPLY)
+                .build());
+
             comment.setParentComment(parentComment);
+        }
+
+        if (parentCommentId == null && commentRepository.findByDiscussion(discussion).isEmpty()) {
+            putNotificationQueue.put(NotificationData.builder()
+                .recipient(discussion.getUser().getUsername())
+                .content("User" + comment.getUser().getUsername() + " wrote the first comment under the post")
+                .type(NotificationType.FIRST_COMMENT)
+                .build());
         }
 
         comment = commentRepository.save(comment);
