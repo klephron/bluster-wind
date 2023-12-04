@@ -21,24 +21,6 @@ class _PollWidgetState extends State<PollWidget> {
   bool voted = false;
   bool showInfo = false;
   String buttonText = 'Проголосовать';
-  Future<void> vote() async {
-    if (selectedOption != null) {
-      final response = await http.post(
-        Uri.parse('http://90.156.229.249:8871/api/poll/vote'),
-        body: {'option': widget.options[selectedOption!].text},
-      );
-
-      if (response.statusCode == 200) {
-        setState(() {
-          voteResult = 'Ваш голос был успешно отправлен';
-        });
-      } else {
-        setState(() {
-          voteResult = 'Ошибка при отправке голоса';
-        });
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +87,7 @@ class _PollWidgetState extends State<PollWidget> {
                     showInfo = true;
                     buttonText = DiscussionStrings.button_text;
                   });
-                  vote();
+                  ;
                 }
               }),
           const SizedBox(
