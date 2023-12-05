@@ -19,9 +19,9 @@ spring:
       host: localhost
       port: ${BL_APP_REDIS_PORT}
     mongodb:
-      database: ${BL_MONGO_DATABASE}
-      username: ${MONGO_INITDB_ROOT_USERNAME}
-      password: ${MONGO_INITDB_ROOT_PASSWORD}
+      database: ${BL_MONGO_DATABASE:db_backend}
+      username: root
+      password: root
       authentication-database: admin
       host: 127.0.0.1
       port: 27017
