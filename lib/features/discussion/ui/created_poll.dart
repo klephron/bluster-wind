@@ -1,10 +1,10 @@
 import 'package:bluster_mobile/core/ui/default_button.dart';
+import 'package:bluster_mobile/features/discussion/presentation/view_model/voting_view_model.dart';
 import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
 class PollWidget extends StatefulWidget {
   final List<PollOption> options;
@@ -16,11 +16,17 @@ class PollWidget extends StatefulWidget {
 }
 
 class _PollWidgetState extends State<PollWidget> {
+  VotingViewModel _viewModel = VotingViewModel();
   String? voteResult;
   int? selectedOption;
   bool voted = false;
   bool showInfo = false;
   String buttonText = 'Проголосовать';
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = VotingViewModel();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +44,7 @@ class _PollWidgetState extends State<PollWidget> {
                 if (!voted) {
                   setState(() {
                     selectedOption = i;
+                    _viewModel.pollOptionalId = i;
                   });
                 }
               },
