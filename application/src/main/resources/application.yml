@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:${BL_APP_POSTGRES_PORT}/${BL_APP_POSTGRES_DATABASE}
     username: ${BL_APP_POSTGRES_USERNAME}
-    password: ${POSTGRES_PASSWORD}
+    password: postgres
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
