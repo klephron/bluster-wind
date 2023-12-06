@@ -7,9 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class AvatarCardWidget extends StatefulWidget {
+  final int? userId;
   final AccountType accountType;
 
-  const AvatarCardWidget({super.key, required this.accountType});
+  const AvatarCardWidget(
+      {super.key, required this.accountType, this.userId});
 
   @override
   State<AvatarCardWidget> createState() => _AvatarCardWidgetState();
@@ -70,10 +72,10 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                     onTap: () {
                       setState(() {
                         if (viewModel.profileModel.isFollowed == true) {
-                          viewModel.unfollowUser(2);
+                          viewModel.unfollowUser(widget.userId ?? 0);
                           viewModel.profileModel.isFollowed = false;
                         } else {
-                          viewModel.followUser(2);
+                          viewModel.followUser(widget.userId ?? 0);
                           viewModel.profileModel.isFollowed = true;
                         }
                       });
@@ -84,15 +86,15 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                       height: 26.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimen.radius5),
-                        color: viewModel.profileModel.isFollowed
+                        color: viewModel.profileModel.isFollowed == false
                             ? AppColors.red
                             : AppColors.stroke,
                       ),
                       child: Icon(
-                        viewModel.profileModel.isFollowed
+                        viewModel.profileModel.isFollowed == false
                             ? Icons.add
                             : Icons.check,
-                        color: viewModel.profileModel.isFollowed
+                        color: viewModel.profileModel.isFollowed == false
                             ? AppColors.white
                             : AppColors.grey,
                       ),

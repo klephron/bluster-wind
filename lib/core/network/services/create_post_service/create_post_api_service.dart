@@ -1,15 +1,13 @@
-
 import 'package:bluster_mobile/app/chopper_client.dart';
 import 'package:chopper/chopper.dart';
 
 part 'create_post_api_service.chopper.dart';
 
-@ChopperApi(baseUrl: "/api/v1/discussion/create")
-abstract class CreatePostApiService extends ChopperService{
-
+@ChopperApi(baseUrl: "/api/v1/discussion/poll")
+abstract class CreatePostApiService extends ChopperService {
   @Post()
   Future<Response> createPost(
-      @Body() Map<String, dynamic> body,
+    @Body() Map<String, dynamic> body,
   );
 
   static CreatePostApiService create() {

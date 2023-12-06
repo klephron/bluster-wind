@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/features/create_post/presentation/ui/date_picker_widget.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
@@ -40,15 +41,26 @@ class _CreatePostScreen extends StatelessWidget {
         leading: IconButton(
           icon: SvgPicture.asset("assets/close_icon.svg"),
           onPressed: () {
-            //Todo
+            Navigator.pop(context);
           },
         ),
         actions: <Widget>[
+          IconButton(
+            icon: SvgPicture.asset("assets/clock_icon.svg",
+                colorFilter: viewModel.timePickerOpened
+                    ? const ColorFilter.mode(AppColors.red, BlendMode.srcIn)
+                    : const ColorFilter.mode(AppColors.black, BlendMode.srcIn)),
+            splashRadius: Dimen.splashRadius15,
+            onPressed: () {
+              viewModel.timePickerOpened = !viewModel.timePickerOpened;
+              viewModel.updateObservers();
+            },
+          ),
           Padding(
             padding: const EdgeInsets.all(12.0),
             child: TextButton(
               style: TextButton.styleFrom(
-                backgroundColor: viewModel.isButtonEnabled
+                backgroundColor: viewModel.createPostModel.isButtonEnabled
                     ? AppColors.red
                     : AppColors.stroke,
                 shape: RoundedRectangleBorder(
@@ -56,9 +68,11 @@ class _CreatePostScreen extends StatelessWidget {
                 ),
                 foregroundColor: AppColors.grey,
               ),
-              onPressed: viewModel.isButtonEnabled
-                  ? () {
-                      viewModel.createPost();
+              onPressed: viewModel.createPostModel.isButtonEnabled
+                  ? () async {
+                      await viewModel.createPost();
+                      if (context.mounted && viewModel.isSuccess)
+                        Navigator.pop(context);
                     }
                   : null,
               child: Text(
@@ -78,6 +92,8 @@ class _CreatePostScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
+              if (viewModel.timePickerOpened) const DateTimePickerWidget(),
+              if (viewModel.timePickerOpened) const SizedBox(height: 14),
               TextField(
                   style: theme.textTheme.titleMedium?.copyWith(
                       color: viewModel.selectedPollStyle == -1
@@ -92,14 +108,14 @@ class _CreatePostScreen extends StatelessWidget {
                       border: InputBorder.none,
                       isDense: true),
                   onChanged: (value) {
-                    if ((viewModel.discussionTitle.isEmpty &&
+                    if ((viewModel.createPostModel.discussionTitle.isEmpty &&
                             value.isNotEmpty) ||
-                        (viewModel.discussionTitle.isNotEmpty &&
+                        (viewModel.createPostModel.discussionTitle.isNotEmpty &&
                             value.isEmpty)) {
-                      viewModel.discussionTitle = value;
+                      viewModel.createPostModel.discussionTitle = value;
                       viewModel.checkFields();
                     } else {
-                      viewModel.discussionTitle = value;
+                      viewModel.createPostModel.discussionTitle = value;
                     }
                   }),
               Padding(
@@ -115,14 +131,15 @@ class _CreatePostScreen extends StatelessWidget {
                         border: InputBorder.none,
                         isDense: true),
                     onChanged: (value) {
-                      if ((viewModel.discussionText.isEmpty &&
+                      if ((viewModel.createPostModel.discussionText.isEmpty &&
                               value.isNotEmpty) ||
-                          (viewModel.discussionText.isNotEmpty &&
+                          (viewModel
+                                  .createPostModel.discussionText.isNotEmpty &&
                               value.isEmpty)) {
-                        viewModel.discussionText = value;
+                        viewModel.createPostModel.discussionText = value;
                         viewModel.checkFields();
                       } else {
-                        viewModel.discussionText = value;
+                        viewModel.createPostModel.discussionText = value;
                       }
                     }),
               ),
@@ -164,12 +181,14 @@ class _CreatePostScreen extends StatelessWidget {
                     border: InputBorder.none,
                   ),
                   onChanged: (value) {
-                    if ((viewModel.hashtags.isEmpty && value.isNotEmpty) ||
-                        (viewModel.hashtags.isNotEmpty && value.isEmpty)) {
-                      viewModel.hashtags = value;
+                    if ((viewModel.createPostModel.hashtags.isEmpty &&
+                            value.isNotEmpty) ||
+                        (viewModel.createPostModel.hashtags.isNotEmpty &&
+                            value.isEmpty)) {
+                      viewModel.createPostModel.hashtags = value;
                       viewModel.checkFields();
                     } else {
-                      viewModel.hashtags = value;
+                      viewModel.createPostModel.hashtags = value;
                     }
                   },
                 ),

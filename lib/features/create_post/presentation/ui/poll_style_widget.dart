@@ -14,7 +14,7 @@ class PollStyleWidget extends StatelessWidget {
     final viewModel = Provider.of<CreatePostViewModel>(context);
 
     void selectElement(int index) {
-      if (viewModel.selectedPollStyle != index ) {
+      if (viewModel.createPostModel.selectedPollStyle != index ) {
         viewModel.selectedPollStyle = index;
       }
     }

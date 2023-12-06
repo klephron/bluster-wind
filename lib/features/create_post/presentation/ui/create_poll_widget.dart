@@ -28,7 +28,7 @@ class CreatePollWidget extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         children: [
-          for (int i = 0; i < viewModel.pollOptions.length; i++)
+          for (int i = 0; i < viewModel.createPostModel.pollOptions.length; i++)
             Container(
               margin: const EdgeInsets.only(top: Dimen.paddingVertical8),
               decoration: BoxDecoration(
@@ -53,13 +53,13 @@ class CreatePollWidget extends StatelessWidget {
                       ),
                       maxLines: null,
                       onChanged: (value) {
-                        viewModel.pollOptions[i].title = value;
+                        viewModel.createPostModel.pollOptions[i].title = value;
                         viewModel.checkFields();
                       },
                     ),
                   ),
-                  if (i == viewModel.pollOptions.length - 1 &&
-                      viewModel.pollOptions.length > 2)
+                  if (i == viewModel.createPostModel.pollOptions.length - 1 &&
+                      viewModel.createPostModel.pollOptions.length > 2)
                     IconButton(
                       icon: SvgPicture.asset("assets/close_icon.svg"),
                       onPressed: () {

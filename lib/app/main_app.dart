@@ -5,6 +5,8 @@ import 'package:bluster_mobile/features/comments_list/presentation/ui/comments_s
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
+import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
@@ -20,12 +22,14 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "")
-        ? "/auth"
-        : "/comments"; //TODO: Вместо "/create_post" должна быть лента "/feed" в будущем
+    String initialRoute = (token == "") ? "/auth" : "/feed";
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Evolventa'),
+      theme: ThemeData(
+        primarySwatch: Colors.red,
+        fontFamily: 'Evolventa',
+        highlightColor: Colors.transparent,
+      ),
       initialRoute: initialRoute,
       routes: {
         '/auth': (context) => ChangeNotifierProvider(
@@ -40,15 +44,19 @@ class MainApp extends StatelessWidget {
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
+        '/feed': (context) => ChangeNotifierProvider(
+              create: (_) => FeedViewModel(),
+              child: const FeedScreen(),
+            ),
         '/profile': (context) => ChangeNotifierProvider(
               create: (_) => ProfileViewModel(),
               child: const ProfileScreen(
                   accountType: AccountType.mine, userId: null),
             ),
         '/comments': (context) => ChangeNotifierProvider(
-              create: (context) => CommentsListViewModel(),
-              child: const CommentsListScreen(discussionId: 1),
-            )
+          create: (context) => CommentsListViewModel(),
+          child: const CommentsListScreen(discussionId: 1),
+        )
       },
     );
   }
