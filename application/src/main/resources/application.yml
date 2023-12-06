@@ -3,9 +3,9 @@ spring:
     type: redis
 
   datasource:
-    url: jdbc:postgresql://localhost:${BL_APP_POSTGRES_PORT}/${BL_APP_POSTGRES_DATABASE}
+    url: jdbc:postgresql://${BL_APP_POSTGRES_HOST}:${BL_APP_POSTGRES_PORT}/${BL_APP_POSTGRES_DATABASE}
     username: ${BL_APP_POSTGRES_USERNAME}
-    password: postgres
+    password: ${BL_APP_POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
@@ -16,15 +16,15 @@ spring:
     show-sql: true
   data:
     redis:
-      host: localhost
+      host: ${BL_APP_REDIS_HOST}
       port: ${BL_APP_REDIS_PORT}
     mongodb:
       database: ${BL_MONGO_DATABASE:db_backend}
-      username: root
-      password: root
+      username: ${BL_MONGO_USERNAME}
+      password: ${BL_MONGO_PASSWORD}
       authentication-database: admin
-      host: 127.0.0.1
-      port: 27017
+      host: ${BL_MONGO_HOST}
+      port: ${BL_MONGO_PORT}
 
 springdoc:
   api-docs:
@@ -37,7 +37,7 @@ springdoc:
 hs-server:
   security:
     jwt:
-      secret-key: 404E635266556A586E3272357538782F413F4428472B4B6250645
+      secret-key: ${BL_APP_JWT_SECRET_KEY}
       expiration: ${BL_APP_JWT_EXPIRATION}
       refresh-expiration: ${BL_APP_JWT_REFRESH_EXPIRATION}
 
