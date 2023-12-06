@@ -70,7 +70,8 @@ services:
     ports:
       - '${BL_KEYCLOAK_PORT:-8080}:8080'
 
-  application:
+  application: # use profile application if want to use docker to run service
+    profiles: ["application"]
     build:
       context: .
       dockerfile: backend-from-jar.dockerfile
@@ -85,6 +86,13 @@ services:
 
       BL_APP_REDIS_HOST: redis
       BL_APP_REDIS_PORT: 6379
+
+      BL_APP_MONGO_DATABASE: ${BL_MONGO_DATABASE:-db_backend}
+      BL_APP_MONGO_USERNAME: ${BL_MONGO_USERNAME:-backend}
+      BL_APP_MONGO_PASSWORD: ${BL_MONGO_PASSWORD:-backend}
+      BL_APP_MONGO_AUTH_DATABASE: admin
+      BL_APP_MONGO_HOST: mongo
+      BL_APP_MONGO_PORT: 27017
 
       BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY:-asdasdASSDASD12313123ADADASDA13131sfsaf12} # 40 symbols
       BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION:-86400000} # day

@@ -19,12 +19,12 @@ spring:
       host: ${BL_APP_REDIS_HOST}
       port: ${BL_APP_REDIS_PORT}
     mongodb:
-      database: ${BL_MONGO_DATABASE:db_backend}
-      username: ${BL_MONGO_USERNAME}
-      password: ${BL_MONGO_PASSWORD}
-      authentication-database: admin
-      host: ${BL_MONGO_HOST}
-      port: ${BL_MONGO_PORT}
+      database: ${BL_APP_MONGO_DATABASE:db_backend}
+      username: ${BL_APP_MONGO_USERNAME}
+      password: ${BL_APP_MONGO_PASSWORD}
+      authentication-database: ${BL_APP_MONGO_AUTH_DATABASE}
+      host: ${BL_APP_MONGO_HOST}
+      port: ${BL_APP_MONGO_PORT}
 
 springdoc:
   api-docs:

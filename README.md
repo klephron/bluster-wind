@@ -15,6 +15,7 @@ source ./scripts/export_env.sh .env
 * `--profile keycloak` - keycloak
 * `--profile debug` - mongo express, pgadmin
 * `--profile registry` - registry, registry ui
+* `--profile application` - (local only) run application inside docker
 
 Add to docker-compose commands. Example:
 
@@ -28,6 +29,32 @@ docker compose --profile keycloak --profile debug up -d
 
 ```sh
 docker compose up [-d]
+```
+
+Environment variables for application service (default) to run locally:
+
+```bash
+BL_APP_POSTGRES_HOST=localhost
+
+BL_APP_POSTGRES_USERNAME=backend
+BL_APP_POSTGRES_PASSWORD=backend
+BL_APP_POSTGRES_PORT=5432
+BL_APP_POSTGRES_DATABASE=db_backend
+
+BL_APP_REDIS_HOST=localhost
+BL_APP_REDIS_PORT=6379
+
+BL_APP_JWT_SECRET_KEY=asdasdASSDASD12313123ADADASDA13131sfsaf12 # 40 symbols
+BL_APP_JWT_EXPIRATION=86400000 # day
+BL_APP_JWT_REFRESH_EXPIRATION=604800000 # week
+BL_APP_PORT=8871
+
+BL_APP_MONGO_DATABASE=db_backend
+BL_APP_MONGO_USERNAME=backend
+BL_APP_MONGO_PASSWORD=backend
+BL_APP_MONGO_AUTH_DATABASE=admin
+BL_APP_MONGO_HOST=localhost
+BL_APP_MONGO_PORT=27017
 ```
 
 #### Dev server environment
