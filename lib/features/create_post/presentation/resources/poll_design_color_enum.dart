@@ -1,2 +1,2 @@
 
-enum PollDesignColorEnum { BLACK, GREEN, YELLOW, PINK, BLUE, RED }
+enum DiscussionDesignColorEnum { BLACK, GREEN, YELLOW, PINK, BLUE, RED }

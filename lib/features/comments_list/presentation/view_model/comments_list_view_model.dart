@@ -1,8 +1,40 @@
 import 'package:bluster_mobile/core/network/dto/comments_list/comments_list_response.dart';
+import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/domain/interactors/comments_list_interactor_impl.dart';
 import 'package:flutter/foundation.dart';
 
 class CommentsListViewModel extends ChangeNotifier {
+  final List commentsList = [
+    CommentCardModel(
+          image: "",
+          name: "Имя",
+          createdDate: "1 день",
+          text:
+          "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"
+    ),
+    CommentCardModel(
+        image: "",
+        name: "Имя",
+        createdDate: "1 день",
+        text:
+        "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"
+    ),
+    CommentCardModel(
+        image: "",
+        name: "Имя",
+        createdDate: "1 день",
+        text:
+        "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"
+    ),
+    CommentCardModel(
+        image: "",
+        name: "Имя",
+        createdDate: "1 день",
+        text:
+        "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"
+    ),
+  ];
+
 
   Future<void> getComments(int discussionId) async {
     final response = await commentsListInteractorImpl.getComments(discussionId);

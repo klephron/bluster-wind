@@ -1,4 +1,3 @@
-import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
@@ -51,95 +50,24 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
         body: Column(
           children: [
             Expanded(
-              child: SingleChildScrollView(
-                  child: Column(
+              child: Column(
                 children: [
                   Container(
                     height: Dimen.borderWidth,
                     width: double.infinity,
                     color: AppColors.stroke,
                   ),
-                  Padding(
-                      padding: const EdgeInsets.only(
-                          left: 30.0, right: 28.0, top: 18.0, bottom: 14.0),
-                      child: Column(
-                        children: [
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                          CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-                        ],
-                      )),
+                  Expanded(
+                      child: ListView.builder(
+                          padding: const EdgeInsets.only(
+                              left: 30.0, right: 28.0, top: 18.0, bottom: 14.0),
+                          itemCount: viewModel.commentsList.length,
+                          itemBuilder: (context, index) {
+                            return CommentCardWidget(
+                                data: viewModel.commentsList[index]);
+                          }))
                 ],
-              )),
+              ),
             ),
             Container(
               height: Dimen.borderWidth,
@@ -171,7 +99,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                 const SizedBox(width: 9.0),
                 Expanded(
                   child: Container(
-                    margin: EdgeInsets.only(top: 13.0, bottom: 13.0),
+                    margin: const EdgeInsets.only(top: 13.0, bottom: 13.0),
                     padding: const EdgeInsets.only(left: 9),
                     decoration: BoxDecoration(
                         border: Border.all(
@@ -217,3 +145,13 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
         ));
   }
 }
+/*
+ CommentCardWidget(
+                            data: CommentCardModel(
+                                image: "",
+                                name: "Имя",
+                                createdDate: "1 день",
+                                text:
+                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
+                          ),
+*/

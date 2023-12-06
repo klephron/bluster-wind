@@ -4,7 +4,7 @@ class CreatePostStrings {
   static String header = "Заголовок";
   static String mainText = "Основной текст";
   static String answerChoice = "Вариант ответа";
-  static String pollDesign = "Дизайн опроса";
+  static String discussionDesign = "Дизайн опроса";
   static String enterTags = "Введите тэги";
   static String yourTags = "#ВашТэг (минимум 3 тэга)";
   static String standart = "Стандарт";

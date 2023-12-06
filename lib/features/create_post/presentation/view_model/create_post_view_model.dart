@@ -102,11 +102,11 @@ class CreatePostViewModel extends ChangeNotifier {
     return selectedDateTime.toUtc().toIso8601String();
   }
 
-  String _convertPollDesignToString (int index){
-    if (index >= 0 && index < PollDesignColorEnum.values.length) {
-      return PollDesignColorEnum.values[index].name;
+  String _convertDiscussionDesignToString (int index){
+    if (index >= 0 && index < DiscussionDesignColorEnum.values.length) {
+      return DiscussionDesignColorEnum.values[index].name;
     } else {
-      return PollDesignColorEnum.values[0].name;
+      return DiscussionDesignColorEnum.values[0].name;
     }
   }
 
@@ -118,7 +118,7 @@ class CreatePostViewModel extends ChangeNotifier {
         discussionText: createPostModel.discussionText,
         pollTitle: createPostModel.discussionTitle,
         pollOptions: createPostModel.pollOptions,
-        pollDesign: _convertPollDesignToString(selectedPollStyle),
+        discussionDesign: _convertDiscussionDesignToString(selectedPollStyle),
         tags: tags,
         expirationPollDate: _convertDateTimeToString()));
 
