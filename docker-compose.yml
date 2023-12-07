@@ -1,6 +1,8 @@
 services:
   postgres:
-    image: 'postgres:16.0-alpine'
+    build:
+      context: services/postgresql
+      dockerfile: dockerfile
     restart: 'unless-stopped'
     environment:
       POSTGRES_PASSWORD: postgres
@@ -13,11 +15,12 @@ services:
     ports:
       - '${POSTGRES_PORT:-5432}:5432'
     volumes:
-      - './services/postgresql/entrypoint/:/docker-entrypoint-initdb.d'
       - 'postgres-data:/var/lib/postgresql/data'
 
   liquibase:
-    image: 'liquibase/liquibase:4.24-alpine'
+    build:
+      context: services/liquibase
+      dockerfile: dockerfile
     depends_on:
       - postgres
     restart: 'on-failure'
@@ -25,9 +28,6 @@ services:
       LIQUIBASE_COMMAND_USERNAME: '${BL_APP_POSTGRES_USERNAME:-backend}'
       LIQUIBASE_COMMAND_PASSWORD: '${BL_APP_POSTGRES_PASSWORD:-backend}'
       LIQUIBASE_COMMAND_URL: 'jdbc:postgresql://postgres:5432/${BL_APP_POSTGRES_DATABASE:-db_backend}'
-    volumes:
-      - './services/liquibase/changelog:/liquibase/changelog'
-      - './services/liquibase/config:/liquibase/config'
     command: '--defaults-file=/liquibase/config/liquibase.properties update'
 
   redis:
@@ -39,7 +39,9 @@ services:
       - 'redis-data:/data'
 
   mongo:
-    image: 'mongo:7.0'
+    build:
+      context: services/mongo
+      dockerfile: dockerfile
     restart: 'unless-stopped'
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
@@ -50,7 +52,6 @@ services:
     ports:
       - '${MONGO_PORT:-27017}:27017'
     volumes:
-      - './services/mongo/entrypoint:/docker-entrypoint-initdb.d'
       - 'mongo-data:/data/db'
 
   keycloak:
