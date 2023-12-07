@@ -54,6 +54,16 @@ public interface UserApi {
             @ApiResponse(
                 responseCode = "200",
                 description = "Отписка прошла успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
             )
         }
     )
@@ -67,6 +77,16 @@ public interface UserApi {
             @ApiResponse(
                 responseCode = "200",
                 description = "Подписка прошла успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
             )
         }
     )

@@ -27,6 +27,16 @@ public interface PollApi {
             @ApiResponse(
                 responseCode = "200",
                 description = "Вы успешно проголосовали в опросе"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Опрос/Вариант ответа отпроса не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
             )
         }
     )
