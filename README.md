@@ -28,8 +28,11 @@ docker compose --profile keycloak --profile debug up -d
 #### Local environment
 
 ```sh
+docker compose build
 docker compose up [-d]
 ```
+
+> Build manually on updates to configuration files and scripts.
 
 Environment variables for application service (default) to run locally:
 
