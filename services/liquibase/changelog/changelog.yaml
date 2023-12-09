@@ -4,6 +4,10 @@ databaseChangeLog:
     - include:
           file: v0.0.1/create-discussion-schema.yaml
     - include:
+        file: v0.0.1/create-tag-schema.yaml
+    - include:
+        file: v0.0.1/create-poll-schema.yaml
+    - include:
         file: v0.0.1/insert-tag.yaml
     - include:
           file: v0.0.1/insert-account-type-templates.yaml
@@ -15,4 +19,7 @@ databaseChangeLog:
           file: v0.0.1/create-user-banned-schema.yaml
     - include:
           file: v0.0.1/create-report-schema.yaml
+    - include:
+        file: v0.0.1/create-summary-schema.yaml
+
 

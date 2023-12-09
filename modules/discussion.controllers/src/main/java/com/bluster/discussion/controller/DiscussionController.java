@@ -71,7 +71,10 @@ public class DiscussionController implements DiscussionApi {
             .tags(new HashSet<>())
             .build();
 
-        assert discussion.getTags() != null;
+        if (discussion.getTags() == null) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+
         discussion.getTags().addAll(request.getTags().stream()
             .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
             .toList());
@@ -95,7 +98,10 @@ public class DiscussionController implements DiscussionApi {
             .tags(new HashSet<>())
             .build();
 
-        assert discussion.getTags() != null;
+        if (discussion.getTags() == null) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+
         discussion.getTags().addAll(request.getTags().stream()
             .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
             .toList());
@@ -133,7 +139,10 @@ public class DiscussionController implements DiscussionApi {
             .tags(new HashSet<>())
             .build();
 
-        assert discussion.getTags() != null;
+        if (discussion.getTags() == null) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+
         discussion.getTags().addAll(request.getTags().stream()
             .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
             .toList());

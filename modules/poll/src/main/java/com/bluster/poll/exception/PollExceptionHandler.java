@@ -43,4 +43,19 @@ public class PollExceptionHandler {
     ResponseEntity<ErrorResponse> noAccessToPollHandler(NoAccessToPollException e) {
         return new ResponseEntity<>(new ErrorResponse("No access to this poll"), HttpStatus.FORBIDDEN);
     }
+
+    @ExceptionHandler(PollCurrentlyActiveException.class)
+    ResponseEntity<ErrorResponse> pollCurrentlyActiveException(PollCurrentlyActiveException e) {
+        return new ResponseEntity<>(new ErrorResponse("The survey is currently active"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(SummaryNotFoundException.class)
+    ResponseEntity<ErrorResponse> summaryNotFoundException(SummaryNotFoundException e) {
+        return new ResponseEntity<>(new ErrorResponse(e.getMessage()), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(SummaryAlreadyExistsException.class)
+    ResponseEntity<ErrorResponse> summaryNotFoundException(SummaryAlreadyExistsException e) {
+        return new ResponseEntity<>(new ErrorResponse("Summary already exists"), HttpStatus.BAD_REQUEST);
+    }
 }

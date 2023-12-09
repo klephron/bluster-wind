@@ -11,12 +11,14 @@ import com.bluster.discussion.service.api.DiscussionReactionService;
 import com.bluster.poll.controller.mapper.PollMapper;
 import com.bluster.poll.controller.mapper.PollOptionMapper;
 import com.bluster.poll.controller.mapper.PollPageMapper;
+import com.bluster.poll.controller.mapper.SummaryMapper;
 import com.bluster.poll.controller.model.PollDTO;
 import com.bluster.poll.controller.model.PollVoteInfoDTO;
 import com.bluster.poll.model.PollData;
 import com.bluster.poll.model.PollPageData;
 import com.bluster.poll.service.api.PollOptionService;
 import com.bluster.poll.service.api.PollPageService;
+import com.bluster.poll.service.api.SummaryService;
 import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -31,11 +33,13 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
     private final PollPageMapper pollPageMapper;
     private final PollMapper pollMapper;
     private final CommentMapper commentMapper;
+    private final SummaryMapper summaryMapper;
     private final PollOptionService pollOptionService;
     private final CommentService commentService;
     private final DiscussionReactionService discussionReactionService;
     private final UserAuthService userAuthService;
     private final PollPageService pollPageService;
+    private final SummaryService summaryService;
 
     @Override
     public DiscussionDTO completeDiscussion(DiscussionData discussionData) {
@@ -61,6 +65,10 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             for (PollPageData pollPageData : pollPageService.findByPoll(poll)) {
                 discussionDTO.getPoll().getPollPages().add(pollPageMapper.mapFromPollPageData(pollPageData));
             }
+
+            pollDTO.setSummary(summaryMapper.mapFromSummaryData(summaryService.findByPoll(poll.getId())
+                .orElse(null))
+            );
         }
 
         discussionDTO.setComments(commentService.findByDiscussion(discussionData).stream()

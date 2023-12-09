@@ -32,7 +32,7 @@ public interface CommentApi {
         responses = {
             @ApiResponse(
                 responseCode = "200",
-                description = "Комментарий получены успешно"
+                description = "Комментарий создан успешно"
             ),
             @ApiResponse(
                 responseCode = "404",

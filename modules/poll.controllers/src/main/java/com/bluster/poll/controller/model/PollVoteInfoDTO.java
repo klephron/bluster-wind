@@ -22,10 +22,10 @@ import static com.bluster.poll.controller.model.PollVoteInfoDTO.*;
 public class PollVoteInfoDTO {
 
     public static final String USER_VOTE_PROPERTY = "voteOption";
-    public PollOptionDTO voteOption;
+    private PollOptionDTO voteOption;
 
     public static final String POLL_EXPIRED_PROPERTY = "pollExpired";
-    public boolean pollExpired = false;
+    private boolean pollExpired = false;
 
     @JsonProperty(USER_VOTE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)

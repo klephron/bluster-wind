@@ -19,7 +19,7 @@ import static com.bluster.poll.controller.model.PollDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Poll")
 @JsonPropertyOrder({
-    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DATE_EXPIRED_PROPERTY
+    ID_PROPERTY, VOTING_PAGE_PROPERTY, VOTE_INFO_PROPERTY, DATE_EXPIRED_PROPERTY, SUMMARY_PROPERTY
 })
 public class PollDTO {
 
@@ -30,10 +30,25 @@ public class PollDTO {
     private List<PollPageDTO> pollPages = new ArrayList<>();
 
     public static final String VOTE_INFO_PROPERTY = "voteInfo";
-    public PollVoteInfoDTO voteInfo;
+    private PollVoteInfoDTO voteInfo;
 
     public static final String DATE_EXPIRED_PROPERTY = "dateExpired";
-    public OffsetDateTime dateExpired;
+    private OffsetDateTime dateExpired;
+
+    public static final String SUMMARY_PROPERTY = "summary";
+    private SummaryDTO summary;
+
+    @JsonProperty(SUMMARY_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public SummaryDTO getSummary() {
+        return summary;
+    }
+
+    @JsonProperty(SUMMARY_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setSummary(SummaryDTO summary) {
+        this.summary = summary;
+    }
 
     @JsonProperty(DATE_EXPIRED_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)

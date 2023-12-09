@@ -19,15 +19,10 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
 
     Page<DiscussionData> findAllByOrderByCreatedDateDesc(Pageable pageable);
 
-    @Query("SELECT d.user FROM DiscussionData d WHERE d = :discussionData")
-    UserData findUserByDiscussion(@Param("discussionData") DiscussionData discussionData);
-
     boolean existsByIdAndUserId(Long discussionId, Long userId);
 
     @Query("SELECT d FROM DiscussionData d JOIN d.user u WHERE u.id IN (:followingIds) ORDER BY d.createdDate DESC")
     Page<DiscussionData> findByFollowingIds(@Param("followingIds") List<Long> followingIds, Pageable pageable);
 
     Page<DiscussionData> findAllByUserIdOrderByCreatedDateDesc(Long userId, Pageable pageable);
-
-    DiscussionData findByPollId(Long pollId);
 }
