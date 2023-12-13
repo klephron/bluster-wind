@@ -1,6 +1,7 @@
 package com.bluster.discussion.controller.api;
 
 import com.bluster.controller.model.ErrorResponse;
+import com.bluster.discussion.controller.model.CommentCreateDTO;
 import com.bluster.discussion.controller.model.CommentDTO;
 import com.bluster.discussion.controller.model.ReactionsDTO;
 import com.bluster.discussion.model.enums.ReactionEnum;
@@ -48,7 +49,7 @@ public interface CommentApi {
     )
     ResponseEntity<CommentDTO> addComment(
         @PathVariable Long discussionId,
-        @RequestBody CommentDTO commentRequest);
+        @RequestBody CommentCreateDTO commentRequest);
 
     @Operation(
         summary = "Метод для реакции на комментарий",

@@ -3,6 +3,7 @@ package com.bluster.discussion.controller;
 import com.bluster.discussion.controller.api.CommentApi;
 import com.bluster.discussion.controller.mapper.CommentMapper;
 import com.bluster.discussion.controller.mapper.ReactionsMapper;
+import com.bluster.discussion.controller.model.CommentCreateDTO;
 import com.bluster.discussion.controller.model.CommentDTO;
 import com.bluster.discussion.controller.model.ReactionsDTO;
 import com.bluster.discussion.model.CommentData;
@@ -15,7 +16,6 @@ import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.support.PageableExecutionUtils;
@@ -40,7 +40,7 @@ public class CommentController implements CommentApi {
     private final CommentMapper commentMapper;
 
     @Override
-    public ResponseEntity<CommentDTO> addComment(Long discussionId, CommentDTO commentRequest) {
+    public ResponseEntity<CommentDTO> addComment(Long discussionId, CommentCreateDTO commentRequest) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
         UserData user = userDetails.getUser();
