@@ -1,7 +1,7 @@
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
-import 'package:bluster_mobile/features/comments_list/presentation/ui/comments_screen.dart';
+import 'package:bluster_mobile/features/comments_list/presentation/ui/comments_list_screen.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
@@ -22,7 +22,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "") ? "/auth" : "/feed";
+    String initialRoute = (token == "") ? "/auth" : "/comments";
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(

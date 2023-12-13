@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
+import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -124,7 +125,14 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                 ),
                 const SizedBox(width: 9.0),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    viewModel.comment(
+                        CommentEntity(
+                            text: "Test comment",
+                            parentCommentId: null,
+                        ),
+                        widget.discussionId);
+                  },
                   child: Container(
                       alignment: Alignment.center,
                       margin: const EdgeInsets.all(2),

@@ -11,6 +11,12 @@ abstract class CommentsApiService extends ChopperService {
       @Path("discussionId") int discussionId,
       );
 
+  @Post(path: "/{discussionId}/comment")
+  Future<Response> comment(
+      @Body() Map<String, dynamic> body,
+      @Path("discussionId") int discussionId
+  );
+
   static CommentsApiService create() {
     return _$CommentsApiService(chopperClient);
   }
