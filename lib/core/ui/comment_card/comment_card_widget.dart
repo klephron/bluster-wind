@@ -41,15 +41,18 @@ class CommentCardWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-
+            
           },
-          child: Text("Ответить",
-              style: getTheme()
-                  .textTheme
-                  .bodySmall
-          ),
+          child: Text("Ответить", style: getTheme().textTheme.bodySmall),
         ),
-        const SizedBox(height: 30)
+        if (data.childComments != null)
+          ListView.builder(
+              padding: const EdgeInsets.only(
+                  left: 21.0, top: 18.0, bottom: 14.0),
+              itemCount: data.childComments?.length,
+              itemBuilder: (context, index) {
+                return CommentCardWidget(data: data.childComments![index]);
+              }),
       ],
     );
   }

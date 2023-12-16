@@ -12,14 +12,14 @@ class CommentsListRepositoryImpl extends RepositoryRequest implements CommentsLi
   final CommentsApiService api = CommentsApiService.create();
 
   @override
-  Future<Either<DataError, CommentsResponse>> getComments(int discussionId) async{
-    final response = await request(api.getComments(discussionId));
+  Future<Either<DataError, CommentsResponse>> getComments(int discussionId, int page, int countOnPage) async{
+    final response = await request(api.getComments(discussionId, page, countOnPage));
     return response.when(
-        left: (left) {
+        left: ( left ) {
           debugPrint("left $left");
           return Either.left(left);
         },
-        right: ( right) {
+        right: ( right ) {
           debugPrint("right $right");
           return Either.right(CommentsResponse.fromJson(right));
         }
@@ -27,14 +27,14 @@ class CommentsListRepositoryImpl extends RepositoryRequest implements CommentsLi
   }
 
   @override
-  Future<Either<DataError, bool>> comment(CommentEntity entity, int discussionId) async{
+  Future<Either<DataError, bool>> comment(CommentEntityRequest entity, int discussionId) async{
     final response = await request(api.comment(entity.toJson(), discussionId));
     return response.when(
-        left: (left) {
+        left: ( left ) {
           debugPrint("left $left");
           return Either.left(left);
         },
-        right: ( right) {
+        right: ( right ) {
           debugPrint("right $right");
           return Either.right(true);
         }

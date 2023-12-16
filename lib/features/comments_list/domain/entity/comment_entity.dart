@@ -1,8 +1,8 @@
-class CommentEntity {
+class CommentEntityRequest {
   final String? text;
   final int? parentCommentId;
 
-  CommentEntity({
+  CommentEntityRequest({
     required this.text,
     required this.parentCommentId,
   });

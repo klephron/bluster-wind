@@ -1,4 +1,6 @@
+import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
@@ -31,6 +33,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<CommentsListViewModel>(context);
+    var textFieldController = TextEditingController();
 
     return Scaffold(
         appBar: AppBar(
@@ -51,6 +54,40 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
         body: Column(
           children: [
             Expanded(
+              child: RefreshIndicator(
+                onRefresh: () => viewModel.refresh(widget.discussionId),
+                child: ScrollPaginationWidget(
+                    onLastPage: () {},
+                    fetchData: () => viewModel.getComments(widget.discussionId),
+                    increasePage: () {
+                      viewModel.page++;
+                    },
+                    totalElements: viewModel.commentsModel.totalElements ?? 0,
+                    content: viewModel.commentsModel.content,
+                    itemBuilder: (data) {
+                      return Container(
+                          padding: const EdgeInsets.only(
+                              left: 30.0, right: 28.0, top: 18.0),
+                          child: CommentCardWidget(
+                            data:
+                            CommentCardModel(
+                                id: data["id"] ?? 1,
+                                text: data["text"],
+                                parentCommentId: data["parentCommentId"],
+                                countLikes: data["countLikes"],
+                                countDislikes: data["countDislikes"],
+                                name: 'sadsa',
+                                createdDate: 'dsads',
+                                image: "image",
+                                childComments: null,
+
+                            ),
+                          ));
+                    }),
+              ),
+            ),
+
+            /*Expanded(
               child: Column(
                 children: [
                   Container(
@@ -69,7 +106,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                           }))
                 ],
               ),
-            ),
+            ),*/
             Container(
               height: Dimen.borderWidth,
               width: double.infinity,
@@ -108,6 +145,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                         borderRadius: BorderRadius.circular(Dimen.radius5),
                         color: AppColors.textFieldBackground),
                     child: TextField(
+                      controller: textFieldController,
                       maxLines: null,
                       textCapitalization: TextCapitalization.sentences,
                       style: const TextStyle(color: AppColors.black),
@@ -118,7 +156,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                         border: InputBorder.none,
                       ),
                       onChanged: (value) {
-                        //TODO
+                        viewModel.commentField = value;
                       },
                     ),
                   ),
@@ -127,11 +165,13 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                 InkWell(
                   onTap: () {
                     viewModel.comment(
-                        CommentEntity(
-                            text: "Test comment",
-                            parentCommentId: null,
+                        CommentEntityRequest(
+                          text: viewModel.commentField,
+                          parentCommentId: null,
                         ),
                         widget.discussionId);
+                    viewModel.commentField = "";
+                    textFieldController.clear();
                   },
                   child: Container(
                       alignment: Alignment.center,
@@ -153,13 +193,3 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
         ));
   }
 }
-/*
- CommentCardWidget(
-                            data: CommentCardModel(
-                                image: "",
-                                name: "Имя",
-                                createdDate: "1 день",
-                                text:
-                                    "dfkljafk fkalsk fjfk lasjkl fjlksa kjfjlsa flkasl fjlkasjk fkalsjkl fjajskl fjlksaj fklsajk fjlajs"),
-                          ),
-*/

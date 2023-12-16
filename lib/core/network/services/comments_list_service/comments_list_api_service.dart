@@ -6,9 +6,11 @@ part 'comments_list_api_service.chopper.dart';
 
 @ChopperApi(baseUrl: "/api/v1/discussion")
 abstract class CommentsApiService extends ChopperService {
-  @Get(path: "/{discussionId}")
+  @Get(path: "/{discussionId}/comments")
   Future<Response> getComments(
       @Path("discussionId") int discussionId,
+      @Query("page") int page,
+      @Query("countOnPage") int countOnPage,
       );
 
   @Post(path: "/{discussionId}/comment")

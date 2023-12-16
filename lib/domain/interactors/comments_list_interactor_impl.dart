@@ -9,12 +9,12 @@ import 'package:bluster_mobile/features/comments_list/domain/interactor/comments
 class CommentsListInteractorImpl implements CommentsListInteractor{
 
   @override
-  Future<Either<DataError, CommentsResponse>> getComments(int discussionId) async{
-    return await commentsListRepositoryImpl.getComments(discussionId);
+  Future<Either<DataError, CommentsResponse>> getComments(int discussionId, int page, int countOnPage) async{
+    return await commentsListRepositoryImpl.getComments(discussionId, page, countOnPage);
   }
 
   @override
-  Future<Either<DataError, bool>> comment( CommentEntity entity, int discussionId) async{
+  Future<Either<DataError, bool>> comment( CommentEntityRequest entity, int discussionId) async{
     return await commentsListRepositoryImpl.comment(entity, discussionId);
   }
 
