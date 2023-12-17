@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart';
 class CommentsListViewModel extends ChangeNotifier {
 
   int page = 0;
-  int countOnPage = 1;
+  int countOnPage = 10;
   String commentField = "";
   int? commentIdToReply;
 

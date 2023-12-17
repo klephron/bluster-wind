@@ -53,6 +53,9 @@ class CommentsListModel {
       }
 
       if (jsonComment['parentCommentId'] != null) {
+        if (totalElements != null) {
+          totalElements = totalElements! - 1;
+        }
         CommentCardModel parentComment = comments
             .firstWhere((parent) => parent.id == jsonComment['parentCommentId']);
         parentComment.childComments ??= [];

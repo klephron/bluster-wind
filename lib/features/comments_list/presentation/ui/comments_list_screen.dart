@@ -55,7 +55,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                     increasePage: () {
                       viewModel.page++;
                     },
-                    totalElements: viewModel.commentsCardModel.length,
+                    totalElements: viewModel.commentsModel.totalElements ?? 0,
                     content: viewModel.commentsCardModel,
                     itemBuilder: (data) {
                       return Container(
