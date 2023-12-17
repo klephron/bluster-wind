@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:bluster_mobile/core/ui/bottom_navigation_app_bar.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
@@ -11,7 +12,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class FeedScreen extends StatefulWidget {
-  const FeedScreen({Key? key}) : super(key: key);
+
+  const FeedScreen({Key? key, }) : super(key: key);
 
   @override
   State<FeedScreen> createState() => _FeedScreenState();
@@ -91,67 +93,7 @@ class _FeedScreenState extends State<FeedScreen> {
           },
         ),
       ),
-      bottomNavigationBar: BottomAppBar(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Padding(
-                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
-            IconButton(
-              onPressed: (viewModel.feedType == "home")
-                  ? () {
-                      // refresh?
-                    }
-                  : () {
-                      setState(() {
-                        viewModel.feedType = "home";
-                        viewModel.refresh();
-                      });
-                    },
-              icon: SvgPicture.asset(
-                viewModel.feedType == "home"
-                    ? "assets/home_filled.svg"
-                    : "assets/home.svg",
-              ),
-            ),
-            InkWell(
-              onTap: () {
-                Navigator.pushNamed(context, "/create_post");
-              },
-              child: SizedBox(
-                width: Dimen.width42,
-                height: Dimen.height42,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    SvgPicture.asset("assets/rect1.svg"),
-                    SvgPicture.asset("assets/plus.svg"),
-                  ],
-                ),
-              ),
-            ),
-            IconButton(
-              onPressed: (viewModel.feedType == "subs_feed")
-                  ? () {
-                      // refresh?
-                    }
-                  : () {
-                      setState(() {
-                        viewModel.feedType = "subs_feed";
-                        viewModel.refresh();
-                      });
-                    },
-              icon: SvgPicture.asset(
-                viewModel.feedType == "subs_feed"
-                    ? "assets/subs_feed_filled.svg"
-                    : "assets/subs_feed.svg",
-              ),
-            ),
-            const Padding(
-                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
-          ],
-        ),
-      ),
+      bottomNavigationBar: BottomNavigationAppBar(feedType: viewModel.feedType),
     );
   }
 }

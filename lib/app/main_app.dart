@@ -42,8 +42,8 @@ class MainApp extends StatelessWidget {
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
-        '/feed': (context) => ChangeNotifierProvider(
-              create: (_) => FeedViewModel(),
+        '/feed': (context, {feedType = "home"}) => ChangeNotifierProvider(
+              create: (_) => FeedViewModel(feedType: feedType),
               child: const FeedScreen(),
             ),
         '/profile': (context) => ChangeNotifierProvider(
