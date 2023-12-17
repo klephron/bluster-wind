@@ -12,8 +12,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class FeedScreen extends StatefulWidget {
-
-  const FeedScreen({Key? key, }) : super(key: key);
+  const FeedScreen({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<FeedScreen> createState() => _FeedScreenState();
@@ -30,7 +31,7 @@ class _FeedScreenState extends State<FeedScreen> {
         actions: [
           IconButton(
             onPressed: () {
-              //TODO NAV TO SEARCH
+              Navigator.pushNamed(context, '/search');
             },
             icon: SvgPicture.asset(
               "assets/search.svg",
@@ -84,7 +85,8 @@ class _FeedScreenState extends State<FeedScreen> {
                     title: data["title"] ?? "title",
                     text: data["text"] ?? "text",
                     createdDate: data["createdDate"].toString(),
-                    commentsAmount: data["id"] ?? 1, // Временно для тестов
+                    commentsAmount: data["id"] ?? 1,
+                    // Временно для тестов
                     viewsAmount: data["watchAmount"] ?? 0,
                     votesAmount: data["countLikes"] ?? 0,
                     image: "image"),

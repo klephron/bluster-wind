@@ -12,6 +12,8 @@ import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.d
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
+import 'package:bluster_mobile/features/search/presentation/ui/search_screen.dart';
+import 'package:bluster_mobile/features/search/presentation/view_model/search_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -21,7 +23,6 @@ class MainApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    spStorage.removeToken();
     String token = spStorage.getToken() ?? "";
     String initialRoute = (token == "") ? "/auth" : "/feed";
     return MaterialApp(
@@ -66,7 +67,8 @@ class MainApp extends StatelessWidget {
               child: const CreatePostScreen(),
             ),
         '/feed': (context, {feedType}) {
-          final arguments = (ModalRoute.of(context)?.settings.arguments ?? <String, String>{}) as Map;
+          final arguments = (ModalRoute.of(context)?.settings.arguments ??
+              <String, String>{}) as Map;
           return ChangeNotifierProvider(
             create: (_) => FeedViewModel(feedType: arguments['feedType']),
             child: const FeedScreen(),
@@ -77,6 +79,10 @@ class MainApp extends StatelessWidget {
               child: const ProfileScreen(
                   accountType: AccountType.mine, userId: null),
             ),
+        '/search': (context) => ChangeNotifierProvider(
+              create: (_) => SearchViewModel(),
+              child: const SearchScreen(),
+            )
       },
     );
   }
