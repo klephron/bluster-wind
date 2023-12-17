@@ -72,8 +72,9 @@ class _SearchScreenState extends State<SearchScreen> {
                               hintStyle: TextStyle(color: AppColors.textHint),
                               border: InputBorder.none,
                             ),
-                            onChanged: (text) {
+                            onChanged: (text) async {
                               viewModel.currentSearch = text;
+                              await viewModel.onSearchChanged();
                             },
                           ),
                         ),
