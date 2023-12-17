@@ -19,11 +19,23 @@ class SearchScreen extends StatefulWidget {
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
+Widget SearchMode(SearchViewModel viewModel, String mode) {
+  return GestureDetector(
+    onTap: () {
+      viewModel.onChangeMode(mode);
+    },
+    child: Text(
+      SearchStrings.modes[mode] ?? "",
+      style: viewModel.styles[mode],
+    ),
+  );
+}
+
 class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<SearchViewModel>(context);
-    TextEditingController _textEditingController = TextEditingController();
+    TextEditingController textEditingController = TextEditingController();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -54,7 +66,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                         Expanded(
                           child: TextField(
-                            controller: _textEditingController,
+                            controller: textEditingController,
                             decoration: const InputDecoration(
                               hintText: SearchStrings.searchHint,
                               hintStyle: TextStyle(color: AppColors.textHint),
@@ -86,7 +98,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   onTap: () {
                     setState(() {
                       viewModel.currentSearch = "";
-                      _textEditingController.clear();
+                      textEditingController.clear();
                     });
                   },
                 )
@@ -98,50 +110,18 @@ class _SearchScreenState extends State<SearchScreen> {
               children: [
                 const Padding(
                     padding: EdgeInsets.only(left: Dimen.paddingHorizontal13)),
-                GestureDetector(
-                  onTap: () {
-                    viewModel.onChangeMode("all");
-                  },
-                  child: Text(
-                    SearchStrings.all,
-                    style: viewModel.styles["all"],
-                  ),
-                ),
+                SearchMode(viewModel, "all"),
                 const Padding(
                     padding: EdgeInsets.only(left: Dimen.paddingHorizontal13)),
-                GestureDetector(
-                  onTap: () {
-                    viewModel.onChangeMode("nick");
-                  },
-                  child: Text(
-                    SearchStrings.nick,
-                    style: viewModel.styles["nick"],
-                  ),
-                ),
+                SearchMode(viewModel, "nick"),
                 const Padding(
                     padding: EdgeInsets.only(left: Dimen.paddingHorizontal13)),
-                GestureDetector(
-                  onTap: () {
-                    viewModel.onChangeMode("post");
-                  },
-                  child: Text(
-                    SearchStrings.post,
-                    style: viewModel.styles["post"],
-                  ),
-                ),
+                SearchMode(viewModel, "post"),
                 const Padding(
                     padding: EdgeInsets.only(left: Dimen.paddingHorizontal13)),
-                GestureDetector(
-                  onTap: () {
-                    viewModel.onChangeMode("tags");
-                  },
-                  child: Text(
-                    SearchStrings.tags,
-                    style: viewModel.styles["tags"],
-                  ),
-                ),
+                SearchMode(viewModel, "tags"),
               ],
-            )
+            ),
           ],
         ),
       ),
