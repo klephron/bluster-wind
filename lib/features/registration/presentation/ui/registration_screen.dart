@@ -1,7 +1,5 @@
-import 'dart:developer';
 
 import 'package:bluster_mobile/core/ui/default_button.dart';
-import 'package:bluster_mobile/features/create_post/presentation/ui/create_poll_widget.dart';
 import 'package:bluster_mobile/features/registration/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/gender_choice.dart';

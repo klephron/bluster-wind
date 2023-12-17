@@ -6,7 +6,7 @@ import 'package:chopper/chopper.dart';
 typedef JsonFactory<T> = T Function(Map<String, dynamic> json);
 
 class JsonDataConverter implements Converter {
-  final _jsonConverter = JsonConverter();
+  final _jsonConverter = const JsonConverter();
   final Map<Type, JsonFactory> factories;
   JsonDataConverter(this.factories);
 

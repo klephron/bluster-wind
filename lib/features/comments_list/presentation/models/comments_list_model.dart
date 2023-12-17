@@ -32,7 +32,7 @@ class CommentsListModel {
     totalPages = response.totalPages ?? totalPages;
     totalElements = response.totalElements ?? totalElements;
     size = response.size ?? size;
-    content = response.content ?? content;
+    content.addAll(response.content ?? []);
     number = response.number ?? number;
     sort = response.sort ?? sort;
     pageable = response.pageable ?? pageable;
@@ -48,7 +48,9 @@ class CommentsListModel {
 
     for (var jsonComment in content) {
       CommentCardModel comment = CommentCardModel.fromJson(jsonComment);
-      comments.add(comment);
+      if(comment.parentCommentId == null){
+        comments.add(comment);
+      }
 
       if (jsonComment['parentCommentId'] != null) {
         CommentCardModel parentComment = comments
@@ -61,44 +63,4 @@ class CommentsListModel {
     return comments;
   }
 }
-
-/*class Content {
-  int? id;
-  String? text;
-  int? parentCommentId;
-  int? countLikes;
-  int? countDislikes;
-
-  Content({this.id = 0,
-    this.text = "",
-    this.parentCommentId = 0,
-    this.countLikes = 0,
-    this.countDislikes = 0
-  });
-}
-
-class Sort {
-  bool? empty;
-  bool? sorted;
-  bool? unsorted;
-
-  Sort({this.empty = false, this.sorted = false, this.unsorted = false});
-}
-
-class Pageable {
-  int? offset;
-  Sort? sort;
-  bool? unpaged;
-  bool? paged;
-  int? pageNumber;
-  int? pageSize;
-
-  Pageable({this.offset = 0,
-    this.sort,
-    this.unpaged = false,
-    this.paged = false,
-    this.pageNumber = 0,
-    this.pageSize = 0
-  });
-}*/
 

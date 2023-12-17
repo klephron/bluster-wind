@@ -1,6 +1,6 @@
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
@@ -22,13 +22,6 @@ class CommentsListScreen extends StatefulWidget {
 
 class _CommentsListScreenState extends State<CommentsListScreen> {
   final theme = getTheme();
-
-  @override
-  void initState() {
-    Provider.of<CommentsListViewModel>(context, listen: false)
-        .getComments(widget.discussionId);
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,57 +49,28 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () => viewModel.refresh(widget.discussionId),
-                child: ScrollPaginationWidget(
+                child: ScrollPaginationWidget2<CommentCardModel>(
                     onLastPage: () {},
                     fetchData: () => viewModel.getComments(widget.discussionId),
                     increasePage: () {
                       viewModel.page++;
                     },
-                    totalElements: viewModel.commentsModel.totalElements ?? 0,
-                    content: viewModel.commentsModel.content,
+                    totalElements: viewModel.commentsCardModel.length,
+                    content: viewModel.commentsCardModel,
                     itemBuilder: (data) {
                       return Container(
                           padding: const EdgeInsets.only(
                               left: 30.0, right: 28.0, top: 18.0),
                           child: CommentCardWidget(
-                            data:
-                            CommentCardModel(
-                                id: data["id"] ?? 1,
-                                text: data["text"],
-                                parentCommentId: data["parentCommentId"],
-                                countLikes: data["countLikes"],
-                                countDislikes: data["countDislikes"],
-                                name: 'sadsa',
-                                createdDate: 'dsads',
-                                image: "image",
-                                childComments: null,
-
-                            ),
+                            data: data,
+                            onReplyPressed: (commentId) {
+                              viewModel.commentIdToReply = commentId;
+                            },
                           ));
                     }),
               ),
             ),
 
-            /*Expanded(
-              child: Column(
-                children: [
-                  Container(
-                    height: Dimen.borderWidth,
-                    width: double.infinity,
-                    color: AppColors.stroke,
-                  ),
-                  Expanded(
-                      child: ListView.builder(
-                          padding: const EdgeInsets.only(
-                              left: 30.0, right: 28.0, top: 18.0, bottom: 14.0),
-                          itemCount: viewModel.commentsList.length,
-                          itemBuilder: (context, index) {
-                            return CommentCardWidget(
-                                data: viewModel.commentsList[index]);
-                          }))
-                ],
-              ),
-            ),*/
             Container(
               height: Dimen.borderWidth,
               width: double.infinity,
@@ -167,11 +131,14 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                     viewModel.comment(
                         CommentEntityRequest(
                           text: viewModel.commentField,
-                          parentCommentId: null,
+                          parentCommentId: viewModel.commentIdToReply,
                         ),
                         widget.discussionId);
-                    viewModel.commentField = "";
+                    viewModel.commentField = "";  //очистка поля ввода
                     textFieldController.clear();
+                    viewModel.commentIdToReply = null;  //очистка id комментария на который отвечаешь
+                    viewModel.refresh(widget.discussionId);
+                    FocusScope.of(context).unfocus();  //закрытие клавиатуры
                   },
                   child: Container(
                       alignment: Alignment.center,

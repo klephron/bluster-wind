@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/network/dto/comments_list/comments_list_response.dart';
+import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/domain/interactors/comments_list_interactor_impl.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/models/comments_list_model.dart';
@@ -7,11 +8,12 @@ import 'package:flutter/foundation.dart';
 class CommentsListViewModel extends ChangeNotifier {
 
   int page = 0;
-  int countOnPage = 8;
+  int countOnPage = 1;
   String commentField = "";
   int? commentIdToReply;
 
   final commentsModel = CommentsListModel(content: []);
+  List<CommentCardModel> commentsCardModel = [];
 
   Future<void> refresh(int discussionId) async {
     debugPrint("refresh");
@@ -29,7 +31,7 @@ class CommentsListViewModel extends ChangeNotifier {
     }, right: (right) {
       final response = right as CommentsResponse;
       commentsModel.updateCommentsList(response);
-      debugPrint(commentsModel.convertToCommentList().toString());
+      commentsCardModel = commentsModel.convertToCommentList();
     });
     notifyListeners();
   }

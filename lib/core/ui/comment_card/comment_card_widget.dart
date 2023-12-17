@@ -5,8 +5,12 @@ import 'package:flutter/material.dart';
 
 class CommentCardWidget extends StatelessWidget {
   final CommentCardModel data;
+  final Function(int) onReplyPressed;
 
-  const CommentCardWidget({super.key, required this.data});
+  const CommentCardWidget({
+    super.key, required this.data,
+    required this.onReplyPressed
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -41,18 +45,26 @@ class CommentCardWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            
+            onReplyPressed(data.id);
           },
           child: Text("Ответить", style: getTheme().textTheme.bodySmall),
         ),
-        if (data.childComments != null)
+        if (data.childComments != null && data.childComments!.isNotEmpty)
+          const SizedBox(height: 10.0),
           ListView.builder(
-              padding: const EdgeInsets.only(
-                  left: 21.0, top: 18.0, bottom: 14.0),
-              itemCount: data.childComments?.length,
-              itemBuilder: (context, index) {
-                return CommentCardWidget(data: data.childComments![index]);
-              }),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.only(left: 21.0),
+                itemCount: data.childComments?.length ?? 0,
+                itemBuilder: (context, index) {
+                  return CommentCardWidget(
+                    data: data.childComments![index],
+                    onReplyPressed: (commentId) {
+                      onReplyPressed(data.childComments![index].id);
+                    },
+                  );
+                }),
+
       ],
     );
   }
