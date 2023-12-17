@@ -1,11 +1,19 @@
+import 'dart:developer';
+
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class BottomNavigationAppBar extends StatelessWidget {
+class BottomNavigationAppBar extends StatefulWidget {
   String feedType;
+
   BottomNavigationAppBar({Key? key, required this.feedType}) : super(key: key);
 
+  @override
+  State<BottomNavigationAppBar> createState() => _BottomNavigationAppBarState();
+}
+
+class _BottomNavigationAppBarState extends State<BottomNavigationAppBar> {
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
@@ -15,9 +23,14 @@ class BottomNavigationAppBar extends StatelessWidget {
           const Padding(
               padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              if (widget.feedType != "home") {
+                widget.feedType = "home";
+                Navigator.pushReplacementNamed(context, '/feed', arguments: {'feedType': "home"});
+              }
+            },
             icon: SvgPicture.asset(
-              "assets/home.svg",
+              widget.feedType == "home" ? "assets/home_filled.svg" : "assets/home.svg",
             ),
           ),
           InkWell(
@@ -37,9 +50,16 @@ class BottomNavigationAppBar extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              if (widget.feedType != "subs_feed") {
+                widget.feedType = "subs_feed";
+                Navigator.pushReplacementNamed(context, '/feed', arguments: {'feedType': "subs_feed"});
+              }
+            },
             icon: SvgPicture.asset(
-              "assets/subs_feed.svg",
+              widget.feedType == "subs_feed"
+                  ? "assets/subs_feed_filled.svg"
+                  : "assets/subs_feed.svg",
             ),
           ),
           const Padding(

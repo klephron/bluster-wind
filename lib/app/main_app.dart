@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
@@ -19,6 +21,7 @@ class MainApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    spStorage.removeToken();
     String token = spStorage.getToken() ?? "";
     String initialRoute = (token == "") ? "/auth" : "/feed";
     return MaterialApp(
@@ -29,6 +32,26 @@ class MainApp extends StatelessWidget {
         highlightColor: Colors.transparent,
       ),
       initialRoute: initialRoute,
+      onGenerateInitialRoutes: (_) {
+        if (initialRoute == '/auth') {
+          return [
+            MaterialPageRoute(
+              builder: (context) => ChangeNotifierProvider(
+                create: (_) => AuthorizationViewModel(),
+                child: const AuthorizationScreen(),
+              ),
+            )
+          ];
+        }
+        return [
+          MaterialPageRoute(
+            builder: (context) => ChangeNotifierProvider(
+              create: (_) => FeedViewModel(feedType: "home"),
+              child: const FeedScreen(),
+            ),
+          )
+        ];
+      },
       routes: {
         '/auth': (context) => ChangeNotifierProvider(
               create: (_) => AuthorizationViewModel(),
@@ -42,10 +65,13 @@ class MainApp extends StatelessWidget {
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
-        '/feed': (context, {feedType = "home"}) => ChangeNotifierProvider(
-              create: (_) => FeedViewModel(feedType: feedType),
-              child: const FeedScreen(),
-            ),
+        '/feed': (context, {feedType}) {
+          final arguments = (ModalRoute.of(context)?.settings.arguments ?? <String, String>{}) as Map;
+          return ChangeNotifierProvider(
+            create: (_) => FeedViewModel(feedType: arguments['feedType']),
+            child: const FeedScreen(),
+          );
+        },
         '/profile': (context) => ChangeNotifierProvider(
               create: (_) => ProfileViewModel(),
               child: const ProfileScreen(

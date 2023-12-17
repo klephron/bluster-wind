@@ -16,7 +16,6 @@ class FeedViewModel extends ChangeNotifier {
   int page = 0;
   int countOnPage = 8;
 
-
   Future<void> refresh() async {
     feedModel.content.clear();
     page = 0;
@@ -25,7 +24,12 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   Future<void> getFeed() async {
-    final fun = feedType == "home" ? feedInteractorImpl.getHomeFeed(page, countOnPage) : feedRepositoryImpl.getSubsFeed(page, countOnPage);
+    if (feedType != "home" && feedType != "subs_feed") {
+      return;
+    }
+    final fun = feedType == "home"
+        ? feedInteractorImpl.getHomeFeed(page, countOnPage)
+        : feedRepositoryImpl.getSubsFeed(page, countOnPage);
     final response = await fun;
     response.when(left: (left) {
       log("$left");
