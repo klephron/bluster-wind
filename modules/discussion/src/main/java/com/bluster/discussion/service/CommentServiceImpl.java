@@ -20,6 +20,8 @@ import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -94,7 +96,12 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     @Transactional
-    public List<CommentData> findByDiscussion(DiscussionData discussionData) {
+    public Page<CommentData> findByDiscussionPage(DiscussionData discussionData, Pageable pageable) {
+        return commentRepository.findByDiscussion(pageable , discussionData);
+    }
+
+    @Override
+    public List<CommentData> findByDiscussionList(DiscussionData discussionData) {
         return commentRepository.findByDiscussion(discussionData);
     }
 }

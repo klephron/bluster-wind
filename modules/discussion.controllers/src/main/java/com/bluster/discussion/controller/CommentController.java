@@ -78,8 +78,8 @@ public class CommentController implements CommentApi {
 
     @Override
     public Page<CommentDTO> getByDiscussion(Long discussionId, int page, int countOnPage) {
-        List<CommentData> commentData = commentService.findByDiscussion(discussionService.findById(discussionId));
         Pageable pageable = PageRequest.of(page, countOnPage);
-        return PageableExecutionUtils.getPage(commentData, pageable, commentData::size).map(commentMapper::mapFromCommentData);
+        return commentService.findByDiscussionPage(discussionService.findById(discussionId), pageable)
+            .map(commentMapper::mapFromCommentData);
     }
 }

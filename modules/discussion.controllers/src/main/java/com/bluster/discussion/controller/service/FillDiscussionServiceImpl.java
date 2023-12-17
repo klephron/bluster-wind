@@ -71,7 +71,7 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             );
         }
 
-        discussionDTO.setComments(commentService.findByDiscussion(discussionData).stream()
+        discussionDTO.setComments(commentService.findByDiscussionList(discussionData).stream()
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
@@ -87,7 +87,7 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
 
         discussionFeedDTO.setPollInside(discussionData.getPoll() != null);
 
-        discussionFeedDTO.setComments(commentService.findByDiscussion(discussionData).stream()
+        discussionFeedDTO.setComments(commentService.findByDiscussionList(discussionData).stream()
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
