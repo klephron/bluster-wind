@@ -16,6 +16,7 @@ import com.bluster.poll.controller.model.PollDTO;
 import com.bluster.poll.controller.model.PollVoteInfoDTO;
 import com.bluster.poll.model.PollData;
 import com.bluster.poll.model.PollPageData;
+import com.bluster.poll.model.SummaryData;
 import com.bluster.poll.service.api.PollOptionService;
 import com.bluster.poll.service.api.PollPageService;
 import com.bluster.poll.service.api.SummaryService;
@@ -66,9 +67,7 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
                 discussionDTO.getPoll().getPollPages().add(pollPageMapper.mapFromPollPageData(pollPageData));
             }
 
-            pollDTO.setSummary(summaryMapper.mapFromSummaryData(summaryService.findByPoll(poll.getId())
-                .orElse(null))
-            );
+            summaryService.findByPoll(poll.getId()).ifPresent(summaryData -> pollDTO.setSummary(summaryMapper.mapFromSummaryData(summaryData)));
         }
 
         discussionDTO.setComments(commentService.findByDiscussionList(discussionData).stream()
