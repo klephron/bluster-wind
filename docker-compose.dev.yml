@@ -95,7 +95,7 @@ services:
       - './services/registry/config.yml:/etc/docker/registry/config.yml'
       - '${BL_SSL_PATH}/certs/server.cert:/root/server.cert'
       - '${BL_SSL_PATH}/certs/server.key:/root/server.key'
-      - 'registry-data:/var/lib/registry'
+      - '${BL_REGISTRY_DATA}:/var/lib/registry'
 
   registry-ui:
     profiles: ["registry"]
@@ -170,8 +170,6 @@ volumes:
   redis-data:
   mongo-data:
   pgadmin-data:
-  registry-data:
-    external: true
 
 
 networks:
