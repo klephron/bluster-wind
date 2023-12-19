@@ -37,6 +37,8 @@ jobs:
 
     env:
       required_services: postgres liquibase redis mongo keycloak application
+      env_path: ${{ vars.ENV_PATH }}
+      project_path: ${{ vars.PROJECT_PATH }}
 
     steps:
       - name: Run SSH commands
@@ -47,8 +49,8 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
-            cd ${{ vars.PROJECT_PATH }}
+            cd ${{ env.project_path }}
             git pull
-            source ./scripts/export_env.sh ${{ vars.ENV_PATH }}
+            source ./scripts/export_env.sh ${{ env.env_path }}
             ./scripts/compose_up_latest.sh ${{ env.required_services }}
           script_stop: true
