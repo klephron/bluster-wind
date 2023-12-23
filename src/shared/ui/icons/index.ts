@@ -9,6 +9,7 @@ import Close from "./svg/Close.svg?react";
 import Comments from "./svg/Comments.svg?react";
 import EmojiSad from "./svg/EmojiSad.svg?react";
 import Eye from "./svg/Eye.svg?react";
+import Expand from "./svg/Expand.svg?react";
 import Follow from "./svg/Follow.svg?react";
 import Followers from "./svg/Followers.svg?react";
 import Home from "./svg/Home.svg?react";
@@ -33,6 +34,7 @@ export {
   Comments,
   EmojiSad,
   Eye,
+  Expand,
   Follow,
   Followers,
   Home,
