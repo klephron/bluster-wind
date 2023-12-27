@@ -22,7 +22,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute = (token == "") ? "/auth" : "/comments";
+    String initialRoute = (token == "") ? "/auth" : "/feed";
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
