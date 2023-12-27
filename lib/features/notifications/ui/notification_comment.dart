@@ -1,6 +1,5 @@
 import 'package:bluster_mobile/core/ui/default_comment.dart';
 import 'package:bluster_mobile/features/discussion/resources/strings.dart';
-import 'package:bluster_mobile/features/notifications/resourscess/strings.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';

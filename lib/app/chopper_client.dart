@@ -15,7 +15,7 @@ final chopperClient = ChopperClient(
   services: [],
   converter: JsonDataConverter(factories),
   interceptors: [
-    TokenInterceptor(),
+    const TokenInterceptor(),
     HttpLoggingInterceptor()
   ],
   errorConverter: NetworkErrorConverter(),

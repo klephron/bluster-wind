@@ -17,4 +17,6 @@ class AppColors {
   static const blackDiscussionText = Color.fromRGBO(54, 54, 54, 1.0);
   static const grayLine = Color.fromRGBO(217, 217, 217, 1.0);
 
+  static const textFieldBackground = Color.fromRGBO(247, 247, 247, 1.0);
+
 }

@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';

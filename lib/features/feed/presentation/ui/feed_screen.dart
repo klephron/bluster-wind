@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
