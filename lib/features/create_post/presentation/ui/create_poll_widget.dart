@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/features/create_post/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -45,9 +46,9 @@ class CreatePollWidget extends StatelessWidget {
                   ),
                   Expanded(
                     child: TextField(
-                      decoration: const InputDecoration(
-                        hintText: "Вариант ответа",
-                        hintStyle: TextStyle(color: AppColors.textHint),
+                      decoration: InputDecoration(
+                        hintText: CreatePostStrings.answerChoice,
+                        hintStyle: const TextStyle(color: AppColors.textHint),
                         border: InputBorder.none,
                       ),
                       maxLines: null,

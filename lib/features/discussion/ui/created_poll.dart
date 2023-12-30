@@ -1,9 +1,12 @@
 import 'package:bluster_mobile/core/ui/default_button.dart';
+import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
+import 'package:bluster_mobile/features/discussion/presentation/view_model/voting_view_model.dart';
 import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class PollWidget extends StatefulWidget {
   final List<PollOption> options;
@@ -15,6 +18,7 @@ class PollWidget extends StatefulWidget {
 }
 
 class _PollWidgetState extends State<PollWidget> {
+  String? voteResult;
   int? selectedOption;
   bool voted = false;
   bool showInfo = false;
@@ -22,6 +26,7 @@ class _PollWidgetState extends State<PollWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<VotingViewModel>(context);
     return Container(
       alignment: Alignment.bottomCenter,
       decoration: BoxDecoration(
@@ -36,6 +41,7 @@ class _PollWidgetState extends State<PollWidget> {
                 if (!voted) {
                   setState(() {
                     selectedOption = i;
+                    viewModel.pollOptionalId = i;
                   });
                 }
               },
@@ -78,14 +84,14 @@ class _PollWidgetState extends State<PollWidget> {
           const SizedBox(height: 12.0),
           DefaultButton(
               buttonText: buttonText,
-              onPressed: () {
+              onPressed: () async {
                 if (!voted && selectedOption != null) {
                   setState(() {
                     voted = true;
                     showInfo = true;
-                    buttonText = DiscussionStrings
-                        .button_text; //TODO добавить позже отображение статистики, не оч понятно, как приходить данные для опроса будут
+                    buttonText = DiscussionStrings.button_text;
                   });
+                  await viewModel.voting();
                 }
               }),
           const SizedBox(

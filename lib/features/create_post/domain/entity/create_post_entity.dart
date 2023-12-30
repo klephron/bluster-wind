@@ -4,7 +4,7 @@ class CreatePostEntity {
   final String discussionText;
   final String pollTitle;
   final List<PollOptions> pollOptions;
-  final String pollDesign;
+  final String discussionDesign;
   final List<PollTags> tags;
   final String expirationPollDate;
 
@@ -13,7 +13,7 @@ class CreatePostEntity {
     required this.discussionText,
     required this.pollTitle,
     required this.pollOptions,
-    required this.pollDesign,
+    required this.discussionDesign,
     required this.tags,
     required this.expirationPollDate
   });
@@ -23,7 +23,7 @@ class CreatePostEntity {
     "discussionText": discussionText,
     "pollTitle": pollTitle,
     "pollOptions": List<dynamic>.from(pollOptions.map((x) => x.toJson())),
-    "pollDesign": pollDesign,
+    "discussionDesign": discussionDesign,
     "tags": List<dynamic>.from(tags.map((x) => x.toJson())),
     "expirationPollDate": expirationPollDate,
   };

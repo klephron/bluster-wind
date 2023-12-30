@@ -147,7 +147,7 @@ class _CreatePostScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(
-                  CreatePostStrings.pollDesign,
+                  CreatePostStrings.discussionDesign,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: AppColors.black,
                   ),

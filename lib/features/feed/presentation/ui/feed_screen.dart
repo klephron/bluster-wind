@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:bluster_mobile/core/ui/bottom_navigation_app_bar.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
