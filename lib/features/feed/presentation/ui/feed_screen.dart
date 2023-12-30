@@ -1,8 +1,12 @@
 
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
+import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +46,7 @@ class _FeedScreenState extends State<FeedScreen> {
         ],
         leading: InkWell(
           onTap: () {
-            Navigator.pushNamed(context, "/profile");
+            Navigator.pushNamed(context, "/profile",arguments: ProfileArgs(accountType: AccountType.mine, userId: null));
           },
           child: CircleAvatar(
             radius: Dimen.splashRadius15,
@@ -76,7 +80,7 @@ class _FeedScreenState extends State<FeedScreen> {
                   top: Dimen.paddingVertical6),
               child: PostCardWidget(
                 data: PostCardModel(
-                    id: data["id"] ?? 1,
+                    id: data["discussionId"] ?? 1,
                     name: data["name"] ?? "name",
                     title: data["title"] ?? "title",
                     text: data["text"] ?? "text",
@@ -84,7 +88,11 @@ class _FeedScreenState extends State<FeedScreen> {
                     commentsAmount: data["id"] ?? 1, // Временно для тестов
                     viewsAmount: data["watchAmount"] ?? 0,
                     votesAmount: data["countLikes"] ?? 0,
-                    image: "image"),
+                    image: "image",
+                    color: getEnumColorFromString(data["discussionDesign"])
+                ), onCommentsPressed: (discussionId){
+                  Navigator.pushNamed(context, NavRoute.comments.name, arguments: {'discussionId': discussionId});
+              },
               ),
             );
           },

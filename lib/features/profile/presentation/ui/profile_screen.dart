@@ -1,5 +1,4 @@
-import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
@@ -16,10 +15,9 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 import 'avatar_card_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
-  final AccountType accountType;
-  final int? userId;
+  final ProfileArgs arguments;
 
-  const ProfileScreen({super.key, required this.accountType, this.userId});
+  const ProfileScreen({super.key, required this.arguments});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -31,13 +29,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    switch (widget.accountType) {
+    switch (widget.arguments.accountType) {
       case AccountType.mine:
         Provider.of<ProfileViewModel>(context, listen: false).getProfile();
         break;
       case AccountType.other:
         Provider.of<ProfileViewModel>(context, listen: false)
-            .getProfileById(widget.userId ?? 0);
+            .getProfileById(widget.arguments.userId ?? 0);
         break;
     }
   }
@@ -49,7 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
         appBar: AppBar(
           title: Text(
-            widget.accountType == AccountType.mine
+            widget.arguments.accountType == AccountType.mine
                 ? ProfileStrings.yourAccount
                 : viewModel.profileModel.username ?? "",
             style: theme.textTheme.bodyMedium,
@@ -79,11 +77,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         AvatarCardWidget(
-                          accountType: widget.accountType,
-                          userId: widget.userId,
+                          accountType: widget.arguments.accountType,
+                          userId: widget.arguments.userId,
                         ),
                         const SizedBox(height: Dimen.height40),
-                        SubscribersCardWidget(accountType: widget.accountType),
+                        SubscribersCardWidget(accountType: widget.arguments.accountType),
                       ],
                     ),
                   ),
@@ -168,7 +166,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         const SizedBox(height: 14),
                         // TODO лента своих/чужих постов
-                        PostCardWidget(
+                        /*PostCardWidget(
                             data: PostCardModel(
                           id: 100500,
                           name: "ПОПОПО",
@@ -180,7 +178,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           viewsAmount: 3258,
                           votesAmount: 3258,
                           image: 'poll_style_icon_1.png',
-                        )),
+                          color: DiscussionDesignColorEnum.BLACK
+                        )),*/
                       ],
                     ),
                   )
