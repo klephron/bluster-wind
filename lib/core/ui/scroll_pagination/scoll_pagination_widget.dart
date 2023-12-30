@@ -73,7 +73,7 @@ class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
         return false;
       },
       child: ListView.builder(
-        physics: const ClampingScrollPhysics(),
+        shrinkWrap: true,
         controller: _scrollController,
         itemCount: widget.content.length + (_isLoading ? 1 : 0),
         itemBuilder: (context, index) {
