@@ -57,7 +57,7 @@ class SearchViewModel extends ChangeNotifier {
         styles[key] = chosen;
       }
     });
-    getSearchResult();
+    onSearchChanged();
     notifyListeners();
   }
 
