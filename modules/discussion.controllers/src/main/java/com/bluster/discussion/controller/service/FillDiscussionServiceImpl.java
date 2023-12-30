@@ -16,7 +16,6 @@ import com.bluster.poll.controller.model.PollDTO;
 import com.bluster.poll.controller.model.PollVoteInfoDTO;
 import com.bluster.poll.model.PollData;
 import com.bluster.poll.model.PollPageData;
-import com.bluster.poll.model.SummaryData;
 import com.bluster.poll.service.api.PollOptionService;
 import com.bluster.poll.service.api.PollPageService;
 import com.bluster.poll.service.api.SummaryService;
@@ -56,7 +55,8 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
                 pollVoteInfoDTO.setPollExpired(true);
                 pollVoteInfoDTO.setVoteOptionId(pollOptionMapper.mapFromPollOptionData(
                     pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
-                        .orElse(null)));
+                        .orElse(null))
+                );
             }
             pollDTO.setDateExpired(poll.getExpirationDate());
             pollDTO.setVoteInfo(pollVoteInfoDTO);

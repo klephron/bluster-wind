@@ -13,6 +13,6 @@ public class PollOptionMapper extends ModelMapper {
     }
 
     public PollOptionDTO mapFromPollOptionData(PollOptionData pollOptionData) {
-        return map(pollOptionData, PollOptionDTO.class);
+        return pollOptionData == null ? null : map(pollOptionData, PollOptionDTO.class);
     }
 }
