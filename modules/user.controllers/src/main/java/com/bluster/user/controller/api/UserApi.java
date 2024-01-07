@@ -11,10 +11,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Tag(
     name = "Пользователь",
@@ -44,7 +41,7 @@ public interface UserApi {
             )
         }
     )
-    @GetMapping
+    @GetMapping("/profile")
     ResponseEntity<UserDTO> getProfile();
 
     @Operation(
@@ -94,7 +91,7 @@ public interface UserApi {
     void followUser(@PathVariable Long followId);
 
     @Operation(
-        summary = "Метод для получения профиля другого пользователя",
+        summary = "Метод для получения профиля другого пользователя по id",
         operationId = "",
         responses = {
             @ApiResponse(
@@ -114,6 +111,29 @@ public interface UserApi {
         }
     )
     @GetMapping("/{userId}")
-    ResponseEntity<AnotherUserDTO> getAnotherProfile(@PathVariable Long userId);
+    ResponseEntity<AnotherUserDTO> getAnotherProfileById(@PathVariable Long userId);
+
+    @Operation(
+        summary = "Метод для получения профиля другого пользователя по имени пользователя",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Профиль другого пользователя получен успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @GetMapping
+    ResponseEntity<AnotherUserDTO> getAnotherProfileByUsername(@RequestParam String username);
 
 }

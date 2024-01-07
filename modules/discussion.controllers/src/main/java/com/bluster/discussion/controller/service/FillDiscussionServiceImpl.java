@@ -90,6 +90,7 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
+        discussionFeedDTO.setCountOfComments((long) commentService.findByDiscussionList(discussionData).size());
         discussionFeedDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
 
         return discussionFeedDTO;

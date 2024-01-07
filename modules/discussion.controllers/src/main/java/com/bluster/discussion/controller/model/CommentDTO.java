@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
+import java.time.OffsetDateTime;
+
 import static com.bluster.discussion.controller.model.CommentDTO.*;
 
 @ToString
@@ -15,7 +17,8 @@ import static com.bluster.discussion.controller.model.CommentDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Comment")
 @JsonPropertyOrder({
-    ID_PROPERTY, TEXT_PROPERTY, PARENT_COMMENT_ID_PROPERTY, COUNT_LIKES_PROPERTY, COUNT_DISLIKES_PROPERTY
+    ID_PROPERTY, TEXT_PROPERTY, PARENT_COMMENT_ID_PROPERTY, USER_ID_PROPERTY, COUNT_LIKES_PROPERTY, COUNT_DISLIKES_PROPERTY,
+    CREATED_DATE
 })
 public class CommentDTO {
 
@@ -28,11 +31,18 @@ public class CommentDTO {
     public static final String PARENT_COMMENT_ID_PROPERTY = "parentCommentId";
     private Long parentCommentId;
 
+    public static final String USER_ID_PROPERTY = "userId";
+    private Long userId;
+
     public static final String COUNT_LIKES_PROPERTY = "countLikes";
     private Long countLikes;
 
     public static final String COUNT_DISLIKES_PROPERTY = "countDislikes";
     private Long countDislikes;
+
+    public static final String CREATED_DATE = "createdDate";
+    private OffsetDateTime createdDate;
+
 
     @JsonProperty(COUNT_LIKES_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -92,5 +102,29 @@ public class CommentDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(Long id) {
         this.id = id;
+    }
+
+    @JsonProperty(USER_ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public Long getUserId() {
+        return userId;
+    }
+
+    @JsonProperty(USER_ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    @JsonProperty(CREATED_DATE)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public OffsetDateTime getCreatedDate() {
+        return createdDate;
+    }
+
+    @JsonProperty(CREATED_DATE)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setCreatedDate(OffsetDateTime createdDate) {
+        this.createdDate = createdDate;
     }
 }

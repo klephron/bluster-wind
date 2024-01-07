@@ -27,7 +27,7 @@ public class UserController implements UserApi {
     public ResponseEntity<UserDTO> getProfile() {
         Long userId = userAuthService.getUserId();
 
-        UserData userData = userService.getProfile(userId);
+        UserData userData = userService.getProfileById(userId);
         UserDTO userDTO = userMapper.mapFromUserData(userData);
         return new ResponseEntity<>(userDTO, HttpStatus.OK);
     }
@@ -47,12 +47,23 @@ public class UserController implements UserApi {
     }
 
     @Override
-    public ResponseEntity<AnotherUserDTO> getAnotherProfile(Long userId) {
+    public ResponseEntity<AnotherUserDTO> getAnotherProfileById(Long userId) {
         Long ownId = userAuthService.getUserId();
-        UserData profile = userService.getProfile(userId);
+        UserData profile = userService.getProfileById(userId);
 
         Boolean isFollows = userService.isFollows(ownId, userId);
         Boolean isFollowed = userService.isFollowed(ownId, userId);
+
+        return new ResponseEntity<>(userMapper.mapFromUserDataAnother(profile, isFollows, isFollowed), HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<AnotherUserDTO> getAnotherProfileByUsername(String username) {
+        Long ownId = userAuthService.getUserId();
+        UserData profile = userService.getProfileByUsername(username);
+
+        Boolean isFollows = userService.isFollows(ownId, profile.getId());
+        Boolean isFollowed = userService.isFollowed(ownId, profile.getId());
 
         return new ResponseEntity<>(userMapper.mapFromUserDataAnother(profile, isFollows, isFollowed), HttpStatus.OK);
     }

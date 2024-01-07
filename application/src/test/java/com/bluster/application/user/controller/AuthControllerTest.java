@@ -2,6 +2,7 @@ package com.bluster.application.user.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.bluster.user.model.Sex;
 import com.bluster.user.request.RegisterRequest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,6 +20,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.transaction.Transactional;
 
+import java.time.OffsetDateTime;
+
 /**
  * AuthControllerTest
  */
@@ -35,9 +38,9 @@ public class AuthControllerTest {
 
     @Test
     public void register() throws Exception {
-        RegisterRequest registerRequest = new RegisterRequest("user", "1997-03-10", "+79195693482", "Saint-Petersburg",
-                "male",
-                "password");
+        RegisterRequest registerRequest = new RegisterRequest("user", OffsetDateTime.parse("2004-12-15T02:40:09.6047408Z"), "+79195693482", "Saint-Petersburg",
+            Sex.MALE,
+            "password");
         String request = objectMapper.writeValueAsString(registerRequest);
 
         MvcResult result = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/auth/register")

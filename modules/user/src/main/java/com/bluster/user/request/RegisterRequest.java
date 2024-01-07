@@ -1,5 +1,6 @@
 package com.bluster.user.request;
 
+import com.bluster.user.model.Sex;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -7,12 +8,14 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
+import java.time.OffsetDateTime;
+
 import static com.bluster.user.request.RegisterRequest.*;
 
 @ToString
 @EqualsAndHashCode
 @Builder
-@AllArgsConstructor
+@AllArgsConstructor()
 @NoArgsConstructor
 @JsonPropertyOrder({
     USERNAME_PROPERTY, BIRTH_DATE_PROPERTY, PHONE_PROPERTY, LOCATION_PROPERTY, SEX_PROPERTY, PASSWORD_PROPERTY
@@ -27,10 +30,10 @@ public class RegisterRequest {
     public static final String SEX_PROPERTY = "sex";
     public static final String PASSWORD_PROPERTY = "password";
     private String username;
-    private String birthDate;
+    private OffsetDateTime birthDate;
     private String phone;
     private String location;
-    private String sex;
+    private Sex sex;
     private String password;
 
     @JsonProperty(USERNAME_PROPERTY)
@@ -43,7 +46,7 @@ public class RegisterRequest {
     @JsonProperty(BIRTH_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     @Schema(example = "2002-02-22")
-    public String getBirthDate() {
+    public OffsetDateTime getBirthDate() {
         return this.birthDate;
     }
 
@@ -57,7 +60,7 @@ public class RegisterRequest {
     @JsonProperty(SEX_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     @Schema(example = "male")
-    public String getSex() {
+    public Sex getSex() {
         return this.sex;
     }
 

@@ -4,7 +4,9 @@ import com.bluster.user.model.UserData;
 
 public interface UserService {
 
-    UserData getProfile(Long userId);
+    UserData getProfileById(Long userId);
+
+    UserData getProfileByUsername(String username);
 
     void followUser(Long userId, Long followId);
 

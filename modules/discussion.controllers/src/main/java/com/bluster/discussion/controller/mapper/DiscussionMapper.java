@@ -15,7 +15,8 @@ public class DiscussionMapper extends ModelMapper {
             @Override
             protected void configure() {
                 skip(destination.getPollInside());
-//                map().setPollInside(source.getPoll() != null);
+                skip(destination.getCountOfComments());
+                map().setCreatedBy(source.getUser().getUsername());
             }
         });
     }

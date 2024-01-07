@@ -12,10 +12,10 @@ public class UserMapper extends ModelMapper {
     public UserDTO mapFromUserData(UserData userData){
         return UserDTO.builder()
             .accountType(userData.getAccountTypeId().getName().toString())
-            .sex(userData.getSex().getStringValue())
+            .sex(userData.getSex())
             .email(userData.getEmail())
             .phone(userData.getPhone())
-            .birthDate(userData.getBirthDate().toString())
+            .birthDate(userData.getBirthDate())
             .location(userData.getLocation())
             .followings((long) userData.getFollowings().size())
             .followers((long) userData.getFollowers().size())

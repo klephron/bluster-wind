@@ -21,9 +21,15 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public UserData getProfile(Long userId) {
+    public UserData getProfileById(Long userId) {
         return userRepository.findById(userId)
             .orElseThrow(() -> new UserNotFoundException(userId));
+    }
+
+    @Override
+    public UserData getProfileByUsername(String username) {
+        return userRepository.findByUsername(username)
+            .orElseThrow(() -> new UserNotFoundException("User with username " + username + " not found"));
     }
 
     @Override

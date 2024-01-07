@@ -1,11 +1,14 @@
 package com.bluster.user.controller.model;
 
+import com.bluster.user.model.Sex;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
+
+import java.time.OffsetDateTime;
 
 import static com.bluster.user.controller.model.UserDTO.*;
 
@@ -32,10 +35,10 @@ public class UserDTO {
     private String phone;
 
     public static final String BIRTHDATE_PROPERTY = "birthDate";
-    private String birthDate;
+    private OffsetDateTime birthDate;
 
     public static final String SEX_PROPERTY = "sex";
-    private String sex;
+    private Sex sex;
 
     public static final String LOCATION_PROPERTY = "location";
     private String location;
@@ -90,27 +93,27 @@ public class UserDTO {
 
     @JsonProperty(BIRTHDATE_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
-    @Schema(example = "20-10-2023")
-    public String getBirthDate() {
+    @Schema(example = "2012-04-21T18:25:43-05:00")
+    public OffsetDateTime getBirthDate() {
         return this.birthDate;
     }
 
     @JsonProperty(BIRTHDATE_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
-    public void setBirthDate(String birthDate) {
+    public void setBirthDate(OffsetDateTime birthDate) {
         this.birthDate = birthDate;
     }
 
     @JsonProperty(SEX_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
-    @Schema(example = "female")
-    public String getSex() {
+    @Schema(example = "MALE")
+    public Sex getSex() {
         return this.sex;
     }
 
     @JsonProperty(SEX_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
-    public void setSex(String sex) {
+    public void setSex(Sex sex) {
         this.sex = sex;
     }
 
