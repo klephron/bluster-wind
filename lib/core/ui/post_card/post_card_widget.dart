@@ -1,22 +1,28 @@
+import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../../core/ui/bottom_post_settings.dart';
-
 class PostCardWidget extends StatelessWidget {
   final PostCardModel data;
+  final Function onCommentsPressed;
 
-  const PostCardWidget({super.key, required this.data});
+  const PostCardWidget(
+      {super.key, required this.data, required this.onCommentsPressed});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
+        border: Border.all(
+            width: Dimen.borderWidth,
+            color: data.color == DiscussionDesignColorEnum.GREEN
+                ? AppColors.green
+                : data.color.color),
         borderRadius: BorderRadius.circular(Dimen.radius5),
       ),
       child: Padding(
@@ -67,10 +73,11 @@ class PostCardWidget extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 5.0),
-            Text(
-              data.title,
-              style: getTheme().textTheme.titleMedium,
-            ),
+            Text(data.title,
+                style: getTheme().textTheme.titleMedium?.copyWith(
+                    color: data.color == DiscussionDesignColorEnum.GREEN
+                        ? AppColors.green
+                        : data.color.color)),
             const SizedBox(height: 4.0),
             Text(
               data.text,
@@ -88,20 +95,33 @@ class PostCardWidget extends StatelessWidget {
                     IconButton(
                       constraints: const BoxConstraints(),
                       padding: EdgeInsets.zero,
-                      icon: SvgPicture.asset("assets/arrow_up.svg"),
+                      icon: SvgPicture.asset(
+                        "assets/arrow_up.svg",
+                        colorFilter:
+                            ColorFilter.mode(data.color.color, BlendMode.srcIn),
+                      ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
                         //Todo
                       },
                     ),
                     const SizedBox(width: 9),
-                    Text(data.votesAmount.toString(),
-                        style: getTheme().textTheme.bodySmall),
+                    Text(
+                      data.votesAmount.toString(),
+                      style: getTheme()
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: data.color.color),
+                    ),
                     const SizedBox(width: 9),
                     IconButton(
                       constraints: const BoxConstraints(),
                       padding: EdgeInsets.zero,
-                      icon: SvgPicture.asset("assets/arrow_down.svg"),
+                      icon: SvgPicture.asset(
+                        "assets/arrow_down.svg",
+                        colorFilter:
+                            ColorFilter.mode(data.color.color, BlendMode.srcIn),
+                      ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
                         //Todo
@@ -114,25 +134,36 @@ class PostCardWidget extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: () {
-                        //TODO
+                        onCommentsPressed(data.id);
                       },
                       child: Container(
                         padding: const EdgeInsets.all(2.0),
                         child: Row(
                           children: <Widget>[
-                            SvgPicture.asset("assets/comment_icon.svg"),
+                            SvgPicture.asset(
+                              "assets/comment_icon.svg",
+                              colorFilter: ColorFilter.mode(
+                                  data.color.color, BlendMode.srcIn),
+                            ),
                             const SizedBox(width: 4),
                             Text(data.commentsAmount.toString(),
-                                style: getTheme().textTheme.bodySmall),
+                                style: getTheme().textTheme.bodySmall?.copyWith(
+                                      color: data.color.color,
+                                    )),
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(width: 42.0),
-                    SvgPicture.asset("assets/eye_icon.svg"),
+                    SvgPicture.asset("assets/eye_icon.svg",
+                        colorFilter: ColorFilter.mode(
+                            data.color.color, BlendMode.srcIn)),
                     const SizedBox(width: 4),
                     Text(data.viewsAmount.toString(),
-                        style: getTheme().textTheme.bodySmall),
+                        style: getTheme()
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: data.color.color)),
                   ],
                 ),
               ],

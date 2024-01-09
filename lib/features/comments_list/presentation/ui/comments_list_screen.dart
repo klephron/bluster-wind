@@ -12,9 +12,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class CommentsListScreen extends StatefulWidget {
-  final int discussionId;
 
-  const CommentsListScreen({super.key, required this.discussionId});
+  const CommentsListScreen({super.key});
 
   @override
   State<CommentsListScreen> createState() => _CommentsListScreenState();
@@ -23,10 +22,12 @@ class CommentsListScreen extends StatefulWidget {
 class _CommentsListScreenState extends State<CommentsListScreen> {
   final theme = getTheme();
 
+
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<CommentsListViewModel>(context);
     var textFieldController = TextEditingController();
+    final discussionId = ((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
 
     return Scaffold(
         appBar: AppBar(
@@ -40,7 +41,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
           leading: IconButton(
             icon: SvgPicture.asset("assets/close_icon.svg"),
             onPressed: () {
-              //Todo
+              Navigator.pop(context);
             },
           ),
         ),
@@ -48,10 +49,10 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
           children: [
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () => viewModel.refresh(widget.discussionId),
+                onRefresh: () => viewModel.refresh(discussionId),
                 child: ScrollPaginationWidget2<CommentCardModel>(
                     onLastPage: () {},
-                    fetchData: () => viewModel.getComments(widget.discussionId),
+                    fetchData: () => viewModel.getComments(discussionId),
                     increasePage: () {
                       viewModel.page++;
                     },
@@ -133,11 +134,11 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                           text: viewModel.commentField,
                           parentCommentId: viewModel.commentIdToReply,
                         ),
-                        widget.discussionId);
+                        discussionId);
                     viewModel.commentField = "";  //очистка поля ввода
                     textFieldController.clear();
                     viewModel.commentIdToReply = null;  //очистка id комментария на который отвечаешь
-                    viewModel.refresh(widget.discussionId);
+                    viewModel.refresh(discussionId);
                     FocusScope.of(context).unfocus();  //закрытие клавиатуры
                   },
                   child: Container(
