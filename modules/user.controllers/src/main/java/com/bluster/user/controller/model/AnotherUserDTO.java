@@ -16,12 +16,15 @@ import static com.bluster.user.controller.model.AnotherUserDTO.*;
 @NoArgsConstructor
 @JsonTypeName("AnotherUserDTO")
 @JsonPropertyOrder({
-    USERNAME_PROPERTY, EMAIL_PROPERTY, PHONE_PROPERTY,
+    USER_ID_PROPERTY, USERNAME_PROPERTY, EMAIL_PROPERTY, PHONE_PROPERTY,
     BIRTHDATE_PROPERTY, SEX_PROPERTY, LOCATION_PROPERTY,
     FOLLOWERS_PROPERTY, FOLLOWINGS_PROPERTY, FOLLOWS_YOU_PROPERTY,
     IS_FOLLOWED_PROPERTY, ACCOUNT_TYPE_PROPERTY
 })
 public class AnotherUserDTO {
+
+    public static final String USER_ID_PROPERTY = "id";
+    private Long id;
 
     public static final String USERNAME_PROPERTY = "username";
     private String username;
@@ -197,5 +200,18 @@ public class AnotherUserDTO {
     @JsonInclude(JsonInclude.Include.ALWAYS)
     public void setAccountType(String accountType) {
         this.accountType = accountType;
+    }
+
+    @JsonProperty(USER_ID_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    @Schema(example = "35")
+    public Long getId() {
+        return id;
+    }
+
+    @JsonProperty(USER_ID_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    public void setId(Long id) {
+        this.id = id;
     }
 }

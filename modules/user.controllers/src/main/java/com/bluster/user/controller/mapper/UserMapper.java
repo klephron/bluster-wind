@@ -11,6 +11,7 @@ public class UserMapper extends ModelMapper {
 
     public UserDTO mapFromUserData(UserData userData){
         return UserDTO.builder()
+            .id(userData.getId())
             .accountType(userData.getAccountTypeId().getName().toString())
             .sex(userData.getSex())
             .email(userData.getEmail())
@@ -25,6 +26,7 @@ public class UserMapper extends ModelMapper {
 
   public AnotherUserDTO mapFromUserDataAnother(UserData userData, Boolean followsYou, Boolean isFollowed) {
       return AnotherUserDTO.builder()
+          .id(userData.getId())
           .accountType(userData.getAccountTypeId().getName().toString())
           .sex(userData.getSex().getStringValue())
           .email(userData.getEmail())
