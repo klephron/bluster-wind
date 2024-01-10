@@ -56,100 +56,98 @@ class _SearchScreenState extends State<SearchScreen> {
               expandedHeight: 112,
               flexibleSpace: Column(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.only(
-                            top: Dimen.paddingVertical13,
-                            left: Dimen.paddingHorizontal13,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                                width: Dimen.borderWidth,
-                                color: AppColors.stroke),
-                            borderRadius:
-                                BorderRadius.circular(Dimen.radius5),
-                          ),
-                          child: Row(
-                            children: [
-                              const Padding(
-                                padding: EdgeInsets.only(
-                                    left: Dimen.paddingHorizontal12),
-                              ),
-                              SvgPicture.asset("assets/search_gray.svg"),
-                              const Padding(
-                                padding: EdgeInsets.only(
-                                    right: Dimen.paddingHorizontal8),
-                              ),
-                              Expanded(
-                                child: TextField(
-                                  controller: textEditingController,
-                                  decoration: const InputDecoration(
-                                    hintText: SearchStrings.searchHint,
-                                    hintStyle:
-                                        TextStyle(color: AppColors.textHint),
-                                    border: InputBorder.none,
-                                  ),
-                                  onChanged: (text) async {
-                                    viewModel.currentSearch = text;
-                                    await viewModel.onSearchChanged();
-                                  },
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.only(
+                              top: Dimen.paddingVertical13,
+                              left: Dimen.paddingHorizontal13,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  width: Dimen.borderWidth,
+                                  color: AppColors.stroke),
+                              borderRadius:
+                                  BorderRadius.circular(Dimen.radius5),
+                            ),
+                            child: Row(
+                              children: [
+                                const Padding(
+                                  padding: EdgeInsets.only(
+                                      left: Dimen.paddingHorizontal12),
                                 ),
-                              ),
-                            ],
+                                SvgPicture.asset("assets/search_gray.svg"),
+                                const Padding(
+                                  padding: EdgeInsets.only(
+                                      right: Dimen.paddingHorizontal8),
+                                ),
+                                Expanded(
+                                  child: TextField(
+                                    controller: textEditingController,
+                                    decoration: const InputDecoration(
+                                      hintText: SearchStrings.searchHint,
+                                      hintStyle:
+                                          TextStyle(color: AppColors.textHint),
+                                      border: InputBorder.none,
+                                    ),
+                                    onChanged: (text) async {
+                                      viewModel.currentSearch = text;
+                                      await viewModel.onSearchChanged();
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      GestureDetector(
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            left: Dimen.paddingHorizontal16,
-                            right: Dimen.paddingHorizontal11,
+                        GestureDetector(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: Dimen.paddingHorizontal16,
+                              right: Dimen.paddingHorizontal11,
+                            ),
+                            child: Text(
+                              SearchStrings.cancel,
+                              style: getTheme()
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(color: AppColors.red),
+                            ),
                           ),
-                          child: Text(
-                            SearchStrings.cancel,
-                            style: getTheme()
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: AppColors.red),
-                          ),
-                        ),
-                        onTap: () {
-                          setState(() {
-                            viewModel.currentSearch = "";
-                            textEditingController.clear();
-                          });
-                        },
-                      )
-                    ],
+                          onTap: () {
+                            setState(() {
+                              viewModel.currentSearch = "";
+                              textEditingController.clear();
+                            });
+                          },
+                        )
+                      ],
+                    ),
                   ),
                   const Padding(
                       padding: EdgeInsets.only(top: Dimen.paddingVertical12)),
                   Row(
                     children: [
                       const Padding(
-                          padding: EdgeInsets.only(
-                              left: Dimen.paddingHorizontal13)),
+                          padding:
+                              EdgeInsets.only(left: Dimen.paddingHorizontal13)),
                       SearchMode(viewModel, "all"),
                       const Padding(
-                          padding: EdgeInsets.only(
-                              left: Dimen.paddingHorizontal13)),
+                          padding:
+                              EdgeInsets.only(left: Dimen.paddingHorizontal13)),
                       SearchMode(viewModel, "nick"),
                       const Padding(
-                          padding: EdgeInsets.only(
-                              left: Dimen.paddingHorizontal13)),
+                          padding:
+                              EdgeInsets.only(left: Dimen.paddingHorizontal13)),
                       SearchMode(viewModel, "post"),
                       const Padding(
-                          padding: EdgeInsets.only(
-                              left: Dimen.paddingHorizontal13)),
+                          padding:
+                              EdgeInsets.only(left: Dimen.paddingHorizontal13)),
                       SearchMode(viewModel, "tags"),
                     ],
                   ),
-                  const Padding(
-                      padding: EdgeInsets.only(
-                          top: Dimen.paddingVertical12,
-                          left: Dimen.paddingHorizontal13)),
                 ],
               ),
             ),
