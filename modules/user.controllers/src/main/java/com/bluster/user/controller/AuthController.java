@@ -36,6 +36,8 @@ public class AuthController implements AuthApi {
             .location(request.getLocation())
             .followings(new HashSet<>())
             .followers(new HashSet<>())
+            .firstname(request.getFirstname())
+            .lastname(request.getLastname())
             .build();
 
         UserData registeredUser = authService.register(user);

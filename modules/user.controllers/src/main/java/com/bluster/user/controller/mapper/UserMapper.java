@@ -21,6 +21,9 @@ public class UserMapper extends ModelMapper {
             .followings((long) userData.getFollowings().size())
             .followers((long) userData.getFollowers().size())
             .username(userData.getUsername())
+            .firstname(userData.getFirstname())
+            .lastname(userData.getLastname())
+            .aboutMe(userData.getAboutMe())
             .build();
   }
 
@@ -28,7 +31,7 @@ public class UserMapper extends ModelMapper {
       return AnotherUserDTO.builder()
           .id(userData.getId())
           .accountType(userData.getAccountTypeId().getName().toString())
-          .sex(userData.getSex().getStringValue())
+          .sex(userData.getSex())
           .email(userData.getEmail())
           .phone(userData.getPhone())
           .birthDate(userData.getBirthDate().toString())
@@ -38,6 +41,9 @@ public class UserMapper extends ModelMapper {
           .followsYou(followsYou)
           .isFollowed(isFollowed)
           .username(userData.getUsername())
+          .firstname(userData.getFirstname())
+          .lastname(userData.getLastname())
+          .aboutMe(userData.getAboutMe())
           .build();
   }
 }

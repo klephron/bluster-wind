@@ -74,6 +74,7 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
+        discussionDTO.setCountOfComments((long) commentService.findByDiscussionList(discussionData).size());
         discussionDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
         // TODO: setWatchCount
 

@@ -1,5 +1,6 @@
 package com.bluster.user.controller.model;
 
+import com.bluster.user.model.Sex;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -16,10 +17,10 @@ import static com.bluster.user.controller.model.AnotherUserDTO.*;
 @NoArgsConstructor
 @JsonTypeName("AnotherUserDTO")
 @JsonPropertyOrder({
-    USER_ID_PROPERTY, USERNAME_PROPERTY, EMAIL_PROPERTY, PHONE_PROPERTY,
-    BIRTHDATE_PROPERTY, SEX_PROPERTY, LOCATION_PROPERTY,
-    FOLLOWERS_PROPERTY, FOLLOWINGS_PROPERTY, FOLLOWS_YOU_PROPERTY,
-    IS_FOLLOWED_PROPERTY, ACCOUNT_TYPE_PROPERTY
+    USER_ID_PROPERTY, USERNAME_PROPERTY, FIRSTNAME_PROPERTY, LASTNAME_PROPERTY,
+    ABOUT_ME_PROPERTY, EMAIL_PROPERTY, PHONE_PROPERTY, BIRTHDATE_PROPERTY,
+    SEX_PROPERTY, LOCATION_PROPERTY, FOLLOWERS_PROPERTY, FOLLOWINGS_PROPERTY,
+    FOLLOWS_YOU_PROPERTY, IS_FOLLOWED_PROPERTY, ACCOUNT_TYPE_PROPERTY
 })
 public class AnotherUserDTO {
 
@@ -28,6 +29,15 @@ public class AnotherUserDTO {
 
     public static final String USERNAME_PROPERTY = "username";
     private String username;
+
+    public static final String FIRSTNAME_PROPERTY = "firstname";
+    private String firstname;
+
+    public static final String LASTNAME_PROPERTY = "lastname";
+    private String lastname;
+
+    public static final String ABOUT_ME_PROPERTY = "aboutMe";
+    private String aboutMe;
 
     public static final String EMAIL_PROPERTY = "email";
     private String email;
@@ -39,7 +49,7 @@ public class AnotherUserDTO {
     private String birthDate;
 
     public static final String SEX_PROPERTY = "sex";
-    private String sex;
+    private Sex sex;
 
     public static final String LOCATION_PROPERTY = "location";
     private String location;
@@ -114,13 +124,13 @@ public class AnotherUserDTO {
     @JsonProperty(SEX_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
     @Schema(example = "female")
-    public String getSex() {
+    public Sex getSex() {
         return this.sex;
     }
 
     @JsonProperty(SEX_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
-    public void setSex(String sex) {
+    public void setSex(Sex sex) {
         this.sex = sex;
     }
 
@@ -213,5 +223,44 @@ public class AnotherUserDTO {
     @JsonInclude(JsonInclude.Include.ALWAYS)
     public void setId(Long id) {
         this.id = id;
+    }
+
+    @JsonProperty(FIRSTNAME_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    @Schema(example = "Thomas")
+    public String getFirstname() {
+        return firstname;
+    }
+
+    @JsonProperty(FIRSTNAME_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
+    }
+
+    @JsonProperty(LASTNAME_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    @Schema(example = "Johnson")
+    public String getLastname() {
+        return lastname;
+    }
+
+    @JsonProperty(LASTNAME_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
+
+    @JsonProperty(ABOUT_ME_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    @Schema(example = "У меня завтра свидание, так что этот опрос может решить моё будущее, помогите.")
+    public String getAboutMe() {
+        return aboutMe;
+    }
+
+    @JsonProperty(ABOUT_ME_PROPERTY)
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    public void setAboutMe(String aboutMe) {
+        this.aboutMe = aboutMe;
     }
 }

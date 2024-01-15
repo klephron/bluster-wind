@@ -38,6 +38,15 @@ public class UserData {
     @Column(name = "password", nullable = false)
     private String password;
 
+    @Column(name = "firstname")
+    private String firstname;
+
+    @Column(name = "lastname")
+    private String lastname;
+
+    @Column(name = "about_me")
+    private String aboutMe;
+
     @Column(name = "email")
     @Email
     private String email;

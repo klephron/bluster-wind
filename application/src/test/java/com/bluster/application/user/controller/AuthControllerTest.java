@@ -38,7 +38,7 @@ public class AuthControllerTest {
 
     @Test
     public void register() throws Exception {
-        RegisterRequest registerRequest = new RegisterRequest("user", OffsetDateTime.parse("2004-12-15T02:40:09.6047408Z"), "+79195693482", "Saint-Petersburg",
+        RegisterRequest registerRequest = new RegisterRequest("user", "Firstname", "Lastname", OffsetDateTime.parse("2004-12-15T02:40:09.6047408Z"), "+79195693482", "Saint-Petersburg",
             Sex.MALE,
             "password");
         String request = objectMapper.writeValueAsString(registerRequest);

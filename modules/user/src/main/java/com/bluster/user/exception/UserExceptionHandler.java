@@ -53,4 +53,16 @@ public class UserExceptionHandler {
     ResponseEntity<ErrorResponse> notFollowingHandler(NotFollowingException e) {
         return new ResponseEntity<>(new ErrorResponse("User isn't your follower"), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(FirstnameNotValidException.class)
+    ResponseEntity<ErrorResponse> firstnameNotValidHandler(FirstnameNotValidException e) {
+        return new ResponseEntity<>(new ErrorResponse("Firstname not valid. Should contain only" +
+            " uppercase and lowercase letters."), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(LastnameNotValidException.class)
+    ResponseEntity<ErrorResponse> lastnameNotValidHandler(LastnameNotValidException e) {
+        return new ResponseEntity<>(new ErrorResponse("Lastname not valid. Should contain only" +
+            " uppercase and lowercase letters."), HttpStatus.BAD_REQUEST);
+    }
 }

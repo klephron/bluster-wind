@@ -14,11 +14,12 @@ import static com.bluster.user.request.RegisterRequest.*;
 
 @ToString
 @EqualsAndHashCode
-@Builder
-@AllArgsConstructor()
+@AllArgsConstructor
 @NoArgsConstructor
 @JsonPropertyOrder({
-    USERNAME_PROPERTY, BIRTH_DATE_PROPERTY, PHONE_PROPERTY, LOCATION_PROPERTY, SEX_PROPERTY, PASSWORD_PROPERTY
+    USERNAME_PROPERTY, FIRSTNAME_PROPERTY, LASTNAME_PROPERTY, BIRTH_DATE_PROPERTY,
+    PHONE_PROPERTY, LOCATION_PROPERTY, SEX_PROPERTY, PASSWORD_PROPERTY,
+
 })
 @JsonTypeName("RegisterRequest")
 public class RegisterRequest {
@@ -29,11 +30,23 @@ public class RegisterRequest {
     public static final String LOCATION_PROPERTY = "location";
     public static final String SEX_PROPERTY = "sex";
     public static final String PASSWORD_PROPERTY = "password";
+    public static final String FIRSTNAME_PROPERTY = "firstname";
+    public static final String LASTNAME_PROPERTY = "lastname";
+
     private String username;
+
+    private String firstname;
+
+    private String lastname;
+
     private OffsetDateTime birthDate;
+
     private String phone;
+
     private String location;
+
     private Sex sex;
+
     private String password;
 
     @JsonProperty(USERNAME_PROPERTY)
@@ -76,5 +89,19 @@ public class RegisterRequest {
     @Schema(example = "Saint-Petersburg")
     public String getLocation() {
         return this.location;
+    }
+
+    @JsonProperty(FIRSTNAME_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "Thomas")
+    public String getFirstname() {
+        return firstname;
+    }
+
+    @JsonProperty(LASTNAME_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "Johnson")
+    public String getLastname() {
+        return lastname;
     }
 }

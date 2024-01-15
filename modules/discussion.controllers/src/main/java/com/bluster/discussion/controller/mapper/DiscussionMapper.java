@@ -19,6 +19,15 @@ public class DiscussionMapper extends ModelMapper {
                 map().setCreatedBy(source.getUser().getUsername());
             }
         });
+
+        this.addMappings(new PropertyMap<DiscussionData, DiscussionDTO>() {
+            @Override
+            protected void configure() {
+                skip(destination.getPollInside());
+                skip(destination.getCountOfComments());
+                map().setCreatedBy(source.getUser().getUsername());
+            }
+        });
     }
 
     public DiscussionDTO mapFromDiscussionData(DiscussionData discussionData) {
