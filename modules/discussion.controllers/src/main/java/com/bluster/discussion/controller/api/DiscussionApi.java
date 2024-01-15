@@ -1,10 +1,7 @@
 package com.bluster.discussion.controller.api;
 
 import com.bluster.controller.model.ErrorResponse;
-import com.bluster.discussion.controller.model.DiscussionCreateDTO;
-import com.bluster.discussion.controller.model.DiscussionCreateWithPollsDTO;
-import com.bluster.discussion.controller.model.DiscussionDTO;
-import com.bluster.discussion.controller.model.ReactionsDTO;
+import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.tag.controller.model.TagDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -207,7 +204,22 @@ public interface DiscussionApi {
         }
     )
     @GetMapping("/user/{userId}")
-    Page<DiscussionDTO> getDiscussionsByUser(@PathVariable Long userId, @
-        RequestParam(defaultValue = "0") int page,
+    Page<DiscussionDTO> getDiscussionsByUser(@PathVariable Long userId,
+                                             @RequestParam(defaultValue = "0") int page,
                                              @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
+
+    @Operation(
+        summary = "Метод для поиска дискуссии по заголовку",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Получен результат поиска (данный код возвращается всегда)"
+            )
+        }
+    )
+    @PostMapping("/search")
+    Page<DiscussionFeedDTO> findByTitle(@RequestParam String title,
+                                        @RequestParam(defaultValue = "0") int page,
+                                        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 }

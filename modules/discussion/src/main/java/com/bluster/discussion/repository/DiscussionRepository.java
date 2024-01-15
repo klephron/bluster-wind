@@ -1,7 +1,6 @@
 package com.bluster.discussion.repository;
 
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.user.model.UserData;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -25,4 +24,7 @@ public interface DiscussionRepository extends JpaRepository<DiscussionData, Long
     Page<DiscussionData> findByFollowingIds(@Param("followingIds") List<Long> followingIds, Pageable pageable);
 
     Page<DiscussionData> findAllByUserIdOrderByCreatedDateDesc(Long userId, Pageable pageable);
+
+    @Query(value = "SELECT * FROM discussion WHERE to_tsvector(title) @@ plainto_tsquery(?1)", nativeQuery = true)
+    Page<DiscussionData> searchAllByTitle(String title, Pageable pageable);
 }

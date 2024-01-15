@@ -1,6 +1,8 @@
 package com.bluster.user.service.api;
 
 import com.bluster.user.model.UserData;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface UserService {
 
@@ -16,5 +18,6 @@ public interface UserService {
 
     Boolean isFollowed(Long userId, Long anotherUserId);
 
+    Page<UserData> findByUsername(String username, Pageable pageable);
 
 }

@@ -9,6 +9,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -135,5 +138,20 @@ public interface UserApi {
     )
     @GetMapping
     ResponseEntity<AnotherUserDTO> getAnotherProfileByUsername(@RequestParam String username);
+
+    @Operation(
+        summary = "Метод для поиска пользователя по имени пользователя",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Получен результат поиска (данный код возвращается всегда)"
+            )
+        }
+    )
+    @PostMapping("/search")
+    Page<AnotherUserDTO> findByUsername(@RequestParam String username,
+                                        @RequestParam(defaultValue = "0") int page,
+                                        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 
 }

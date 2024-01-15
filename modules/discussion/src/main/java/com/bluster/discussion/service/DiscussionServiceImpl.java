@@ -22,6 +22,8 @@ import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -101,5 +103,11 @@ public class DiscussionServiceImpl implements DiscussionService {
         }
 
         discussionRepository.deleteById(discussionId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<DiscussionData> findByTitle(String title, Pageable pageable) {
+        return discussionRepository.searchAllByTitle(title, pageable);
     }
 }

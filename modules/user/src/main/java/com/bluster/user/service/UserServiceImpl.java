@@ -7,6 +7,8 @@ import com.bluster.user.repository.FolloweringRepository;
 import com.bluster.user.repository.UserRepository;
 import com.bluster.user.service.api.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -88,5 +90,11 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public Boolean isFollowed(Long userId, Long anotherUserId) {
         return followeringRepository.existsByFollowerIdAndFollowingId(userId, anotherUserId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<UserData> findByUsername(String username, Pageable pageable) {
+        return userRepository.searchAllByUsername(username, pageable);
     }
 }

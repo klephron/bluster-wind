@@ -3,10 +3,7 @@ package com.bluster.discussion.controller;
 import com.bluster.discussion.controller.api.DiscussionApi;
 import com.bluster.discussion.controller.mapper.DiscussionMapper;
 import com.bluster.discussion.controller.mapper.ReactionsMapper;
-import com.bluster.discussion.controller.model.DiscussionCreateDTO;
-import com.bluster.discussion.controller.model.DiscussionCreateWithPollsDTO;
-import com.bluster.discussion.controller.model.DiscussionDTO;
-import com.bluster.discussion.controller.model.ReactionsDTO;
+import com.bluster.discussion.controller.model.*;
 import com.bluster.discussion.controller.service.FillDiscussionService;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.model.dto.DiscussionCreationInfo;
@@ -221,6 +218,13 @@ public class DiscussionController implements DiscussionApi {
         Pageable pageable = PageRequest.of(page, size);
         Page<DiscussionData> pageOfDiscussions = feedService.getDiscussionByUser(userId, pageable);
         return pageOfDiscussions.map(discussionMapper::mapFromDiscussionData);
+    }
+
+    @Override
+    public Page<DiscussionFeedDTO> findByTitle(String title, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<DiscussionData> resultOfSearch = discussionService.findByTitle(title, pageable);
+        return resultOfSearch.map(discussionMapper::mapToDiscussionFeedDTO);
     }
 
 }
