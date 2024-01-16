@@ -97,4 +97,18 @@ public class UserServiceImpl implements UserService {
     public Page<UserData> findByUsername(String username, Pageable pageable) {
         return userRepository.searchAllByUsername(username, pageable);
     }
+
+    @Override
+    public Page<UserData> getFollowersByUserId(Long userId, Pageable pageable) {
+        if(!userRepository.existsById(userId)) throw new UserNotFoundException(userId);
+
+        return followeringRepository.findAllByFollowingId(userId, pageable).map(FolloweringData::getFollower);
+    }
+
+    @Override
+    public Page<UserData> getFollowingsByUserId(Long userId, Pageable pageable) {
+        if(!userRepository.existsById(userId)) throw new UserNotFoundException(userId);
+
+        return followeringRepository.findAllByFollowerId(userId, pageable).map(FolloweringData::getFollowing);
+    }
 }

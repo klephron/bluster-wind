@@ -20,4 +20,8 @@ public interface UserService {
 
     Page<UserData> findByUsername(String username, Pageable pageable);
 
+    Page<UserData> getFollowersByUserId(Long userId, Pageable pageable);
+
+    Page<UserData> getFollowingsByUserId(Long userId, Pageable pageable);
+
 }

@@ -154,4 +154,54 @@ public interface UserApi {
                                         @RequestParam(defaultValue = "0") int page,
                                         @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
 
+    @Operation(
+        summary = "Метод для получения страницы подписчиков пользователя по id",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Страница подписчиков получена успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @GetMapping("/{userId}/followers")
+    Page<AnotherUserDTO> getFollowersByUserId(@PathVariable Long userId,
+                                              @RequestParam(defaultValue = "0") int page,
+                                              @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
+
+    @Operation(
+        summary = "Метод для получения страницы подписок пользователя по id",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Страница подписок получена успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        }
+    )
+    @GetMapping("/{userId}/followings")
+    Page<AnotherUserDTO> getFollowingsByUserId(@PathVariable Long userId,
+                                               @RequestParam(defaultValue = "0") int page,
+                                               @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
+
 }
