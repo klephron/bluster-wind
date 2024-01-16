@@ -1,3 +1,5 @@
+import { Login } from "@pages/login";
+import { Register } from "@pages/register";
 import { UserPage } from "@pages/user";
 import { AppRoutes, RoutePaths } from "@shared/config";
 import { Route, Routes, RouteProps } from "react-router-dom";
@@ -9,11 +11,11 @@ const routes: Record<AppRoutes, RouteProps> = {
   },
   [AppRoutes.REGISTER]: {
     path: RoutePaths.register,
-    element: <>Register page</>,
+    element: <Register />,
   },
   [AppRoutes.LOGIN]: {
     path: RoutePaths.login,
-    element: <>Login page</>,
+    element: <Login />,
   },
   [AppRoutes.CREATE_POLL]: {
     path: RoutePaths.createPoll,

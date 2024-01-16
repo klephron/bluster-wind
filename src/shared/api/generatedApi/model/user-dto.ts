@@ -22,6 +22,12 @@
 export interface UserDTO {
     /**
      * 
+     * @type {number}
+     * @memberof UserDTO
+     */
+    'id'?: number;
+    /**
+     * 
      * @type {string}
      * @memberof UserDTO
      */
@@ -49,7 +55,7 @@ export interface UserDTO {
      * @type {string}
      * @memberof UserDTO
      */
-    'sex'?: string;
+    'sex'?: UserDTOSexEnum;
     /**
      * 
      * @type {string}
@@ -75,4 +81,12 @@ export interface UserDTO {
      */
     'accountType'?: string;
 }
+
+export const UserDTOSexEnum = {
+    Male: 'MALE',
+    Female: 'FEMALE'
+} as const;
+
+export type UserDTOSexEnum = typeof UserDTOSexEnum[keyof typeof UserDTOSexEnum];
+
 

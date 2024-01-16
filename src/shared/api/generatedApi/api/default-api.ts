@@ -22,23 +22,41 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import { AnotherUserDTO } from '../model';
+// @ts-ignore
+import { CommentCreateDTO } from '../model';
+// @ts-ignore
 import { CommentDTO } from '../model';
 // @ts-ignore
-import { DiscussionCreateDto } from '../model';
+import { CommentReportDTO } from '../model';
+// @ts-ignore
+import { DiscussionCreateDTO } from '../model';
+// @ts-ignore
+import { DiscussionCreateWithPollsDTO } from '../model';
 // @ts-ignore
 import { DiscussionDTO } from '../model';
+// @ts-ignore
+import { DiscussionReportDTO } from '../model';
 // @ts-ignore
 import { ErrorResponse } from '../model';
 // @ts-ignore
 import { LoginRequest } from '../model';
 // @ts-ignore
+import { NotificationDTO } from '../model';
+// @ts-ignore
+import { PageCommentDTO } from '../model';
+// @ts-ignore
 import { PageDiscussionDTO } from '../model';
+// @ts-ignore
+import { PageDiscussionFeedDTO } from '../model';
 // @ts-ignore
 import { PollDTO } from '../model';
 // @ts-ignore
 import { ReactionsDTO } from '../model';
 // @ts-ignore
 import { RegisterRequest } from '../model';
+// @ts-ignore
+import { SummaryDTO } from '../model';
 // @ts-ignore
 import { TagDTO } from '../model';
 // @ts-ignore
@@ -53,15 +71,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Метод создания комментария
          * @param {number} discussionId 
-         * @param {CommentDTO} commentDTO 
+         * @param {CommentCreateDTO} commentCreateDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addComment: async (discussionId: number, commentDTO: CommentDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addComment: async (discussionId: number, commentCreateDTO: CommentCreateDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'discussionId' is not null or undefined
             assertParamExists('addComment', 'discussionId', discussionId)
-            // verify required parameter 'commentDTO' is not null or undefined
-            assertParamExists('addComment', 'commentDTO', commentDTO)
+            // verify required parameter 'commentCreateDTO' is not null or undefined
+            assertParamExists('addComment', 'commentCreateDTO', commentCreateDTO)
             const localVarPath = `/api/v1/discussion/{discussionId}/comment`
                 .replace(`{${"discussionId"}}`, encodeURIComponent(String(discussionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -86,7 +104,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentDTO, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(commentCreateDTO, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -135,15 +153,19 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary Метод создания дискуссии с прикрепленным опросом
-         * @param {DiscussionCreateDto} discussionCreateDto 
+         * @summary Метод создания послесловия
+         * @param {number} pollId 
+         * @param {SummaryDTO} summaryDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createDiscussionWithPoll: async (discussionCreateDto: DiscussionCreateDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'discussionCreateDto' is not null or undefined
-            assertParamExists('createDiscussionWithPoll', 'discussionCreateDto', discussionCreateDto)
-            const localVarPath = `/api/v1/discussion/create`;
+        addSummary: async (pollId: number, summaryDTO: SummaryDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'pollId' is not null or undefined
+            assertParamExists('addSummary', 'pollId', pollId)
+            // verify required parameter 'summaryDTO' is not null or undefined
+            assertParamExists('addSummary', 'summaryDTO', summaryDTO)
+            const localVarPath = `/api/v1/poll/{pollId}/summary/add`
+                .replace(`{${"pollId"}}`, encodeURIComponent(String(pollId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -166,7 +188,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(discussionCreateDto, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(summaryDTO, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -175,6 +197,127 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Метод создания дискуссии
+         * @param {DiscussionCreateDTO} discussionCreateDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createDiscussion: async (discussionCreateDTO: DiscussionCreateDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'discussionCreateDTO' is not null or undefined
+            assertParamExists('createDiscussion', 'discussionCreateDTO', discussionCreateDTO)
+            const localVarPath = `/api/v1/discussion`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(discussionCreateDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии с прикрепленными опросами
+         * @param {DiscussionCreateWithPollsDTO} discussionCreateWithPollsDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createDiscussionWithPagePoll: async (discussionCreateWithPollsDTO: DiscussionCreateWithPollsDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'discussionCreateWithPollsDTO' is not null or undefined
+            assertParamExists('createDiscussionWithPagePoll', 'discussionCreateWithPollsDTO', discussionCreateWithPollsDTO)
+            const localVarPath = `/api/v1/discussion/survey`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(discussionCreateWithPollsDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии с прикрепленным опросом
+         * @param {DiscussionCreateDTO} discussionCreateDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createDiscussionWithPoll: async (discussionCreateDTO: DiscussionCreateDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'discussionCreateDTO' is not null or undefined
+            assertParamExists('createDiscussionWithPoll', 'discussionCreateDTO', discussionCreateDTO)
+            const localVarPath = `/api/v1/discussion/poll`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(discussionCreateDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Метод создания тэга
          * @param {TagDTO} tagDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -427,6 +570,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Метод получения тэга
          * @param {string} title 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -536,14 +680,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary Метод для получения профиля другого пользователя
+         * @summary Метод для получения профиля другого пользователя по id
          * @param {number} userId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAnotherProfile: async (userId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getAnotherProfileById: async (userId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'userId' is not null or undefined
-            assertParamExists('getAnotherProfile', 'userId', userId)
+            assertParamExists('getAnotherProfileById', 'userId', userId)
             const localVarPath = `/api/v1/user/{userId}`
                 .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -560,6 +704,95 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Метод для получения профиля другого пользователя по имени пользователя
+         * @param {string} username 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAnotherProfileByUsername: async (username: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'username' is not null or undefined
+            assertParamExists('getAnotherProfileByUsername', 'username', username)
+            const localVarPath = `/api/v1/user`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (username !== undefined) {
+                localVarQueryParameter['username'] = username;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Метод для получения комментариев по дискуссии
+         * @param {number} discussionId 
+         * @param {number} [page] 
+         * @param {number} [countOnPage] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getByDiscussion: async (discussionId: number, page?: number, countOnPage?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'discussionId' is not null or undefined
+            assertParamExists('getByDiscussion', 'discussionId', discussionId)
+            const localVarPath = `/api/v1/discussion/{discussionId}/comments`
+                .replace(`{${"discussionId"}}`, encodeURIComponent(String(discussionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (countOnPage !== undefined) {
+                localVarQueryParameter['countOnPage'] = countOnPage;
+            }
 
 
     
@@ -704,12 +937,51 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Метод взятия уведомлений
+         * @param {number} [countNotification] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNotifications: async (countNotification?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/notification`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (countNotification !== undefined) {
+                localVarQueryParameter['countNotification'] = countNotification;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Метод для получения профиля пользователя
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getProfile: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/api/v1/user`;
+            const localVarPath = `/api/v1/user/profile`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -768,6 +1040,44 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             if (countOnPage !== undefined) {
                 localVarQueryParameter['countOnPage'] = countOnPage;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Метод для получения послесловия по опросу
+         * @param {number} pollId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSummaryByPoll: async (pollId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'pollId' is not null or undefined
+            assertParamExists('getSummaryByPoll', 'pollId', pollId)
+            const localVarPath = `/api/v1/poll/{pollId}/summary`
+                .replace(`{${"pollId"}}`, encodeURIComponent(String(pollId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -982,6 +1292,94 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Пожаловаться на комментарий
+         * @param {number} commentId 
+         * @param {CommentReportDTO} commentReportDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        reportComment: async (commentId: number, commentReportDTO: CommentReportDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'commentId' is not null or undefined
+            assertParamExists('reportComment', 'commentId', commentId)
+            // verify required parameter 'commentReportDTO' is not null or undefined
+            assertParamExists('reportComment', 'commentReportDTO', commentReportDTO)
+            const localVarPath = `/api/v1/report/comment/{commentId}`
+                .replace(`{${"commentId"}}`, encodeURIComponent(String(commentId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentReportDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Пожаловаться на дискуссию
+         * @param {number} discussionId 
+         * @param {DiscussionReportDTO} discussionReportDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        reportDiscussion: async (discussionId: number, discussionReportDTO: DiscussionReportDTO, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'discussionId' is not null or undefined
+            assertParamExists('reportDiscussion', 'discussionId', discussionId)
+            // verify required parameter 'discussionReportDTO' is not null or undefined
+            assertParamExists('reportDiscussion', 'discussionReportDTO', discussionReportDTO)
+            const localVarPath = `/api/v1/report/discussion/{discussionId}`
+                .replace(`{${"discussionId"}}`, encodeURIComponent(String(discussionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(discussionReportDTO, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Отписаться от пользователя
          * @param {number} followId 
          * @param {*} [options] Override http request option.
@@ -1077,12 +1475,12 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * 
          * @summary Метод создания комментария
          * @param {number} discussionId 
-         * @param {CommentDTO} commentDTO 
+         * @param {CommentCreateDTO} commentCreateDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addComment(discussionId: number, commentDTO: CommentDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentDTO>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addComment(discussionId, commentDTO, options);
+        async addComment(discussionId: number, commentCreateDTO: CommentCreateDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addComment(discussionId, commentCreateDTO, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['DefaultApi.addComment']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
@@ -1102,19 +1500,60 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Метод создания дискуссии с прикрепленным опросом
-         * @param {DiscussionCreateDto} discussionCreateDto 
+         * @summary Метод создания послесловия
+         * @param {number} pollId 
+         * @param {SummaryDTO} summaryDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createDiscussionWithPoll(discussionCreateDto: DiscussionCreateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createDiscussionWithPoll(discussionCreateDto, options);
+        async addSummary(pollId: number, summaryDTO: SummaryDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.addSummary(pollId, summaryDTO, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.addSummary']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии
+         * @param {DiscussionCreateDTO} discussionCreateDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createDiscussion(discussionCreateDTO: DiscussionCreateDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createDiscussion(discussionCreateDTO, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.createDiscussion']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии с прикрепленными опросами
+         * @param {DiscussionCreateWithPollsDTO} discussionCreateWithPollsDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createDiscussionWithPagePoll(discussionCreateWithPollsDTO: DiscussionCreateWithPollsDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createDiscussionWithPagePoll(discussionCreateWithPollsDTO, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.createDiscussionWithPagePoll']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии с прикрепленным опросом
+         * @param {DiscussionCreateDTO} discussionCreateDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createDiscussionWithPoll(discussionCreateDTO: DiscussionCreateDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createDiscussionWithPoll(discussionCreateDTO, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['DefaultApi.createDiscussionWithPoll']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
          * 
+         * @summary Метод создания тэга
          * @param {TagDTO} tagDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1196,6 +1635,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Метод получения тэга
          * @param {string} title 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1233,15 +1673,43 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Метод для получения профиля другого пользователя
+         * @summary Метод для получения профиля другого пользователя по id
          * @param {number} userId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAnotherProfile(userId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserDTO>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAnotherProfile(userId, options);
+        async getAnotherProfileById(userId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AnotherUserDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAnotherProfileById(userId, options);
             const index = configuration?.serverIndex ?? 0;
-            const operationBasePath = operationServerMap['DefaultApi.getAnotherProfile']?.[index]?.url;
+            const operationBasePath = operationServerMap['DefaultApi.getAnotherProfileById']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод для получения профиля другого пользователя по имени пользователя
+         * @param {string} username 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAnotherProfileByUsername(username: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AnotherUserDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAnotherProfileByUsername(username, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.getAnotherProfileByUsername']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод для получения комментариев по дискуссии
+         * @param {number} discussionId 
+         * @param {number} [page] 
+         * @param {number} [countOnPage] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getByDiscussion(discussionId: number, page?: number, countOnPage?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PageCommentDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getByDiscussion(discussionId, page, countOnPage, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.getByDiscussion']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -1280,10 +1748,23 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getFeed(page?: number, countOnPage?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PageDiscussionDTO>> {
+        async getFeed(page?: number, countOnPage?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PageDiscussionFeedDTO>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getFeed(page, countOnPage, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['DefaultApi.getFeed']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод взятия уведомлений
+         * @param {number} [countNotification] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNotifications(countNotification?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<NotificationDTO>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNotifications(countNotification, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.getNotifications']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -1306,10 +1787,23 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSubscriptionFeed(page?: number, countOnPage?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PageDiscussionDTO>> {
+        async getSubscriptionFeed(page?: number, countOnPage?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PageDiscussionFeedDTO>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSubscriptionFeed(page, countOnPage, options);
             const index = configuration?.serverIndex ?? 0;
             const operationBasePath = operationServerMap['DefaultApi.getSubscriptionFeed']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Метод для получения послесловия по опросу
+         * @param {number} pollId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSummaryByPoll(pollId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SummaryDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSummaryByPoll(pollId, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.getSummaryByPoll']?.[index]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
         },
         /**
@@ -1381,6 +1875,34 @@ export const DefaultApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Пожаловаться на комментарий
+         * @param {number} commentId 
+         * @param {CommentReportDTO} commentReportDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async reportComment(commentId: number, commentReportDTO: CommentReportDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentReportDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.reportComment(commentId, commentReportDTO, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.reportComment']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Пожаловаться на дискуссию
+         * @param {number} discussionId 
+         * @param {DiscussionReportDTO} discussionReportDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async reportDiscussion(discussionId: number, discussionReportDTO: DiscussionReportDTO, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DiscussionReportDTO>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.reportDiscussion(discussionId, discussionReportDTO, options);
+            const index = configuration?.serverIndex ?? 0;
+            const operationBasePath = operationServerMap['DefaultApi.reportDiscussion']?.[index]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, operationBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Отписаться от пользователя
          * @param {number} followId 
          * @param {*} [options] Override http request option.
@@ -1420,12 +1942,12 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * 
          * @summary Метод создания комментария
          * @param {number} discussionId 
-         * @param {CommentDTO} commentDTO 
+         * @param {CommentCreateDTO} commentCreateDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addComment(discussionId: number, commentDTO: CommentDTO, options?: any): AxiosPromise<CommentDTO> {
-            return localVarFp.addComment(discussionId, commentDTO, options).then((request) => request(axios, basePath));
+        addComment(discussionId: number, commentCreateDTO: CommentCreateDTO, options?: any): AxiosPromise<CommentDTO> {
+            return localVarFp.addComment(discussionId, commentCreateDTO, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1439,16 +1961,48 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary Метод создания дискуссии с прикрепленным опросом
-         * @param {DiscussionCreateDto} discussionCreateDto 
+         * @summary Метод создания послесловия
+         * @param {number} pollId 
+         * @param {SummaryDTO} summaryDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createDiscussionWithPoll(discussionCreateDto: DiscussionCreateDto, options?: any): AxiosPromise<void> {
-            return localVarFp.createDiscussionWithPoll(discussionCreateDto, options).then((request) => request(axios, basePath));
+        addSummary(pollId: number, summaryDTO: SummaryDTO, options?: any): AxiosPromise<void> {
+            return localVarFp.addSummary(pollId, summaryDTO, options).then((request) => request(axios, basePath));
         },
         /**
          * 
+         * @summary Метод создания дискуссии
+         * @param {DiscussionCreateDTO} discussionCreateDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createDiscussion(discussionCreateDTO: DiscussionCreateDTO, options?: any): AxiosPromise<void> {
+            return localVarFp.createDiscussion(discussionCreateDTO, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии с прикрепленными опросами
+         * @param {DiscussionCreateWithPollsDTO} discussionCreateWithPollsDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createDiscussionWithPagePoll(discussionCreateWithPollsDTO: DiscussionCreateWithPollsDTO, options?: any): AxiosPromise<void> {
+            return localVarFp.createDiscussionWithPagePoll(discussionCreateWithPollsDTO, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод создания дискуссии с прикрепленным опросом
+         * @param {DiscussionCreateDTO} discussionCreateDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createDiscussionWithPoll(discussionCreateDTO: DiscussionCreateDTO, options?: any): AxiosPromise<void> {
+            return localVarFp.createDiscussionWithPoll(discussionCreateDTO, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод создания тэга
          * @param {TagDTO} tagDTO 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1512,6 +2066,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @summary Метод получения тэга
          * @param {string} title 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1540,13 +2095,35 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary Метод для получения профиля другого пользователя
+         * @summary Метод для получения профиля другого пользователя по id
          * @param {number} userId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAnotherProfile(userId: number, options?: any): AxiosPromise<UserDTO> {
-            return localVarFp.getAnotherProfile(userId, options).then((request) => request(axios, basePath));
+        getAnotherProfileById(userId: number, options?: any): AxiosPromise<AnotherUserDTO> {
+            return localVarFp.getAnotherProfileById(userId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод для получения профиля другого пользователя по имени пользователя
+         * @param {string} username 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAnotherProfileByUsername(username: string, options?: any): AxiosPromise<AnotherUserDTO> {
+            return localVarFp.getAnotherProfileByUsername(username, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод для получения комментариев по дискуссии
+         * @param {number} discussionId 
+         * @param {number} [page] 
+         * @param {number} [countOnPage] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getByDiscussion(discussionId: number, page?: number, countOnPage?: number, options?: any): AxiosPromise<PageCommentDTO> {
+            return localVarFp.getByDiscussion(discussionId, page, countOnPage, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1578,8 +2155,18 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFeed(page?: number, countOnPage?: number, options?: any): AxiosPromise<PageDiscussionDTO> {
+        getFeed(page?: number, countOnPage?: number, options?: any): AxiosPromise<PageDiscussionFeedDTO> {
             return localVarFp.getFeed(page, countOnPage, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод взятия уведомлений
+         * @param {number} [countNotification] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNotifications(countNotification?: number, options?: any): AxiosPromise<Array<NotificationDTO>> {
+            return localVarFp.getNotifications(countNotification, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1598,8 +2185,18 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSubscriptionFeed(page?: number, countOnPage?: number, options?: any): AxiosPromise<PageDiscussionDTO> {
+        getSubscriptionFeed(page?: number, countOnPage?: number, options?: any): AxiosPromise<PageDiscussionFeedDTO> {
             return localVarFp.getSubscriptionFeed(page, countOnPage, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Метод для получения послесловия по опросу
+         * @param {number} pollId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSummaryByPoll(pollId: number, options?: any): AxiosPromise<SummaryDTO> {
+            return localVarFp.getSummaryByPoll(pollId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1655,6 +2252,28 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @summary Пожаловаться на комментарий
+         * @param {number} commentId 
+         * @param {CommentReportDTO} commentReportDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        reportComment(commentId: number, commentReportDTO: CommentReportDTO, options?: any): AxiosPromise<CommentReportDTO> {
+            return localVarFp.reportComment(commentId, commentReportDTO, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Пожаловаться на дискуссию
+         * @param {number} discussionId 
+         * @param {DiscussionReportDTO} discussionReportDTO 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        reportDiscussion(discussionId: number, discussionReportDTO: DiscussionReportDTO, options?: any): AxiosPromise<DiscussionReportDTO> {
+            return localVarFp.reportDiscussion(discussionId, discussionReportDTO, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Отписаться от пользователя
          * @param {number} followId 
          * @param {*} [options] Override http request option.
@@ -1688,13 +2307,13 @@ export class DefaultApi extends BaseAPI {
      * 
      * @summary Метод создания комментария
      * @param {number} discussionId 
-     * @param {CommentDTO} commentDTO 
+     * @param {CommentCreateDTO} commentCreateDTO 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public addComment(discussionId: number, commentDTO: CommentDTO, options?: AxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).addComment(discussionId, commentDTO, options).then((request) => request(this.axios, this.basePath));
+    public addComment(discussionId: number, commentCreateDTO: CommentCreateDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).addComment(discussionId, commentCreateDTO, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1711,18 +2330,56 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @summary Метод создания дискуссии с прикрепленным опросом
-     * @param {DiscussionCreateDto} discussionCreateDto 
+     * @summary Метод создания послесловия
+     * @param {number} pollId 
+     * @param {SummaryDTO} summaryDTO 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public createDiscussionWithPoll(discussionCreateDto: DiscussionCreateDto, options?: AxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).createDiscussionWithPoll(discussionCreateDto, options).then((request) => request(this.axios, this.basePath));
+    public addSummary(pollId: number, summaryDTO: SummaryDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).addSummary(pollId, summaryDTO, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
+     * @summary Метод создания дискуссии
+     * @param {DiscussionCreateDTO} discussionCreateDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public createDiscussion(discussionCreateDTO: DiscussionCreateDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).createDiscussion(discussionCreateDTO, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Метод создания дискуссии с прикрепленными опросами
+     * @param {DiscussionCreateWithPollsDTO} discussionCreateWithPollsDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public createDiscussionWithPagePoll(discussionCreateWithPollsDTO: DiscussionCreateWithPollsDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).createDiscussionWithPagePoll(discussionCreateWithPollsDTO, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Метод создания дискуссии с прикрепленным опросом
+     * @param {DiscussionCreateDTO} discussionCreateDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public createDiscussionWithPoll(discussionCreateDTO: DiscussionCreateDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).createDiscussionWithPoll(discussionCreateDTO, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Метод создания тэга
      * @param {TagDTO} tagDTO 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1798,6 +2455,7 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
+     * @summary Метод получения тэга
      * @param {string} title 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1832,14 +2490,40 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
-     * @summary Метод для получения профиля другого пользователя
+     * @summary Метод для получения профиля другого пользователя по id
      * @param {number} userId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DefaultApi
      */
-    public getAnotherProfile(userId: number, options?: AxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).getAnotherProfile(userId, options).then((request) => request(this.axios, this.basePath));
+    public getAnotherProfileById(userId: number, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getAnotherProfileById(userId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Метод для получения профиля другого пользователя по имени пользователя
+     * @param {string} username 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getAnotherProfileByUsername(username: string, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getAnotherProfileByUsername(username, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Метод для получения комментариев по дискуссии
+     * @param {number} discussionId 
+     * @param {number} [page] 
+     * @param {number} [countOnPage] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getByDiscussion(discussionId: number, page?: number, countOnPage?: number, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getByDiscussion(discussionId, page, countOnPage, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1883,6 +2567,18 @@ export class DefaultApi extends BaseAPI {
 
     /**
      * 
+     * @summary Метод взятия уведомлений
+     * @param {number} [countNotification] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getNotifications(countNotification?: number, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getNotifications(countNotification, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Метод для получения профиля пользователя
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1903,6 +2599,18 @@ export class DefaultApi extends BaseAPI {
      */
     public getSubscriptionFeed(page?: number, countOnPage?: number, options?: AxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getSubscriptionFeed(page, countOnPage, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Метод для получения послесловия по опросу
+     * @param {number} pollId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public getSummaryByPoll(pollId: number, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getSummaryByPoll(pollId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1965,6 +2673,32 @@ export class DefaultApi extends BaseAPI {
      */
     public removeFavoriteTag(title: string, options?: AxiosRequestConfig) {
         return DefaultApiFp(this.configuration).removeFavoriteTag(title, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Пожаловаться на комментарий
+     * @param {number} commentId 
+     * @param {CommentReportDTO} commentReportDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public reportComment(commentId: number, commentReportDTO: CommentReportDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).reportComment(commentId, commentReportDTO, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Пожаловаться на дискуссию
+     * @param {number} discussionId 
+     * @param {DiscussionReportDTO} discussionReportDTO 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApi
+     */
+    public reportDiscussion(discussionId: number, discussionReportDTO: DiscussionReportDTO, options?: AxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).reportDiscussion(discussionId, discussionReportDTO, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

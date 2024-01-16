@@ -5,8 +5,8 @@ interface TagGroupProps {
 
 const TagGroup = ({ labelName, tags }: TagGroupProps) => {
   return (
-    <>
-      <label className="block mb-2.5">{labelName}</label>
+    <div className="flex flex-col gap-2.5">
+      <label>{labelName}</label>
       <p
         className="
           inline-block
@@ -19,7 +19,7 @@ const TagGroup = ({ labelName, tags }: TagGroupProps) => {
       >
         {tags.map(tag => "#" + tag).join(" ")}
       </p>
-    </>
+    </div>
   );
 };
 

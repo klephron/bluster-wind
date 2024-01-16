@@ -1,24 +1,18 @@
 import { UserDTO } from "@shared/api/generatedApi";
 import { api } from "@shared/api/initApi";
+import { getAuthToken, setAuthToken } from "@shared/lib/sessionStorageUtils";
 import { makeAutoObservable } from "mobx";
 
 export class ProfileInfoStore {
   constructor() {
     makeAutoObservable(this);
+    if (getAuthToken()) {
+      this.fetchUserInfo();
+    }
   }
-  user: UserDTO = {
-    username: "BlusterAdmin",
-    email: "admin@bluster.ru",
-    phone: "+71234567890",
-    birthDate: "26.11.2023",
-    sex: "Мужчина",
-    location: "Санкт-Петербург",
-    followers: 69,
-    followings: 322,
-    accountType: "",
-  };
+  private _user: UserDTO | null = null;
 
-  async fetchUserInfo() {
+  fetchUserInfo = async () => {
     try {
       const { data } = await api.getProfile();
       if (data) {
@@ -29,13 +23,31 @@ export class ProfileInfoStore {
       console.log(e);
       return false;
     }
-  }
+  };
 
-  getUser() {
-    return this.user;
-  }
+  login = async (credentials: { username: string; password: string }) => {
+    // ! Сервер возвращеает не LoginRequest, а token
+    const { data } = await api.login(credentials);
+    const token = (data as any).token;
+    setAuthToken(token);
+    return await this.fetchUserInfo();
+  };
 
-  getUserName(): string | undefined {
-    return this.user.username;
+  get user() {
+    return this._user;
   }
+  set user(user: UserDTO | null) {
+    this._user = user;
+  }
+  getUserName = (): string | undefined => {
+    if (this._user) {
+      return this._user.username;
+    }
+    return;
+  };
+
+  getOtherUser = async (username: string) => {
+    // TODO сделать обработку ошибок
+    return (await api.getAnotherProfileByUsername(username)).data;
+  };
 }

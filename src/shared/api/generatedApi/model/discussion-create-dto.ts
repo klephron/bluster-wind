@@ -23,48 +23,48 @@ import { TagDTO } from './tag-dto';
 /**
  * 
  * @export
- * @interface DiscussionCreateDto
+ * @interface DiscussionCreateDTO
  */
-export interface DiscussionCreateDto {
+export interface DiscussionCreateDTO {
     /**
      * 
      * @type {string}
-     * @memberof DiscussionCreateDto
+     * @memberof DiscussionCreateDTO
      */
     'discussionTitle'?: string;
     /**
      * 
      * @type {string}
-     * @memberof DiscussionCreateDto
+     * @memberof DiscussionCreateDTO
      */
     'discussionText'?: string;
     /**
      * 
+     * @type {string}
+     * @memberof DiscussionCreateDTO
+     */
+    'discussionDesign'?: DiscussionCreateDTODiscussionDesignEnum;
+    /**
+     * 
      * @type {Set<PollOptionDTO>}
-     * @memberof DiscussionCreateDto
+     * @memberof DiscussionCreateDTO
      */
     'pollOptions'?: Set<PollOptionDTO>;
     /**
      * 
-     * @type {string}
-     * @memberof DiscussionCreateDto
-     */
-    'pollDesign'?: DiscussionCreateDtoPollDesignEnum;
-    /**
-     * 
      * @type {Set<TagDTO>}
-     * @memberof DiscussionCreateDto
+     * @memberof DiscussionCreateDTO
      */
     'tags'?: Set<TagDTO>;
     /**
      * 
      * @type {string}
-     * @memberof DiscussionCreateDto
+     * @memberof DiscussionCreateDTO
      */
     'expirationPollDate'?: string;
 }
 
-export const DiscussionCreateDtoPollDesignEnum = {
+export const DiscussionCreateDTODiscussionDesignEnum = {
     Black: 'BLACK',
     Green: 'GREEN',
     Yellow: 'YELLOW',
@@ -73,6 +73,6 @@ export const DiscussionCreateDtoPollDesignEnum = {
     Red: 'RED'
 } as const;
 
-export type DiscussionCreateDtoPollDesignEnum = typeof DiscussionCreateDtoPollDesignEnum[keyof typeof DiscussionCreateDtoPollDesignEnum];
+export type DiscussionCreateDTODiscussionDesignEnum = typeof DiscussionCreateDTODiscussionDesignEnum[keyof typeof DiscussionCreateDTODiscussionDesignEnum];
 
 

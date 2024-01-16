@@ -5,6 +5,14 @@ import svgr from "vite-plugin-svgr";
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://90.156.229.249:8871",
+        changeOrigin: true,
+      },
+    },
+  },
   plugins: [react(), svgr()],
   resolve: {
     alias: [

@@ -34,7 +34,7 @@ export interface DiscussionDTO {
      * @type {number}
      * @memberof DiscussionDTO
      */
-    'id'?: number;
+    'discussionId'?: number;
     /**
      * 
      * @type {string}
@@ -52,13 +52,25 @@ export interface DiscussionDTO {
      * @type {string}
      * @memberof DiscussionDTO
      */
+    'createdBy'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DiscussionDTO
+     */
     'createdDate'?: string;
     /**
      * 
-     * @type {PollDTO}
+     * @type {string}
      * @memberof DiscussionDTO
      */
-    'poll'?: PollDTO;
+    'discussionDesign'?: DiscussionDTODiscussionDesignEnum;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof DiscussionDTO
+     */
+    'isPollInside'?: boolean;
     /**
      * 
      * @type {Set<TagDTO>}
@@ -73,6 +85,12 @@ export interface DiscussionDTO {
     'countLikes'?: number;
     /**
      * 
+     * @type {number}
+     * @memberof DiscussionDTO
+     */
+    'countOfComments'?: number;
+    /**
+     * 
      * @type {Array<CommentDTO>}
      * @memberof DiscussionDTO
      */
@@ -83,5 +101,23 @@ export interface DiscussionDTO {
      * @memberof DiscussionDTO
      */
     'watchCount'?: number;
+    /**
+     * 
+     * @type {PollDTO}
+     * @memberof DiscussionDTO
+     */
+    'poll'?: PollDTO;
 }
+
+export const DiscussionDTODiscussionDesignEnum = {
+    Black: 'BLACK',
+    Green: 'GREEN',
+    Yellow: 'YELLOW',
+    Pink: 'PINK',
+    Blue: 'BLUE',
+    Red: 'RED'
+} as const;
+
+export type DiscussionDTODiscussionDesignEnum = typeof DiscussionDTODiscussionDesignEnum[keyof typeof DiscussionDTODiscussionDesignEnum];
+
 

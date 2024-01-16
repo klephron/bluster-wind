@@ -24,7 +24,7 @@ export enum RouteParams {
 export const RoutePaths: Record<AppRoutes, string> = {
   // Будем отрисовывать профиль в зависимости от параметра.
   // Если на беке не найдётся юзер, то кинем на 404.
-  [AppRoutes.USER]: "/" + RouteParams.USERNAME,
+  [AppRoutes.USER]: "/user/" + RouteParams.USERNAME,
   [AppRoutes.REGISTER]: "/register",
   [AppRoutes.LOGIN]: "/login",
   [AppRoutes.CREATE_POLL]: "/create_poll",

@@ -34,13 +34,13 @@ export interface PageDiscussionDTO {
      * @type {number}
      * @memberof PageDiscussionDTO
      */
-    'totalElements'?: number;
+    'totalPages'?: number;
     /**
      * 
      * @type {number}
      * @memberof PageDiscussionDTO
      */
-    'totalPages'?: number;
+    'totalElements'?: number;
     /**
      * 
      * @type {number}
@@ -73,6 +73,12 @@ export interface PageDiscussionDTO {
     'numberOfElements'?: number;
     /**
      * 
+     * @type {PageableObject}
+     * @memberof PageDiscussionDTO
+     */
+    'pageable'?: PageableObject;
+    /**
+     * 
      * @type {boolean}
      * @memberof PageDiscussionDTO
      */
@@ -83,12 +89,6 @@ export interface PageDiscussionDTO {
      * @memberof PageDiscussionDTO
      */
     'last'?: boolean;
-    /**
-     * 
-     * @type {PageableObject}
-     * @memberof PageDiscussionDTO
-     */
-    'pageable'?: PageableObject;
     /**
      * 
      * @type {boolean}

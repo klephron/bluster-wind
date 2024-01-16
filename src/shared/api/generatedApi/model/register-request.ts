@@ -49,7 +49,7 @@ export interface RegisterRequest {
      * @type {string}
      * @memberof RegisterRequest
      */
-    'sex'?: string;
+    'sex'?: RegisterRequestSexEnum;
     /**
      * 
      * @type {string}
@@ -57,4 +57,12 @@ export interface RegisterRequest {
      */
     'password'?: string;
 }
+
+export const RegisterRequestSexEnum = {
+    Male: 'MALE',
+    Female: 'FEMALE'
+} as const;
+
+export type RegisterRequestSexEnum = typeof RegisterRequestSexEnum[keyof typeof RegisterRequestSexEnum];
+
 

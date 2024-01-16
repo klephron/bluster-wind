@@ -1,11 +1,13 @@
 import { InputHTMLAttributes, ReactNode } from "react";
 import classNames from "classnames";
 
-interface RadioInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+interface RadioInputProps {
+  radioProps: Omit<InputHTMLAttributes<HTMLInputElement>, "type">;
   label: ReactNode;
 }
 
-const RadioInput = ({ checked, name, label, onChange, value, className, ...props }: RadioInputProps) => {
+const RadioInput = ({ radioProps, label }: RadioInputProps) => {
+  const { className, checked, ...props } = radioProps;
   return (
     <div>
       <label
@@ -14,26 +16,23 @@ const RadioInput = ({ checked, name, label, onChange, value, className, ...props
               flex
               gap-2
               items-center
-              pl-2.5
-              w-32
-              h-8
+              py-2
+              px-3
               border-solid
-              border-2
+              border
               border-stroke
               rounded
+              text-sm
            "
       >
         <input
-          name={name}
           type="radio"
           className={classNames(
-            "appearance-none rounded-full w-4 h-4",
+            "appearance-none rounded-full cursor-pointer w-4 h-4",
             checked ? "bg-elements" : "bg-stroke",
             className,
           )}
-          value={value}
           checked={checked}
-          onChange={e => onChange?.(e)}
           {...props}
         />
         {label}

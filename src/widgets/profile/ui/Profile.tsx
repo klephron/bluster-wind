@@ -1,13 +1,44 @@
 import { useProfileInfoStore } from "@entities/profile";
 import { ProfileCard } from "@entities/profileCard";
+import { AnotherUserDTO, UserDTO, UserDTOSexEnum } from "@shared/api/generatedApi";
+import TagGroup from "@shared/ui/components/TagGroup/TagGroup";
+import { observer } from "mobx-react-lite";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
-export const Profile = () => {
-  const { user } = useProfileInfoStore();
-  const { username, sex, location, birthDate } = user;
+export const Profile = observer(() => {
+  const { username } = useParams();
+  // TODO Брать не из текущего профиля
+  const { user, getOtherUser } = useProfileInfoStore();
+  const [profile, setProfile] = useState<UserDTO | AnotherUserDTO>({});
+  useEffect(() => {
+    if (!user || !username) {
+      return;
+    }
+    if (user.username === username) {
+      setProfile(user);
+    } else {
+      getOtherUser(username).then(otherUser => {
+        setProfile(otherUser);
+      });
+    }
+  }, [user, username]);
 
+  if (!user) {
+    return null;
+  }
+  const { sex, location, birthDate } = profile;
   return (
-    <div className="w-full flex flex-col items-center">
-      <ProfileCard username={username} sex={sex} location={location} birthDate={birthDate} self={false} />
+    <div className="w-full flex flex-col items-center gap-4">
+      <ProfileCard
+        username={username}
+        // ! Костыль. У AnotherUserDTO пол это всё ещё string
+        sex={sex as UserDTOSexEnum}
+        location={location}
+        birthDate={birthDate}
+        self={user.username === username}
+      />
+      <TagGroup labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
     </div>
   );
-};
+});

@@ -43,6 +43,12 @@ export interface CommentDTO {
      * @type {number}
      * @memberof CommentDTO
      */
+    'userId'?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof CommentDTO
+     */
     'countLikes'?: number;
     /**
      * 
@@ -50,5 +56,11 @@ export interface CommentDTO {
      * @memberof CommentDTO
      */
     'countDislikes'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof CommentDTO
+     */
+    'createdDate'?: string;
 }
 

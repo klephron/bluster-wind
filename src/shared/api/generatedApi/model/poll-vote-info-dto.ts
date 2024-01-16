@@ -35,11 +35,5 @@ export interface PollVoteInfoDTO {
      * @memberof PollVoteInfoDTO
      */
     'pollExpired'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof PollVoteInfoDTO
-     */
-    'dateExpired'?: string;
 }
 

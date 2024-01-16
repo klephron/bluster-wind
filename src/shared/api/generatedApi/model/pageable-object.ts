@@ -37,16 +37,10 @@ export interface PageableObject {
     'sort'?: SortObject;
     /**
      * 
-     * @type {number}
+     * @type {boolean}
      * @memberof PageableObject
      */
-    'pageSize'?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof PageableObject
-     */
-    'pageNumber'?: number;
+    'paged'?: boolean;
     /**
      * 
      * @type {boolean}
@@ -55,9 +49,15 @@ export interface PageableObject {
     'unpaged'?: boolean;
     /**
      * 
-     * @type {boolean}
+     * @type {number}
      * @memberof PageableObject
      */
-    'paged'?: boolean;
+    'pageNumber'?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof PageableObject
+     */
+    'pageSize'?: number;
 }
 

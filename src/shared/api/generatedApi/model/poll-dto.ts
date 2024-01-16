@@ -15,10 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PollOptionDTO } from './poll-option-dto';
+import { PollPageDTO } from './poll-page-dto';
 // May contain unused imports in some cases
 // @ts-ignore
 import { PollVoteInfoDTO } from './poll-vote-info-dto';
+// May contain unused imports in some cases
+// @ts-ignore
+import { SummaryDTO } from './summary-dto';
 
 /**
  * 
@@ -34,10 +37,10 @@ export interface PollDTO {
     'id'?: number;
     /**
      * 
-     * @type {Set<PollOptionDTO>}
+     * @type {Array<PollPageDTO>}
      * @memberof PollDTO
      */
-    'pollOption'?: Set<PollOptionDTO>;
+    'pollPages'?: Array<PollPageDTO>;
     /**
      * 
      * @type {PollVoteInfoDTO}
@@ -49,18 +52,12 @@ export interface PollDTO {
      * @type {string}
      * @memberof PollDTO
      */
-    'design'?: PollDTODesignEnum;
+    'dateExpired'?: string;
+    /**
+     * 
+     * @type {SummaryDTO}
+     * @memberof PollDTO
+     */
+    'summary'?: SummaryDTO;
 }
-
-export const PollDTODesignEnum = {
-    Black: 'BLACK',
-    Green: 'GREEN',
-    Yellow: 'YELLOW',
-    Pink: 'PINK',
-    Blue: 'BLUE',
-    Red: 'RED'
-} as const;
-
-export type PollDTODesignEnum = typeof PollDTODesignEnum[keyof typeof PollDTODesignEnum];
-
 
