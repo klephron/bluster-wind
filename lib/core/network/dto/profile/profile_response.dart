@@ -1,9 +1,9 @@
-
 class ProfileResponse {
+  int? id;
   String? username;
   String? email;
   String? phone;
-  String? birthDate;
+  double? birthDate;
   String? sex;
   String? location;
   int? followers;
@@ -13,7 +13,8 @@ class ProfileResponse {
   bool? isFollowed;
 
   ProfileResponse(
-      {this.username,
+      {this.id,
+      this.username,
       this.email,
       this.phone,
       this.birthDate,
@@ -26,6 +27,7 @@ class ProfileResponse {
       this.isFollowed});
 
   ProfileResponse.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
     username = json['username'];
     email = json['email'];
     phone = json['phone'];

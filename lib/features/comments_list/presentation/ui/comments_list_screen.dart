@@ -8,6 +8,7 @@ import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
@@ -49,8 +50,9 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
           children: [
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () => viewModel.refresh(discussionId),
+                onRefresh: () async => viewModel.refresh(discussionId),
                 child: ScrollPaginationWidget2<CommentCardModel>(
+                    scrollController: ScrollController(),
                     onLastPage: () {},
                     fetchData: () => viewModel.getComments(discussionId),
                     increasePage: () {
@@ -58,6 +60,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                     },
                     totalElements: viewModel.commentsModel.totalElements ?? 0,
                     content: viewModel.commentsCardModel,
+                    isMainScroll: true,
                     itemBuilder: (data) {
                       return Container(
                           padding: const EdgeInsets.only(

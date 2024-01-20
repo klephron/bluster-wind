@@ -84,7 +84,7 @@ class _FeedScreenState extends State<FeedScreen> {
                     name: data["name"] ?? "name",
                     title: data["title"] ?? "title",
                     text: data["text"] ?? "text",
-                    createdDate: data["createdDate"].toString(),
+                    createdDate: DateTime.now(), // TODO исправить
                     commentsAmount: data["id"] ?? 1, // Временно для тестов
                     viewsAmount: data["watchAmount"] ?? 0,
                     votesAmount: data["countLikes"] ?? 0,
