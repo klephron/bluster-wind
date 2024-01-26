@@ -16,7 +16,6 @@ class CommentsListViewModel extends ChangeNotifier {
   List<CommentCardModel> commentsCardModel = [];
 
   Future<void> refresh(int discussionId) async {
-    debugPrint("refresh");
     commentsModel.content.clear();
     page = 0;
     getComments(discussionId);
@@ -24,7 +23,6 @@ class CommentsListViewModel extends ChangeNotifier {
   }
 
   Future<void> getComments(int discussionId) async {
-    debugPrint("getComments");
     final response = await commentsListInteractorImpl.getComments(discussionId, page, countOnPage);
     response.when(left: (left) {
       debugPrint("Error while getting comments.");

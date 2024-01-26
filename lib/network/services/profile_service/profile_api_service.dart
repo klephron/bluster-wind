@@ -4,15 +4,22 @@ import 'package:chopper/chopper.dart';
 
 part 'profile_api_service.chopper.dart';
 
-@ChopperApi(baseUrl: "/api/v1/user")
+@ChopperApi(baseUrl: "/api/v1")
 abstract class ProfileApiService extends ChopperService{
 
-  @Get()
+  @Get(path: "/user/profile")
   Future<Response> getProfile();
 
-  @Get(path: "/{userId}")
+  @Get(path: "/user/{userId}")
   Future<Response> getProfileById(
       @Path("userId") int userId
+      );
+
+  @Get(path: "/discussion/user/{userId}")
+  Future<Response> getDiscussions(
+      @Path("userId") int userId,
+      @Query("page") int page,
+      @Query("size") int size,
       );
 
   static ProfileApiService create() {

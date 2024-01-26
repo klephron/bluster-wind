@@ -4,6 +4,8 @@ import 'package:bluster_mobile/network/services/follow_service/follow_api_servic
 import 'package:bluster_mobile/network/services/profile_service/profile_api_service.dart';
 import 'package:bluster_mobile/network/utils/either.dart';
 import 'package:bluster_mobile/network/utils/repository_request.dart';
+import 'package:bluster_mobile/data/mappers/profile_mapper.dart';
+import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
 import 'package:bluster_mobile/features/profile/domain/repository/profile_repository.dart';
 import 'package:flutter/material.dart';
 
@@ -66,6 +68,22 @@ class ProfileRepositoryImpl extends RepositoryRequest
         },
         right: (right) {
           return Either.right(true);
+        }
+    );
+  }
+
+  @override
+  Future<Either<DataError, DiscussionListEntity>> getDiscussions(int userId, int page, int size) async{
+    final response = await request(profileApi.getDiscussions(userId, page, size));
+
+    return response.when(
+        left: (left) {
+          debugPrint("left $left");
+          return Either.left(left);
+        },
+        right: (right) {
+          debugPrint("right $right");
+          return Either.right(DiscussionsListResponse.fromJson(right).toEntity());
         }
     );
   }

@@ -1,10 +1,11 @@
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 
 class ProfileModel {
+  int? id;
   String? username;
   String? email;
   String? phone;
-  String? birthDate;
+  DateTime? birthDate;
   String? sex;
   String? location;
   int? followers;
@@ -14,10 +15,11 @@ class ProfileModel {
   bool? isFollowed;
 
   ProfileModel(
-      {this.username = "",
+      {this.id = 0,
+        this.username = "",
         this.email = "",
         this.phone = "",
-        this.birthDate = "",
+        this.birthDate,
         this.sex = "",
         this.location = "",
         this.followers = 0,
@@ -28,10 +30,11 @@ class ProfileModel {
       });
 
   void updateProfile(ProfileResponse response) {
+    id = response.id ?? id;
     username = response.username ?? username;
     email = response.email ?? email;
     phone = response.phone ?? phone;
-    birthDate = response.birthDate ?? birthDate;
+    birthDate = DateTime.fromMillisecondsSinceEpoch((response.birthDate! * 1000 ).round());
     sex = response.sex ?? sex;
     location = response.location ?? location;
     followers = response.followers ?? followers;

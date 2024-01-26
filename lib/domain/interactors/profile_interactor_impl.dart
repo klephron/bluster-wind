@@ -4,6 +4,7 @@ import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/utils/either.dart';
 import 'package:bluster_mobile/data/repository/profile_repository_impl.dart';
+import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
 import 'package:bluster_mobile/features/profile/domain/interactor/profile_interactor.dart';
 
 class ProfileInteractorImpl implements ProfileInteractor{
@@ -25,6 +26,11 @@ class ProfileInteractorImpl implements ProfileInteractor{
   @override
   Future<Either<DataError, bool>> unfollowUser(int followId) async{
     return await profileRepositoryImpl.unfollowUser(followId);
+  }
+
+  @override
+  Future<Either<DataError, DiscussionListEntity>> getDiscussions(int userId, int page, int size) async{
+    return await profileRepositoryImpl.getDiscussions(userId, page, size);
   }
 
   @override
