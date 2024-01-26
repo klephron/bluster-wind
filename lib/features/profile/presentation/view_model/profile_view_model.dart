@@ -1,6 +1,7 @@
 import 'dart:developer';
 
-import 'package:bluster_mobile/core/network/dto/profile/profile_response.dart';
+import 'package:bluster_mobile/core/ui/post_card/ReactionEnum.dart';
+import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
 import 'package:bluster_mobile/features/profile/presentation/model/profile_model.dart';
 import 'package:bluster_mobile/utils/age_plural.dart';
@@ -43,14 +44,38 @@ class ProfileViewModel extends ChangeNotifier {
     );
   }
 
-  Future<void> unfollowUser(int followId) async {
-    final response = await profileInteractorImpl.unfollowUser(followId);
+  Future<void> unfollowUser(int unfollowId) async {
+    final response = await profileInteractorImpl.unfollowUser(unfollowId);
     response.when(
         left: (left) {
           debugPrint(left.toString());
         },
         right: (right){
           debugPrint("Successfully unfollowed");
+        }
+    );
+  }
+
+  Future<void> reactDiscussion(int discussionId, ReactionEnum reaction) async {
+    final response = await profileInteractorImpl.reactDiscussion(discussionId, reaction.name);
+    response.when(
+        left: (left) {
+          debugPrint(left.toString());
+        },
+        right: (right){
+          debugPrint("Successfully reacted");
+        }
+    );
+  }
+
+  Future<void> reportDiscussion(int discussionId) async {
+    final response = await profileInteractorImpl.reportDiscussion(discussionId);
+    response.when(
+        left: (left) {
+          debugPrint(left.toString());
+        },
+        right: (right){
+          debugPrint("Successfully reported");
         }
     );
   }

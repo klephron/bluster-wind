@@ -1,4 +1,4 @@
-import 'package:bluster_mobile/core/network/dto/profile/profile_response.dart';
+import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 
 class ProfileModel {
   String? username;

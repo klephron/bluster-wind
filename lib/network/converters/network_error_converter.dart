@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
-import 'package:bluster_mobile/core/network/errors/network_error.dart';
-import 'package:bluster_mobile/core/network/response/network_response.dart';
+
+import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/errors/network_error.dart';
+import 'package:bluster_mobile/network/response/network_response.dart';
 import 'package:chopper/chopper.dart';
 class NetworkErrorConverter implements ErrorConverter {
   final _jsonConverter = JsonConverter();

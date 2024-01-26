@@ -1,7 +1,7 @@
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
-import 'package:bluster_mobile/core/network/services/auth_service/auth_api_service.dart';
-import 'package:bluster_mobile/core/network/utils/either.dart';
-import 'package:bluster_mobile/core/network/utils/repository_request.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/services/auth_service/auth_api_service.dart';
+import 'package:bluster_mobile/network/utils/either.dart';
+import 'package:bluster_mobile/network/utils/repository_request.dart';
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/features/authorization/domain/entity/auth_entity.dart';
 import 'package:bluster_mobile/features/authorization/domain/repository/auth_repository.dart';

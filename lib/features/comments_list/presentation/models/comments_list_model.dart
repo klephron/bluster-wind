@@ -1,4 +1,4 @@
-import 'package:bluster_mobile/core/network/dto/comments_list/comments_list_response.dart';
+import 'package:bluster_mobile/network/dto/comments_list/comments_list_response.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 
 class CommentsListModel {

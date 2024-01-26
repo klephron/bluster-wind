@@ -1,8 +1,8 @@
 import 'dart:developer';
 import 'dart:io';
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
-import 'package:bluster_mobile/core/network/errors/network_error.dart';
-import 'package:bluster_mobile/core/network/utils/either.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/errors/network_error.dart';
+import 'package:bluster_mobile/network/utils/either.dart';
 import 'package:chopper/chopper.dart';
 
 class RepositoryRequest {

@@ -1,0 +1,5 @@
+
+enum ReactionEnum {
+  UPVOTE,
+  DOWNVOTE
+}

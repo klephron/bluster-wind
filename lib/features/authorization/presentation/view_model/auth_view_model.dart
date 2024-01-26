@@ -1,5 +1,5 @@
 
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/domain/interactors/auth_interactor_impl.dart';
 import 'package:bluster_mobile/features/authorization/domain/entity/auth_entity.dart';
 import 'package:flutter/cupertino.dart';

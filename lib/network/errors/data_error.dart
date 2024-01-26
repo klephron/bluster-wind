@@ -1,5 +1,6 @@
-import 'package:bluster_mobile/core/network/errors/network_error.dart';
-import 'package:bluster_mobile/core/network/response/network_response.dart';
+
+import 'package:bluster_mobile/network/errors/network_error.dart';
+import 'package:bluster_mobile/network/response/network_response.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'data_error.freezed.dart';

@@ -137,7 +137,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           children: <Widget>[
                             InkWell(
                               onTap: () {
-                                //TODO
+                                //TODO фильтр
                               },
                               child: Row(
                                 children: <Widget>[
@@ -151,7 +151,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             const SizedBox(width: 42),
                             InkWell(
                               onTap: () {
-                                //todo
+                                //TODO фильтр
                               },
                               child: Row(
                                 children: <Widget>[

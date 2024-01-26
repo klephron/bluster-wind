@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:bluster_mobile/core/network/response/network_response.dart';
+import 'package:bluster_mobile/network/response/network_response.dart';
 import 'package:chopper/chopper.dart';
 
 typedef JsonFactory<T> = T Function(Map<String, dynamic> json);
