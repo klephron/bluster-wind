@@ -80,7 +80,7 @@ class _FeedScreenState extends State<FeedScreen> {
                   top: Dimen.paddingVertical6),
               child: PostCardWidget(
                 data: PostCardModel(
-                    id: data["discussionId"] ?? 1,
+                    discussionId: data["discussionId"] ?? 1,
                     name: data["name"] ?? "name",
                     title: data["title"] ?? "title",
                     text: data["text"] ?? "text",
@@ -93,6 +93,9 @@ class _FeedScreenState extends State<FeedScreen> {
                 ), onCommentsPressed: (discussionId){
                   Navigator.pushNamed(context, NavRoute.comments.name, arguments: {'discussionId': discussionId});
               },
+                onReactPressed: () {},
+                onReportPressed: () {},
+                onFollowPressed: () {},
               ),
             );
           },

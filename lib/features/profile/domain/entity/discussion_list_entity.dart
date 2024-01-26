@@ -20,7 +20,7 @@ class DiscussionListEntity {
   List<PostCardModel> convertToPostCardList() {
     return content.map((contentItem) {
           return PostCardModel(
-            id: contentItem.discussionId ?? 0,
+            discussionId: contentItem.discussionId ?? 0,
             name: contentItem.createdBy ?? 'Unknown',
             title: contentItem.title ?? 'Unknown',
             text: contentItem.text ?? 'Unknown',

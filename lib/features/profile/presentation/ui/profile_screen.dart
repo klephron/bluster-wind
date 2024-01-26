@@ -193,6 +193,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         'discussionId': discussionId
                                       });
                                 },
+                                onReactPressed: (discussionId, reaction) {
+                                  viewModel.reactDiscussion(discussionId, reaction);
+                                },
+                                onReportPressed: (discussionId) {
+                                  // TODO запрос доделать
+                                  viewModel.reportDiscussion(discussionId);
+                                },
+                                onFollowPressed: (userId) {
+                                  if(widget.arguments.accountType == AccountType.other){
+                                    viewModel.followUser(userId);
+                                  }
+                                },
                               ));
                         }),
                     const SizedBox(height: 10.0)

@@ -1,7 +1,7 @@
 import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
 
 class PostCardModel {
-  final int id;
+  final int discussionId;
   final String name;
   final String title;
   final String text;
@@ -13,7 +13,7 @@ class PostCardModel {
   final DiscussionDesignColorEnum color;
 
   PostCardModel({
-    required this.id,
+    required this.discussionId,
     required this.name,
     required this.title,
     required this.text,

@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
+import 'package:bluster_mobile/core/ui/post_card/ReactionEnum.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -10,9 +11,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 class PostCardWidget extends StatelessWidget {
   final PostCardModel data;
   final Function onCommentsPressed;
+  final Function onReactPressed;
+  final Function onReportPressed;
+  final Function onFollowPressed;
 
   const PostCardWidget(
-      {super.key, required this.data, required this.onCommentsPressed});
+      {super.key,
+      required this.data,
+      required this.onCommentsPressed,
+      required this.onReactPressed,
+      required this.onReportPressed,
+      required this.onFollowPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +50,8 @@ class PostCardWidget extends StatelessWidget {
                         .bodySmall
                         ?.copyWith(color: AppColors.black)),
                 const SizedBox(width: 7.0),
-                Text(data.createdDate.toString(), style: getTheme().textTheme.bodySmall),
+                Text(data.createdDate.toString(),
+                    style: getTheme().textTheme.bodySmall),
                 const Spacer(),
                 InkWell(
                   customBorder: const CircleBorder(),
@@ -54,16 +64,14 @@ class PostCardWidget extends StatelessWidget {
                           debugPrint("block");
                         },
                         onReport: () {
-                          // Todo
-                          debugPrint("report");
+                          onReportPressed( data.discussionId );
                         },
                         onHidePost: () {
                           // Todo
                           debugPrint("hide");
                         },
                         onSubscribe: () {
-                          // Todo
-                          debugPrint("sub");
+                          onFollowPressed(/*data.userId*/ 3); // TODO !!! пришлет сервер id пользователя
                         },
                       ),
                     );
@@ -102,7 +110,7 @@ class PostCardWidget extends StatelessWidget {
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
-                        //Todo
+                        onReactPressed(data.discussionId, ReactionEnum.UPVOTE);
                       },
                     ),
                     const SizedBox(width: 9),
@@ -124,7 +132,7 @@ class PostCardWidget extends StatelessWidget {
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
-                        //Todo
+                        onReactPressed(data.discussionId, ReactionEnum.DOWNVOTE);
                       },
                     ),
                   ],
@@ -134,7 +142,7 @@ class PostCardWidget extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: () {
-                        onCommentsPressed(data.id);
+                        onCommentsPressed(data.discussionId);
                       },
                       child: Container(
                         padding: const EdgeInsets.all(2.0),

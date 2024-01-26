@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:bluster_mobile/core/ui/post_card/ReactionEnum.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
