@@ -1,5 +1,6 @@
 import { useProfileInfoStore } from "@entities/profile";
 import { ProfileCard } from "@entities/profileCard";
+import { UserDiscussions } from "@widgets/UserDiscussions/UserDiscussions";
 import { AnotherUserDTO, UserDTO, UserDTOSexEnum } from "@shared/api/generatedApi";
 import TagGroup from "@shared/ui/components/TagGroup/TagGroup";
 import { observer } from "mobx-react-lite";
@@ -42,6 +43,7 @@ export const Profile = observer(() => {
       />
       <AboutMe about={tmpText} />
       <TagGroup labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
+      <UserDiscussions username={username} />
     </div>
   );
 });

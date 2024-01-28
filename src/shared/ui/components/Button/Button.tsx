@@ -2,10 +2,10 @@ import React from "react";
 import classNames from "classnames";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  theme: "primary" | "secondary";
+  theme?: "primary" | "secondary";
 }
 
-const Button = ({ theme, children, className, ...props }: ButtonProps) => {
+const Button = ({ theme = "primary", children, className, ...props }: ButtonProps) => {
   const themeClasses = {
     primary: "bg-elements text-base2",
     secondary: "bg-stroke text-base1",
