@@ -1,15 +1,15 @@
 import { Support, SupportsMale, SupportsFemale } from "@shared/ui/icons/index.ts";
 import { ReactElement } from "react";
-import { UserDTO } from "@shared/api/generatedApi";
+import { UserDTO, UserDTOSexEnum } from "@shared/api/generatedApi";
 
 interface SubscriberCounterProps extends UserDTO {
   self: boolean;
 }
 
 const SubscriberCounter = ({ self, followings, followers, sex }: SubscriberCounterProps) => {
-  const followingsIcons: Record<string, ReactElement> = {
-    male: <SupportsMale />,
-    female: <SupportsFemale />,
+  const followingsIcons: Record<UserDTOSexEnum, ReactElement> = {
+    [UserDTOSexEnum.Male]: <SupportsMale />,
+    [UserDTOSexEnum.Female]: <SupportsFemale />,
   };
 
   const vLine = "h-4/5 w-px bg-additional rounded-full self-center justify-self-center";

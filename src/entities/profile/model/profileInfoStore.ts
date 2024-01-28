@@ -50,4 +50,12 @@ export class ProfileInfoStore {
     // TODO сделать обработку ошибок
     return (await api.getAnotherProfileByUsername(username)).data;
   };
+
+  followUser = async (followId: number) => {
+    return (await api.followUser(followId)).data;
+  };
+
+  unfollowUser = async (followId: number) => {
+    return (await api.unfollowUser(followId)).data;
+  };
 }
