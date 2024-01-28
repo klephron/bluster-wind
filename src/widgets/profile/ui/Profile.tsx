@@ -5,6 +5,7 @@ import TagGroup from "@shared/ui/components/TagGroup/TagGroup";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { AboutMe } from "@entities/aboutMe";
 
 export const Profile = observer(() => {
   const { username } = useParams();
@@ -28,6 +29,7 @@ export const Profile = observer(() => {
     return null;
   }
   const { sex, location, birthDate } = profile;
+  const tmpText = "У меня завтра свидание, так что этот опрос может решить мое будущее, помогите ╥﹏╥";
   return (
     <div className="w-full flex flex-col items-center gap-4">
       <ProfileCard
@@ -38,6 +40,7 @@ export const Profile = observer(() => {
         birthDate={birthDate}
         self={user.username === username}
       />
+      <AboutMe about={tmpText} />
       <TagGroup labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
     </div>
   );
