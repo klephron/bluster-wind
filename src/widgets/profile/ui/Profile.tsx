@@ -1,5 +1,6 @@
 import { useProfileInfoStore } from "@entities/profile";
 import { ProfileCard } from "@entities/profileCard";
+import SubscriberCounter from "@entities/SubscriberCounter/SubscriberCounter.tsx";
 import { UserDiscussions } from "@widgets/UserDiscussions/UserDiscussions";
 import { AnotherUserDTO, UserDTO, UserDTOSexEnum } from "@shared/api/generatedApi";
 import TagGroup from "@shared/ui/components/TagGroup/TagGroup";
@@ -29,7 +30,7 @@ export const Profile = observer(() => {
   if (!user) {
     return null;
   }
-  const { sex, location, birthDate } = profile;
+  const { sex, location, birthDate, followings, followers } = profile;
   const tmpText = "У меня завтра свидание, так что этот опрос может решить мое будущее, помогите ╥﹏╥";
   return (
     <div className="w-full flex flex-col items-center gap-4">
@@ -42,6 +43,12 @@ export const Profile = observer(() => {
         self={user.username === username}
       />
       <AboutMe about={tmpText} />
+      <SubscriberCounter
+        self={user.username === username}
+        followings={followings}
+        followers={followers}
+        sex={sex as UserDTOSexEnum}
+      />
       <TagGroup labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
       <UserDiscussions username={username} />
     </div>

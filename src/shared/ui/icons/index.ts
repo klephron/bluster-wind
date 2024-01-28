@@ -17,7 +17,8 @@ import Image from "./svg/Image.svg?react";
 import Link from "./svg/Link.svg?react";
 import Search from "./svg/Search.svg?react";
 import Support from "./svg/Support.svg?react";
-import Supports from "./svg/Supports.svg?react";
+import SupportsFemale from "./svg/SupportsFemale.svg?react";
+import SupportsMale from "./svg/SupportsMale.svg?react";
 import Trash from "./svg/Trash.svg?react";
 import Video from "./svg/Video.svg?react";
 import Views from "./svg/Views.svg?react";
@@ -42,7 +43,8 @@ export {
   Link,
   Search,
   Support,
-  Supports,
+  SupportsMale,
+  SupportsFemale,
   Trash,
   Video,
   Views,
