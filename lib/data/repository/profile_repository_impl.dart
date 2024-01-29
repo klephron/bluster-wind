@@ -1,4 +1,4 @@
-import 'package:bluster_mobile/core/network/dto/profile/discussions_list_response.dart';
+import 'package:bluster_mobile/network/dto/profile/discussions_list_response.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/services/follow_service/follow_api_service.dart';

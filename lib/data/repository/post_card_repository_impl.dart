@@ -1,4 +1,6 @@
 
+import 'package:bluster_mobile/data/mappers/report_mapper.dart';
+import 'package:bluster_mobile/domain/entity/report/report_discussion_entity.dart';
 import 'package:bluster_mobile/domain/repository/post_card_repository.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/services/follow_service/follow_api_service.dart';
@@ -55,8 +57,8 @@ class PostCardRepositoryImpl extends RepositoryRequest implements PostCardReposi
   }
 
   @override
-  Future<Either<DataError, bool>> reportDiscussion(int discussionId) async{
-    final response = await request(reportApi.reportDiscussion(discussionId));
+  Future<Either<DataError, bool>> reportDiscussion(int discussionId, ReportDiscussionEntity entity) async{
+    final response = await request(reportApi.reportDiscussion(discussionId, entity.toRequest().toJson()));
 
     return response.when(
         left: (left) {

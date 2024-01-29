@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:bluster_mobile/core/ui/post_card/ReactionEnum.dart';
+import 'package:bluster_mobile/domain/entity/report/report_discussion_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
@@ -112,8 +113,8 @@ class ProfileViewModel extends ChangeNotifier {
     );
   }
 
-  Future<void> reportDiscussion(int discussionId) async {
-    final response = await profileInteractorImpl.reportDiscussion(discussionId);
+  Future<void> reportDiscussion(int discussionId, ReportDiscussionEntity entity) async {
+    final response = await profileInteractorImpl.reportDiscussion(discussionId, entity);
     response.when(
         left: (left) {
           debugPrint(left.toString());

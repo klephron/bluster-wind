@@ -2,6 +2,7 @@ import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/core/ui/post_card/ReactionEnum.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
+import 'package:bluster_mobile/domain/entity/report/report_discussion_entity.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -64,14 +65,25 @@ class PostCardWidget extends StatelessWidget {
                           debugPrint("block");
                         },
                         onReport: () {
-                          onReportPressed( data.discussionId );
+                          onReportPressed(
+                              data.discussionId,
+                              ReportDiscussionEntity(
+                                userId: /*data.userId*/ 3, // TODO !!! пришлет сервер id пользователя
+                                reportCause: "SPAM",
+                                discussionId: data.discussionId,
+                                description: "SPAM",
+                                date: DateTime.now()
+                                    .millisecondsSinceEpoch
+                                    .toDouble(),
+                              )); //TODO исправить ввод description репорта
                         },
                         onHidePost: () {
                           // Todo
                           debugPrint("hide");
                         },
                         onSubscribe: () {
-                          onFollowPressed(/*data.userId*/ 3); // TODO !!! пришлет сервер id пользователя
+                          onFollowPressed(/*data.userId*/
+                              3); // TODO !!! пришлет сервер id пользователя
                         },
                       ),
                     );
@@ -132,7 +144,8 @@ class PostCardWidget extends StatelessWidget {
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
-                        onReactPressed(data.discussionId, ReactionEnum.DOWNVOTE);
+                        onReactPressed(
+                            data.discussionId, ReactionEnum.DOWNVOTE);
                       },
                     ),
                   ],

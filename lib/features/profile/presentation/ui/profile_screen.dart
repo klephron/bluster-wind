@@ -3,6 +3,7 @@ import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
 import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
+import 'package:bluster_mobile/domain/entity/report/report_discussion_entity.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
@@ -196,13 +197,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 onReactPressed: (discussionId, reaction) {
                                   viewModel.reactDiscussion(discussionId, reaction);
                                 },
-                                onReportPressed: (discussionId) {
-                                  // TODO запрос доделать
-                                  viewModel.reportDiscussion(discussionId);
+                                onReportPressed: (int discussionId, ReportDiscussionEntity entity) {
+                                  viewModel.reportDiscussion(discussionId, entity);
+                                  Navigator.of(context).pop();
                                 },
                                 onFollowPressed: (userId) {
                                   if(widget.arguments.accountType == AccountType.other){
                                     viewModel.followUser(userId);
+                                    Navigator.of(context).pop();
+                                  }
+                                  else {
+                                    Navigator.of(context).pop();
+                                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                                      content: Text(ProfileStrings.cantFollowYourself),
+                                    ));
                                   }
                                 },
                               ));
