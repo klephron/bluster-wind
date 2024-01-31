@@ -34,14 +34,13 @@ class MainApp extends StatelessWidget {
       ),
       initialRoute: initialRoute,
       onGenerateRoute: (RouteSettings settings) {
-        var routes = <String, WidgetBuilder>{
-          NavRoute.profile.name: (ctx) => ChangeNotifierProvider(
-                create: (_) => ProfileViewModel(),
-                child: ProfileScreen(arguments: settings.arguments as ProfileArgs),
-              ),
-        };
-        WidgetBuilder? builder = routes[settings.name];
-        return MaterialPageRoute(builder: (ctx) => builder!(ctx));
+        if (settings.name == NavRoute.profile.name) {
+          return MaterialPageRoute(
+              builder: (_) => ChangeNotifierProvider(
+                  create: (_) => ProfileViewModel(),
+                  child: ProfileScreen(arguments: settings.arguments as ProfileArgs)));
+        }
+        return null;
       },
       routes: {
         NavRoute.auth.name: (context) => ChangeNotifierProvider(

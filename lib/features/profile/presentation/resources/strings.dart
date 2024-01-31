@@ -13,6 +13,4 @@ class ProfileStrings{
 
   static String byDate = "по дате";
   static String byPopularity = "по популярности";
-
-  static String cantFollowYourself = "Вы не можете подписаться на себя";
 }

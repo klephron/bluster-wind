@@ -9,14 +9,14 @@ class BottomPostSettings extends StatelessWidget {
   final VoidCallback? onReport;
   final VoidCallback? onBlockUser;
   final VoidCallback? onHidePost;
-  final VoidCallback? onSubscribe;
+  final VoidCallback? onFollow;
 
   const BottomPostSettings(
       {Key? key,
       this.onReport,
       this.onBlockUser,
       this.onHidePost,
-      this.onSubscribe})
+      this.onFollow})
       : super(key: key);
 
   @override
@@ -77,7 +77,7 @@ class BottomPostSettings extends StatelessWidget {
               buildMenuItem(
                   icon: "assets/subscribe_icon.svg",
                   text: CoreStrings.subscribe,
-                  onTap: onSubscribe),
+                  onTap: onFollow),
               const SizedBox(height: 18.0)
             ],
           ),

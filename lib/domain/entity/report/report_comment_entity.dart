@@ -1,3 +1,4 @@
+// TODO перенести в нормальное место по архиетктуре
 class ReportCommentEntity {
   int? userId;
   String? reportCause;

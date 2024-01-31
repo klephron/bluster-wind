@@ -1,4 +1,4 @@
-import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 
 class PostCardModel {
   final int discussionId;

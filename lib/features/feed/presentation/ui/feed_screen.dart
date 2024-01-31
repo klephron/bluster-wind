@@ -1,10 +1,11 @@
 
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget.dart';
+import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
-import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -78,7 +79,9 @@ class _FeedScreenState extends State<FeedScreen> {
                   left: Dimen.paddingHorizontal12,
                   right: Dimen.paddingHorizontal13,
                   top: Dimen.paddingVertical6),
-              child: PostCardWidget(
+              child: ChangeNotifierProvider(
+            create: (_) => PostCardViewModel(),
+            child: PostCardWidget(
                 data: PostCardModel(
                     discussionId: data["discussionId"] ?? 1,
                     name: data["name"] ?? "name",
@@ -92,12 +95,9 @@ class _FeedScreenState extends State<FeedScreen> {
                     color: getEnumColorFromString(data["discussionDesign"])
                 ), onCommentsPressed: (discussionId){
                   Navigator.pushNamed(context, NavRoute.comments.name, arguments: {'discussionId': discussionId});
-              },
-                onReactPressed: () {},
-                onReportPressed: () {},
-                onFollowPressed: () {},
+              }, isMinePost: true, // TODO исправить (или убрать?)
               ),
-            );
+            ));
           },
         ),
       ),

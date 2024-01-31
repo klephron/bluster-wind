@@ -1,5 +1,5 @@
-import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
 
 class DiscussionListEntity {
   int? totalElements;

@@ -1,31 +1,38 @@
+import 'package:bluster_mobile/common/post_card/presentation/resources/PostCardStrings.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/reaction_enum.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
-import 'package:bluster_mobile/core/ui/post_card/ReactionEnum.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
-import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
-import 'package:bluster_mobile/domain/entity/report/report_discussion_entity.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
+import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 class PostCardWidget extends StatelessWidget {
   final PostCardModel data;
   final Function onCommentsPressed;
-  final Function onReactPressed;
+  final bool isMinePost;
+  /*final Function onReactPressed;
   final Function onReportPressed;
-  final Function onFollowPressed;
+  final Function onFollowPressed;*/
 
   const PostCardWidget(
       {super.key,
       required this.data,
       required this.onCommentsPressed,
-      required this.onReactPressed,
+        required this.isMinePost
+      /*required this.onReactPressed,
       required this.onReportPressed,
-      required this.onFollowPressed});
+      required this.onFollowPressed*/});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<PostCardViewModel>(context);
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -65,7 +72,7 @@ class PostCardWidget extends StatelessWidget {
                           debugPrint("block");
                         },
                         onReport: () {
-                          onReportPressed(
+                          viewModel.reportDiscussion(
                               data.discussionId,
                               ReportDiscussionEntity(
                                 userId: /*data.userId*/ 3, // TODO !!! пришлет сервер id пользователя
@@ -76,14 +83,24 @@ class PostCardWidget extends StatelessWidget {
                                     .millisecondsSinceEpoch
                                     .toDouble(),
                               )); //TODO исправить ввод description репорта
+                          Navigator.of(context).pop();
                         },
                         onHidePost: () {
                           // Todo
                           debugPrint("hide");
                         },
-                        onSubscribe: () {
-                          onFollowPressed(/*data.userId*/
-                              3); // TODO !!! пришлет сервер id пользователя
+                        onFollow: () {
+                          if(isMinePost) {
+                            Navigator.of(context).pop();
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(
+                              content: Text(
+                                  PostCardStrings.cantFollowYourself),
+                            ));
+                          } else {
+                            viewModel.followUser(/*data.userId*/
+                                3); // TODO !!! пришлет сервер id пользователя
+                          }
                         },
                       ),
                     );
@@ -122,12 +139,12 @@ class PostCardWidget extends StatelessWidget {
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
-                        onReactPressed(data.discussionId, ReactionEnum.UPVOTE);
+                        viewModel.reactDiscussion(data.discussionId, ReactionEnum.UPVOTE);
                       },
                     ),
                     const SizedBox(width: 9),
                     Text(
-                      data.votesAmount.toString(),
+                      viewModel.likesCount.toString(),
                       style: getTheme()
                           .textTheme
                           .bodySmall
@@ -144,7 +161,7 @@ class PostCardWidget extends StatelessWidget {
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
-                        onReactPressed(
+                        viewModel.reactDiscussion(
                             data.discussionId, ReactionEnum.DOWNVOTE);
                       },
                     ),
