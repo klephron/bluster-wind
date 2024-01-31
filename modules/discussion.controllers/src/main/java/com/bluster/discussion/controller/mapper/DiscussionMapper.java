@@ -17,6 +17,7 @@ public class DiscussionMapper extends ModelMapper {
                 skip(destination.getPollInside());
                 skip(destination.getCountOfComments());
                 map().setCreatedBy(source.getUser().getUsername());
+                map().setUserId(source.getUser().getId());
             }
         });
 
@@ -26,6 +27,7 @@ public class DiscussionMapper extends ModelMapper {
                 skip(destination.getPollInside());
                 skip(destination.getCountOfComments());
                 map().setCreatedBy(source.getUser().getUsername());
+                map().setUserId(source.getUser().getId());
             }
         });
     }

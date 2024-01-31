@@ -23,9 +23,9 @@ import static com.bluster.discussion.controller.model.DiscussionFeedDTO.*;
 @NoArgsConstructor
 @JsonTypeName("DiscussionFeed")
 @JsonPropertyOrder({
-    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATED_BY_PROPERTY, CREATE_DATE_PROPERTY, DESIGN_PROPERTY,
-    IS_POLL_INSIDE_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COUNT_OF_COMMENTS_PROPERTY, COMMENTS_PROPERTY,
-    WATCH_COUNT_PROPERTY
+    ID_PROPERTY, TITLE_PROPERTY, TEXT_PROPERTY, CREATED_BY_PROPERTY, USER_ID_PROPERTY, CREATE_DATE_PROPERTY,
+    DESIGN_PROPERTY, IS_POLL_INSIDE_PROPERTY, TAGS_PROPERTY, COUNT_LIKES_PROPERTY, COUNT_OF_COMMENTS_PROPERTY,
+    COMMENTS_PROPERTY, WATCH_COUNT_PROPERTY
 })
 public class DiscussionFeedDTO {
 
@@ -40,6 +40,9 @@ public class DiscussionFeedDTO {
 
     public static final String CREATED_BY_PROPERTY = "createdBy";
     private String createdBy;
+
+    public static final String USER_ID_PROPERTY = "userId";
+    private Long userId;
 
     public static final String CREATE_DATE_PROPERTY = "createdDate";
     private OffsetDateTime createdDate;
@@ -223,5 +226,18 @@ public class DiscussionFeedDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountOfComments(Long countOfComments) {
         this.countOfComments = countOfComments;
+    }
+
+    @JsonProperty(USER_ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "85")
+    public Long getUserId() {
+        return userId;
+    }
+
+    @JsonProperty(USER_ID_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

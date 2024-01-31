@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.time.OffsetDateTime;
@@ -118,6 +119,7 @@ public class CommentDTO {
 
     @JsonProperty(CREATED_DATE)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "1705325486.994758000")
     public OffsetDateTime getCreatedDate() {
         return createdDate;
     }
