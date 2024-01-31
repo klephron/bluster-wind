@@ -9,7 +9,7 @@ extension CreatePostEntityToRequest on CreatePostEntity {
       discussionText: discussionText,
       //pollTitle: pollTitle,
       pollOptions: pollOptions.map((option) => option.toRequest()).toList(),
-        discussionDesign: discussionDesign,
+      discussionDesign: discussionDesign,
       tags: tags.map((tag) => tag.toRequest()).toList(),
       expirationPollDate: expirationPollDate
     );
