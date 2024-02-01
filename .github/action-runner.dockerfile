@@ -25,8 +25,9 @@ RUN apt install --no-install-recommends -y docker-ce docker-ce-cli containerd.io
 # action-runner
 RUN useradd -m runner -g docker
 
-RUN cd /home/runner \
-    && curl -O -L https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz \
+WORKDIR /home/runner
+
+RUN curl -O -L https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz \
     && tar xzf ./actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz
 
 RUN chown -R runner ~runner && /home/runner/bin/installdependencies.sh

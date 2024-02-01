@@ -3,8 +3,6 @@
 REPO=$1
 ACCESS_TOKEN=$2
 
-cd /home/runner
-
 REG_TOKEN=$(curl -L \
   -X POST \
   -H "Accept: application/vnd.github+json" \
