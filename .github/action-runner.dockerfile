@@ -1,6 +1,6 @@
 FROM 'ubuntu:latest'
 
-ARG RUNNER_VERSION="2.312.0"
+ARG RUNNER_VERSION="2.311.0"
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt update -y && apt upgrade -y

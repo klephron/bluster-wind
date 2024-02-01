@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: action-runner.dockerfile
+      args:
+        RUNNER_VERSION: ${RUNNER_VERSION}
     environment:
       RUNNER_REPO: ${RUNNER_REPO}
       RUNNER_ACCESS_TOKEN: ${RUNNER_ACCESS_TOKEN}
