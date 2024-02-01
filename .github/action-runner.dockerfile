@@ -45,4 +45,4 @@ RUN apt install -y --no-install-recommends \
 COPY start-runner.sh start.sh .
 RUN chmod +x start-runner.sh start.sh
 
-CMD ["./start.sh"]
+ENTRYPOINT ["./start.sh"]
