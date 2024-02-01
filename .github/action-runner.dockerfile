@@ -21,6 +21,11 @@ RUN echo \
 RUN apt-get update
 
 RUN apt install --no-install-recommends -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin
+RUN \
+    echo "ulimits: $(ulimit -Sn):$(ulimit -Hn)"; \
+    sed -i 's/ulimit -Hn/# ulimit -Hn/g' /etc/init.d/docker; \
+    service docker start; \
+    rm -rf /var/cache/apt;
 
 # action-runner
 RUN useradd -m runner -g docker
