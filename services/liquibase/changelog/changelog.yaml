@@ -4,11 +4,11 @@ databaseChangeLog:
     - include:
           file: v0.0.1/create-discussion-schema.yaml
     - include:
-        file: v0.0.1/create-tag-schema.yaml
+          file: v0.0.1/create-tag-schema.yaml
     - include:
-        file: v0.0.1/create-poll-schema.yaml
+          file: v0.0.1/create-poll-schema.yaml
     - include:
-        file: v0.0.1/insert-tag.yaml
+          file: v0.0.1/insert-tag.yaml
     - include:
           file: v0.0.1/insert-account-type-templates.yaml
     - include:
@@ -20,6 +20,8 @@ databaseChangeLog:
     - include:
           file: v0.0.1/create-report-schema.yaml
     - include:
-        file: v0.0.1/create-summary-schema.yaml
-
-
+          file: v0.0.1/create-summary-schema.yaml
+    - include:
+          file: v0.0.1/add-unique-constraints-to-email-and-phone.yaml
+    - include:
+          file: v0.0.1/add-firstname-lastname-aboutme-columns.yaml

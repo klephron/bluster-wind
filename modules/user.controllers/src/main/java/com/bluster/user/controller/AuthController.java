@@ -2,19 +2,19 @@ package com.bluster.user.controller;
 
 import com.bluster.user.controller.api.AuthApi;
 import com.bluster.user.controller.mapper.UserMapper;
-import com.bluster.user.model.Sex;
+import com.bluster.user.controller.model.UserDTO;
 import com.bluster.user.model.UserData;
 import com.bluster.user.request.LoginRequest;
 import com.bluster.user.request.RegisterRequest;
 import com.bluster.user.response.LoginResponse;
 import com.bluster.user.service.AuthServiceImpl;
-import com.bluster.user.controller.model.UserDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.sql.Date;
 import java.util.HashSet;
 
 @RestController
@@ -30,12 +30,14 @@ public class AuthController implements AuthApi {
         var user = UserData.builder()
             .username(request.getUsername())
             .phone(request.getPhone())
-            .birthDate(Date.valueOf(request.getBirthDate()))
-            .sex(Sex.fromString(request.getSex()))
+            .birthDate(request.getBirthDate())
+            .sex(request.getSex())
             .password(request.getPassword())
             .location(request.getLocation())
             .followings(new HashSet<>())
             .followers(new HashSet<>())
+            .firstname(request.getFirstname())
+            .lastname(request.getLastname())
             .build();
 
         UserData registeredUser = authService.register(user);

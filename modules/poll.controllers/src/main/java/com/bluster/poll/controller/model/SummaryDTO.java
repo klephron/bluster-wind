@@ -27,13 +27,13 @@ public class SummaryDTO {
     public static final String CREATED_DATE_PROPERTY = "createdDate";
     private OffsetDateTime createdDate;
 
-    @JsonProperty(TEXT_PROPERTY)
+    @JsonProperty(CREATED_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedDate() {
         return createdDate;
     }
 
-    @JsonProperty(TEXT_PROPERTY)
+    @JsonProperty(CREATED_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedDate(OffsetDateTime createdDate) {
         this.createdDate = createdDate;

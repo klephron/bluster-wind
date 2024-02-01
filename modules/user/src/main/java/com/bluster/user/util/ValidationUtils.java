@@ -10,6 +10,16 @@ public class ValidationUtils {
         return username.matches(usernamePattern);
     }
 
+    private static final String firstnamePattern = "^[a-zA-z]*$";
+    public static boolean validateFirstname(String firstname) {
+        return firstname.matches(firstnamePattern);
+    }
+
+    private static final String lastnamePattern = "^[a-zA-z]*$";
+    public static boolean validateLastname(String lastname) {
+        return lastname.matches(lastnamePattern);
+    }
+
     private static final String passwordPattern = "^[a-zA-Z0-9]{6,}$";
     public static boolean validatePassword(String password) {
         return password.matches(passwordPattern);

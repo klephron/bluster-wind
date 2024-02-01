@@ -6,7 +6,6 @@ import lombok.*;
 import org.hibernate.Hibernate;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.sql.Date;
 import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.Set;
@@ -39,6 +38,15 @@ public class UserData {
     @Column(name = "password", nullable = false)
     private String password;
 
+    @Column(name = "firstname")
+    private String firstname;
+
+    @Column(name = "lastname")
+    private String lastname;
+
+    @Column(name = "about_me")
+    private String aboutMe;
+
     @Column(name = "email")
     @Email
     private String email;
@@ -47,7 +55,7 @@ public class UserData {
     private String phone;
 
     @Column(name = "birth_date", nullable = false)
-    private Date birthDate;
+    private OffsetDateTime birthDate;
 
     @Column(name = "sex", nullable = false)
     @Enumerated(EnumType.STRING)

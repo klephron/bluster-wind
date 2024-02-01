@@ -37,6 +37,12 @@ public class AuthServiceImpl implements AuthService {
         if(!ValidationUtils.validateUsername(user.getUsername())) throw new UsernameNotValidException();
         if(!ValidationUtils.validatePassword(user.getPassword())) throw new PasswordNotValidException();
         if(!ValidationUtils.validatePhone(user.getPhone())) throw new PhoneNotValidException();
+        if(user.getFirstname() != null && !ValidationUtils.validateFirstname(user.getFirstname())) {
+            throw new FirstnameNotValidException();
+        }
+        if(user.getLastname() != null && !ValidationUtils.validateLastname(user.getLastname())) {
+            throw new LastnameNotValidException();
+        }
 
         user.setAccountTypeId(accountTypeRepository.findById(2L).orElseThrow(AccountTypeNotFoundException::new));
         user.setPassword(passwordEncoder.encode(user.getPassword()));

@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-unique-constraints-to-email-and-phone
+      author: EgorK
+      changes:
+        - addUniqueConstraint:
+            tableName: user
+            columnNames: email
+            constraintName: uc_user_email
+
+        - addUniqueConstraint:
+            tableName: user
+            columnNames: phone
+            constraintName: uc_user_phone
+
+        - addNotNullConstraint:
+            tableName: user
+            columnName: phone
+
+
+

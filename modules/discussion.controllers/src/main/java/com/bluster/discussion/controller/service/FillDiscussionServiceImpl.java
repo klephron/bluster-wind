@@ -55,7 +55,8 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
                 pollVoteInfoDTO.setPollExpired(true);
                 pollVoteInfoDTO.setVoteOptionId(pollOptionMapper.mapFromPollOptionData(
                     pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
-                        .orElse(null)));
+                        .orElse(null))
+                );
             }
             pollDTO.setDateExpired(poll.getExpirationDate());
             pollDTO.setVoteInfo(pollVoteInfoDTO);
@@ -66,15 +67,14 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
                 discussionDTO.getPoll().getPollPages().add(pollPageMapper.mapFromPollPageData(pollPageData));
             }
 
-            pollDTO.setSummary(summaryMapper.mapFromSummaryData(summaryService.findByPoll(poll.getId())
-                .orElse(null))
-            );
+            summaryService.findByPoll(poll.getId()).ifPresent(summaryData -> pollDTO.setSummary(summaryMapper.mapFromSummaryData(summaryData)));
         }
 
-        discussionDTO.setComments(commentService.findByDiscussion(discussionData).stream()
+        discussionDTO.setComments(commentService.findByDiscussionList(discussionData).stream()
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
+        discussionDTO.setCountOfComments((long) commentService.findByDiscussionList(discussionData).size());
         discussionDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
         // TODO: setWatchCount
 
@@ -87,10 +87,11 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
 
         discussionFeedDTO.setPollInside(discussionData.getPoll() != null);
 
-        discussionFeedDTO.setComments(commentService.findByDiscussion(discussionData).stream()
+        discussionFeedDTO.setComments(commentService.findByDiscussionList(discussionData).stream()
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
+        discussionFeedDTO.setCountOfComments((long) commentService.findByDiscussionList(discussionData).size());
         discussionFeedDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
 
         return discussionFeedDTO;

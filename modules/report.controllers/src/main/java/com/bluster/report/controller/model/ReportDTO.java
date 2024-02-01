@@ -58,7 +58,7 @@ public class ReportDTO {
 
     @JsonProperty(DATE_PROPERTY)
     @JsonInclude(JsonInclude.Include.ALWAYS)
-    @Schema(example = "2023-11-04T02:40:09.604740800+00:00")
+    @Schema(example = "1705325486.994758000")
     public OffsetDateTime getDate() {
         return date;
     }

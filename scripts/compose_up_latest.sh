@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # if unset then all services
-SERVICE=$1
+SERVICE=$@
 
 DIR="$(dirname "$0")"
 source $DIR/compose_incl.sh

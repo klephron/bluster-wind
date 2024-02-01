@@ -3,6 +3,9 @@ package com.bluster.discussion.service;
 import com.bluster.discussion.model.DiscussionData;
 import com.bluster.discussion.repository.DiscussionRepository;
 import com.bluster.discussion.service.api.FeedService;
+import com.bluster.tag.exception.TagNotFoundException;
+import com.bluster.tag.model.TagData;
+import com.bluster.tag.repository.TagRepository;
 import com.bluster.user.exception.UserNotFoundException;
 import com.bluster.user.model.UserData;
 import com.bluster.user.repository.UserRepository;
@@ -21,6 +24,7 @@ public class FeedServiceImpl implements FeedService {
 
     private final DiscussionRepository discussionRepository;
     private final UserRepository userRepository;
+    private final TagRepository tagRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -54,6 +58,8 @@ public class FeedServiceImpl implements FeedService {
     @Override
     @Transactional
     public Page<DiscussionData> findByTag(String tagName, Pageable pageable) {
+        TagData tagData = tagRepository.findByTitle(tagName)
+            .orElseThrow(() -> new TagNotFoundException(tagName));
         return discussionRepository.findByTagsTitleOrderByCreatedDateDesc(tagName, pageable);
     }
 }
