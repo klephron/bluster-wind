@@ -217,14 +217,14 @@ public class DiscussionController implements DiscussionApi {
     public Page<DiscussionDTO> getDiscussionsByUser(Long userId, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<DiscussionData> pageOfDiscussions = feedService.getDiscussionByUser(userId, pageable);
-        return pageOfDiscussions.map(discussionMapper::mapFromDiscussionData);
+        return pageOfDiscussions.map(fillDiscussionService::completeDiscussion);
     }
 
     @Override
     public Page<DiscussionFeedDTO> findByTitle(String title, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<DiscussionData> resultOfSearch = discussionService.findByTitle(title, pageable);
-        return resultOfSearch.map(discussionMapper::mapToDiscussionFeedDTO);
+        return resultOfSearch.map(fillDiscussionService::completeDiscussionFeed);
     }
 
 }
