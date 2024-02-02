@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+        id: add-nullable-constraint-to-birthdate-column
+        author: EgorK
+        changes:
+          - addNotNullConstraint:
+                tableName: user
+                columnName: birth_date

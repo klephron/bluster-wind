@@ -22,4 +22,5 @@ public interface UserRepository extends JpaRepository<UserData, Long> {
     @Query(value = "SELECT * FROM \"user\" WHERE to_tsvector(username) @@ plainto_tsquery(?1)", nativeQuery = true)
     Page<UserData> searchAllByUsername(String username, Pageable pageable);
 
+    boolean existsByPhone(String phone);
 }

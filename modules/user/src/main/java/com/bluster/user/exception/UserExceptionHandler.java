@@ -1,6 +1,7 @@
 package com.bluster.user.exception;
 
 import com.bluster.controller.model.ErrorResponse;
+import jakarta.validation.ValidationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -65,4 +66,25 @@ public class UserExceptionHandler {
         return new ResponseEntity<>(new ErrorResponse("Lastname not valid. Should contain only" +
             " uppercase and lowercase letters."), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(PhoneAlreadyUsedException.class)
+    ResponseEntity<ErrorResponse> phoneAlreadyUsedHandler(PhoneAlreadyUsedException e) {
+        return new ResponseEntity<>(new ErrorResponse(e.getMessage()), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UserBannedException.class)
+    ResponseEntity<ErrorResponse> userBannedHandler(UserBannedException e) {
+        return new ResponseEntity<>(new ErrorResponse("User has been banned"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UserDeletedException.class)
+    ResponseEntity<ErrorResponse> userDeletedHandler(UserDeletedException e) {
+        return new ResponseEntity<>(new ErrorResponse("User has been deleted"), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(ValidationException.class)
+    ResponseEntity<ErrorResponse> nullPointerHandler(ValidationException e) {
+        return new ResponseEntity<>(new ErrorResponse(e.getMessage()), HttpStatus.BAD_REQUEST);
+    }
+
 }

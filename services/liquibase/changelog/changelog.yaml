@@ -25,3 +25,5 @@ databaseChangeLog:
           file: v0.0.1/add-unique-constraints-to-email-and-phone.yaml
     - include:
           file: v0.0.1/add-firstname-lastname-aboutme-columns.yaml
+    - include:
+          file: v0.0.1/add-nullable-constraint-to-birthdate.yaml

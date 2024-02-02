@@ -15,8 +15,6 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashSet;
-
 @RestController
 @RequiredArgsConstructor
 @CrossOrigin
@@ -27,18 +25,7 @@ public class AuthController implements AuthApi {
 
     public ResponseEntity<UserDTO> register(@RequestBody RegisterRequest request) {
 
-        var user = UserData.builder()
-            .username(request.getUsername())
-            .phone(request.getPhone())
-            .birthDate(request.getBirthDate())
-            .sex(request.getSex())
-            .password(request.getPassword())
-            .location(request.getLocation())
-            .followings(new HashSet<>())
-            .followers(new HashSet<>())
-            .firstname(request.getFirstname())
-            .lastname(request.getLastname())
-            .build();
+        UserData user = userMapper.mapFromRegisterRequest(request);
 
         UserData registeredUser = authService.register(user);
 
@@ -46,10 +33,8 @@ public class AuthController implements AuthApi {
     }
 
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
-        UserData userData = UserData.builder()
-            .username(request.getUsername())
-            .password(request.getPassword())
-            .build();
+
+        UserData userData = userMapper.mapFromLoginRequest(request);
 
         LoginResponse loginResponse = new LoginResponse(authService.login(userData));
         return new ResponseEntity<>(loginResponse, HttpStatus.OK);

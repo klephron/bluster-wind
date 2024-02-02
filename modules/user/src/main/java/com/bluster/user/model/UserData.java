@@ -65,7 +65,7 @@ public class UserData {
     private String location;
 
     @ManyToOne
-    @JoinColumn(name = "account_type_id")
+    @JoinColumn(name = "account_type_id", nullable = false)
     private AccountTypeData accountTypeId;
 
     @Column(name = "date_created", nullable = false)
@@ -76,7 +76,7 @@ public class UserData {
     private OffsetDateTime dateDeleted;
 
     @Column(name = "is_banned")
-    private Boolean isBanned;
+    private Boolean isBanned = false;
 
     @Override
     public boolean equals(Object o) {

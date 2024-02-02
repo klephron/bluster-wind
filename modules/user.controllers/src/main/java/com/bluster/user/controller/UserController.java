@@ -3,6 +3,7 @@ package com.bluster.user.controller;
 import com.bluster.user.controller.api.UserApi;
 import com.bluster.user.controller.mapper.UserMapper;
 import com.bluster.user.controller.model.AnotherUserDTO;
+import com.bluster.user.controller.model.UpdateProfileDTO;
 import com.bluster.user.controller.model.UserDTO;
 import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
@@ -98,5 +99,18 @@ public class UserController implements UserApi {
         boolean isFollowed = userService.isFollowed(ownId, userData.getId());
 
         return userMapper.mapFromUserDataAnother(userData, followsYou, isFollowed);
+    }
+
+    @Override
+    public void updateProfile(UpdateProfileDTO updateProfileDTO) {
+        Long userId = userAuthService.getUserId();
+
+        UserData userToUpdate = userMapper.mapFromUpdateProfileDTO(updateProfileDTO);
+
+        if(updateProfileDTO.getAccountType() != null) {
+            userToUpdate.setAccountTypeId(userService.getAccountTypeDataByName(updateProfileDTO.getAccountType()));
+        }
+
+        userService.updateProfile(userId, userToUpdate);
     }
 }

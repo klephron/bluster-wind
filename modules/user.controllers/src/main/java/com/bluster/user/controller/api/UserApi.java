@@ -2,6 +2,7 @@ package com.bluster.user.controller.api;
 
 import com.bluster.controller.model.ErrorResponse;
 import com.bluster.user.controller.model.AnotherUserDTO;
+import com.bluster.user.controller.model.UpdateProfileDTO;
 import com.bluster.user.controller.model.UserDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -153,6 +154,50 @@ public interface UserApi {
     Page<AnotherUserDTO> findByUsername(@RequestParam String username,
                                         @RequestParam(defaultValue = "0") int page,
                                         @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size);
+
+    @Operation(
+        summary = "Метод редактирования профиля",
+        operationId = "",
+        responses = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "Профиль отредактирован успешно"
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Пользователь не найден",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            ),
+            @ApiResponse(
+                responseCode = "400",
+                description = "Пользователь был забанен",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            ),
+            @ApiResponse(
+                responseCode = "400",
+                description = "Пользователь был удален",
+                content = {
+                    @Content(
+                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                        schema = @Schema(implementation = ErrorResponse.class)
+                    )
+                }
+            )
+        //todo ответ при запрете изменить поле
+        }
+    )
+    @PutMapping("/profile/edit")
+    void updateProfile(@RequestBody UpdateProfileDTO updateProfileDTO);
 
     @Operation(
         summary = "Метод для получения страницы подписчиков пользователя по id",

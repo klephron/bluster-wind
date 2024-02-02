@@ -14,7 +14,7 @@ import static com.bluster.user.request.RegisterRequest.*;
 
 @ToString
 @EqualsAndHashCode
-@AllArgsConstructor
+@AllArgsConstructor()
 @NoArgsConstructor
 @JsonPropertyOrder({
     USERNAME_PROPERTY, FIRSTNAME_PROPERTY, LASTNAME_PROPERTY, BIRTH_DATE_PROPERTY,
