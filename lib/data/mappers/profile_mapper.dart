@@ -17,6 +17,7 @@ extension ContentToEntity on ContentResponse {
         title: title,
         text: text,
         createdBy: createdBy,
+        userId: userId,
         createdDate: createdDate,
         discussionDesign: discussionDesign,
         isPollInside: isPollInside,

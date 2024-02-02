@@ -117,7 +117,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             child: const TextField(
                               decoration: InputDecoration(
                                 hintText: "#Одежда #Свидание #ВзаимоПомощь",
-                                //Todo
+                                //Todo теги
                                 hintStyle: TextStyle(color: AppColors.black),
                                 border: InputBorder.none,
                               ),
@@ -196,8 +196,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           'discussionId': discussionId
                                         });
                                   },
-                                  isMinePost: widget.arguments.accountType ==
-                                      AccountType.mine,
                                 ),
                               ));
                         }),

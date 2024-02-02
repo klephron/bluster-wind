@@ -51,6 +51,7 @@ class ContentResponse {
   String? title;
   String? text;
   String? createdBy;
+  int? userId;
   double? createdDate;
   String? discussionDesign;
   bool? isPollInside;
@@ -65,6 +66,7 @@ class ContentResponse {
       this.title,
       this.text,
       this.createdBy,
+      this.userId,
       this.createdDate,
       this.discussionDesign,
       this.isPollInside,
@@ -79,6 +81,7 @@ class ContentResponse {
     title = json['title'];
     text = json['text'];
     createdBy = json['createdBy'];
+    userId = json['userId'];
     createdDate = json['createdDate'];
     discussionDesign = json['discussionDesign'];
     isPollInside = json['isPollInside'];

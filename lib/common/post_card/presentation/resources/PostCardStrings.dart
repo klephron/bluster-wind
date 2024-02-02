@@ -1,4 +1,4 @@
 
 class PostCardStrings{
-  static String cantFollowYourself = "Вы не можете подписаться на себя";
+  static String cantFollowYourself = "Невозможно подписаться или уже подписаны";
 }

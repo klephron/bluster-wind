@@ -19,21 +19,21 @@ class DiscussionListEntity {
   //преобразование в PostCardModel для отображения
   List<PostCardModel> convertToPostCardList() {
     return content.map((contentItem) {
-          return PostCardModel(
-            discussionId: contentItem.discussionId ?? 0,
-            name: contentItem.createdBy ?? 'Unknown',
-            title: contentItem.title ?? 'Unknown',
-            text: contentItem.text ?? 'Unknown',
-            createdDate: DateTime.fromMillisecondsSinceEpoch(
-                (contentItem.createdDate! * 1000).round()),
-            commentsAmount: contentItem.countOfComments ?? 0,
-            viewsAmount: contentItem.watchCount ?? 0,
-            votesAmount: contentItem.countLikes ?? 0,
-            image: 'Image',
-            color:
-                getEnumColorFromString(contentItem.discussionDesign ?? "BLACK"),
-          );
-        }).toList();
+      return PostCardModel(
+        discussionId: contentItem.discussionId ?? 0,
+        name: contentItem.createdBy ?? 'Unknown',
+        userId: contentItem.userId ?? 0,
+        title: contentItem.title ?? 'Unknown',
+        text: contentItem.text ?? 'Unknown',
+        createdDate: DateTime.fromMillisecondsSinceEpoch(
+            ((contentItem.createdDate ?? 0) * 1000).round()),
+        commentsAmount: contentItem.countOfComments ?? 0,
+        viewsAmount: contentItem.watchCount ?? 0,
+        likesAmount: contentItem.countLikes ?? 0,
+        image: 'Image',
+        color: getEnumColorFromString(contentItem.discussionDesign ?? "BLACK"),
+      );
+    }).toList();
   }
 }
 
@@ -42,6 +42,7 @@ class Content {
   String? title;
   String? text;
   String? createdBy;
+  int? userId;
   double? createdDate;
   String? discussionDesign;
   bool? isPollInside;
@@ -56,6 +57,7 @@ class Content {
       this.title,
       this.text,
       this.createdBy,
+      this.userId,
       this.createdDate,
       this.discussionDesign,
       this.isPollInside,

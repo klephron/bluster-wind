@@ -85,17 +85,18 @@ class _FeedScreenState extends State<FeedScreen> {
                 data: PostCardModel(
                     discussionId: data["discussionId"] ?? 1,
                     name: data["name"] ?? "name",
+                    userId: data["userId"],
                     title: data["title"] ?? "title",
                     text: data["text"] ?? "text",
                     createdDate: DateTime.now(), // TODO исправить
                     commentsAmount: data["id"] ?? 1, // Временно для тестов
                     viewsAmount: data["watchAmount"] ?? 0,
-                    votesAmount: data["countLikes"] ?? 0,
+                    likesAmount: data["countLikes"] ?? 0,
                     image: "image",
                     color: getEnumColorFromString(data["discussionDesign"])
                 ), onCommentsPressed: (discussionId){
                   Navigator.pushNamed(context, NavRoute.comments.name, arguments: {'discussionId': discussionId});
-              }, isMinePost: true, // TODO исправить (или убрать?)
+              },
               ),
             ));
           },

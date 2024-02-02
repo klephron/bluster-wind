@@ -5,6 +5,7 @@ import 'package:bluster_mobile/common/post_card/presentation/view_model/post_car
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
+import 'package:bluster_mobile/core/ui/snackbar_message.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -12,34 +13,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
-class PostCardWidget extends StatelessWidget {
+class PostCardWidget extends StatefulWidget {
   final PostCardModel data;
   final Function onCommentsPressed;
-  final bool isMinePost;
-  /*final Function onReactPressed;
-  final Function onReportPressed;
-  final Function onFollowPressed;*/
 
   const PostCardWidget(
-      {super.key,
-      required this.data,
-      required this.onCommentsPressed,
-        required this.isMinePost
-      /*required this.onReactPressed,
-      required this.onReportPressed,
-      required this.onFollowPressed*/});
+      {super.key, required this.data, required this.onCommentsPressed});
+
+  @override
+  State<PostCardWidget> createState() => _PostCardWidgetState();
+}
+
+class _PostCardWidgetState extends State<PostCardWidget> {
+  late PostCardViewModel viewModel;
+
+  @override
+  void initState() {
+    viewModel = Provider.of<PostCardViewModel>(context, listen: false);
+    viewModel.likesCount = widget.data.likesAmount;
+    super.initState();
+  }
+
+  void showError() {
+    showMessage(PostCardStrings.cantFollowYourself, context);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = Provider.of<PostCardViewModel>(context);
+    viewModel = Provider.of<PostCardViewModel>(context);
 
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
             width: Dimen.borderWidth,
-            color: data.color == DiscussionDesignColorEnum.GREEN
+            color: widget.data.color == DiscussionDesignColorEnum.GREEN
                 ? AppColors.green
-                : data.color.color),
+                : widget.data.color.color),
         borderRadius: BorderRadius.circular(Dimen.radius5),
       ),
       child: Padding(
@@ -52,13 +61,13 @@ class PostCardWidget extends StatelessWidget {
               children: [
                 const Icon(Icons.account_circle),
                 const SizedBox(width: 7.0),
-                Text(data.name,
+                Text(widget.data.name,
                     style: getTheme()
                         .textTheme
                         .bodySmall
                         ?.copyWith(color: AppColors.black)),
                 const SizedBox(width: 7.0),
-                Text(data.createdDate.toString(),
+                Text(widget.data.createdDate.toString(),
                     style: getTheme().textTheme.bodySmall),
                 const Spacer(),
                 InkWell(
@@ -73,11 +82,11 @@ class PostCardWidget extends StatelessWidget {
                         },
                         onReport: () {
                           viewModel.reportDiscussion(
-                              data.discussionId,
+                              widget.data.discussionId,
                               ReportDiscussionEntity(
-                                userId: /*data.userId*/ 3, // TODO !!! пришлет сервер id пользователя
+                                userId: widget.data.userId,
                                 reportCause: "SPAM",
-                                discussionId: data.discussionId,
+                                discussionId: widget.data.discussionId,
                                 description: "SPAM",
                                 date: DateTime.now()
                                     .millisecondsSinceEpoch
@@ -89,17 +98,12 @@ class PostCardWidget extends StatelessWidget {
                           // Todo
                           debugPrint("hide");
                         },
-                        onFollow: () {
-                          if(isMinePost) {
-                            Navigator.of(context).pop();
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(SnackBar(
-                              content: Text(
-                                  PostCardStrings.cantFollowYourself),
-                            ));
-                          } else {
-                            viewModel.followUser(/*data.userId*/
-                                3); // TODO !!! пришлет сервер id пользователя
+                        onFollow: () async {
+                          Navigator.of(context).pop();
+                          await viewModel.followUser(widget.data.userId);
+                          if (viewModel.isErrorFollow) {
+                            showError();
+                            viewModel.isErrorFollow = false;
                           }
                         },
                       ),
@@ -110,14 +114,14 @@ class PostCardWidget extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 5.0),
-            Text(data.title,
+            Text(widget.data.title,
                 style: getTheme().textTheme.titleMedium?.copyWith(
-                    color: data.color == DiscussionDesignColorEnum.GREEN
+                    color: widget.data.color == DiscussionDesignColorEnum.GREEN
                         ? AppColors.green
-                        : data.color.color)),
+                        : widget.data.color.color)),
             const SizedBox(height: 4.0),
             Text(
-              data.text,
+              widget.data.text,
               style: getTheme()
                   .textTheme
                   .bodyMedium
@@ -134,12 +138,13 @@ class PostCardWidget extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       icon: SvgPicture.asset(
                         "assets/arrow_up.svg",
-                        colorFilter:
-                            ColorFilter.mode(data.color.color, BlendMode.srcIn),
+                        colorFilter: ColorFilter.mode(
+                            widget.data.color.color, BlendMode.srcIn),
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
-                        viewModel.reactDiscussion(data.discussionId, ReactionEnum.UPVOTE);
+                        viewModel.reactDiscussion(
+                            widget.data.discussionId, ReactionEnum.UPVOTE);
                       },
                     ),
                     const SizedBox(width: 9),
@@ -148,7 +153,7 @@ class PostCardWidget extends StatelessWidget {
                       style: getTheme()
                           .textTheme
                           .bodySmall
-                          ?.copyWith(color: data.color.color),
+                          ?.copyWith(color: widget.data.color.color),
                     ),
                     const SizedBox(width: 9),
                     IconButton(
@@ -156,13 +161,13 @@ class PostCardWidget extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       icon: SvgPicture.asset(
                         "assets/arrow_down.svg",
-                        colorFilter:
-                            ColorFilter.mode(data.color.color, BlendMode.srcIn),
+                        colorFilter: ColorFilter.mode(
+                            widget.data.color.color, BlendMode.srcIn),
                       ),
                       splashRadius: Dimen.splashRadius15,
                       onPressed: () {
                         viewModel.reactDiscussion(
-                            data.discussionId, ReactionEnum.DOWNVOTE);
+                            widget.data.discussionId, ReactionEnum.DOWNVOTE);
                       },
                     ),
                   ],
@@ -172,7 +177,7 @@ class PostCardWidget extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: () {
-                        onCommentsPressed(data.discussionId);
+                        widget.onCommentsPressed(widget.data.discussionId);
                       },
                       child: Container(
                         padding: const EdgeInsets.all(2.0),
@@ -181,12 +186,12 @@ class PostCardWidget extends StatelessWidget {
                             SvgPicture.asset(
                               "assets/comment_icon.svg",
                               colorFilter: ColorFilter.mode(
-                                  data.color.color, BlendMode.srcIn),
+                                  widget.data.color.color, BlendMode.srcIn),
                             ),
                             const SizedBox(width: 4),
-                            Text(data.commentsAmount.toString(),
+                            Text(widget.data.commentsAmount.toString(),
                                 style: getTheme().textTheme.bodySmall?.copyWith(
-                                      color: data.color.color,
+                                      color: widget.data.color.color,
                                     )),
                           ],
                         ),
@@ -195,13 +200,13 @@ class PostCardWidget extends StatelessWidget {
                     const SizedBox(width: 42.0),
                     SvgPicture.asset("assets/eye_icon.svg",
                         colorFilter: ColorFilter.mode(
-                            data.color.color, BlendMode.srcIn)),
+                            widget.data.color.color, BlendMode.srcIn)),
                     const SizedBox(width: 4),
-                    Text(data.viewsAmount.toString(),
+                    Text(widget.data.viewsAmount.toString(),
                         style: getTheme()
                             .textTheme
                             .bodySmall
-                            ?.copyWith(color: data.color.color)),
+                            ?.copyWith(color: widget.data.color.color)),
                   ],
                 ),
               ],

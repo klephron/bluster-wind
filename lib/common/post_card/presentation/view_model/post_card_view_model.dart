@@ -8,16 +8,20 @@ import 'package:flutter/material.dart';
 
 class PostCardViewModel extends ChangeNotifier {
   int likesCount = 0;
+  bool isErrorFollow = false;
 
   Future<void> followUser(int followId) async {
     final response = await postCardInteractorImpl.followUser(followId);
     response.when(left: (left) {
       log("Error while following user.");
+      isErrorFollow = true;
+      notifyListeners();
       debugPrint(left.toString());
     }, right: (right) {
       debugPrint("Successfully followed");
+      isErrorFollow = false;
+      notifyListeners();
     });
-    notifyListeners();
   }
 
   Future<void> unfollowUser(int unfollowId) async {
@@ -28,7 +32,6 @@ class PostCardViewModel extends ChangeNotifier {
     }, right: (right) {
       debugPrint("Successfully unfollowed");
     });
-    notifyListeners();
   }
 
   Future<void> reactDiscussion(int discussionId, ReactionEnum reaction) async {
