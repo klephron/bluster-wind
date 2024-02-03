@@ -1,6 +1,6 @@
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
@@ -51,7 +51,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async => viewModel.refresh(discussionId),
-                child: ScrollPaginationWidget2<CommentCardModel>(
+                child: ScrollPaginationWidget<CommentCardModel>(
                     scrollController: ScrollController(),
                     onLastPage: () {},
                     fetchData: () => viewModel.getComments(discussionId),

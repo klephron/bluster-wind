@@ -4,7 +4,7 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -64,7 +64,7 @@ class _FeedScreenState extends State<FeedScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: viewModel.refresh,
-        child: ScrollPaginationWidget2<PostCardModel>(
+        child: ScrollPaginationWidget<PostCardModel>(
           scrollController: ScrollController(),
           onLastPage: () {},
           fetchData: viewModel.getFeed,

@@ -1,13 +1,19 @@
-
 import 'package:flutter/material.dart';
 
-class ScrollPaginationWidget extends StatefulWidget {
+/// *
+/// Если на странице кроме списка нет ничего, что должно скролиться, и список нужно растянуть на весь экран
+/// (как на странице CommentsListScreen), то нужно передать пустой ScrollController() в scrollController, и isMainScroll = true.
+/// Если на странице кроме списка должно скролиться что-то еще (как в ProfileScreen), то передавать scrollController из вне,
+/// который там присоединен к другому скролящемуся виджету, и isMainScroll = false
+class ScrollPaginationWidget<T> extends StatefulWidget {
   final Function onLastPage;
   final Function fetchData;
-  final Widget Function(dynamic) itemBuilder;
+  final Widget Function(T) itemBuilder;
   final Function increasePage;
   final int totalElements;
-  final List<dynamic> content;
+  final List<T> content;
+  final ScrollController scrollController;
+  final bool isMainScroll;
 
   const ScrollPaginationWidget({
     Key? key,
@@ -17,34 +23,37 @@ class ScrollPaginationWidget extends StatefulWidget {
     required this.increasePage,
     required this.totalElements,
     required this.content,
+    required this.scrollController,
+    required this.isMainScroll,
   }) : super(key: key);
 
   @override
-  State<ScrollPaginationWidget> createState() => _ScrollPaginationWidgetState();
+  State<ScrollPaginationWidget<T>> createState() =>
+      _ScrollPaginationWidgetState<T>();
 }
 
-class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
-  final ScrollController _scrollController = ScrollController();
+class _ScrollPaginationWidgetState<T>
+    extends State<ScrollPaginationWidget<T>> {
   bool _isLoading = false;
   bool _fetchAllowed = true;
 
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_scrollListener);
+    widget.scrollController.addListener(_scrollListener);
     _fetchData();
   }
 
   @override
   void dispose() {
-    _scrollController.removeListener(_scrollListener);
-    _scrollController.dispose();
+    widget.scrollController.removeListener(_scrollListener);
+    widget.scrollController.dispose();
     super.dispose();
   }
 
   void _scrollListener() {
-    if (_scrollController.position.pixels ==
-        _scrollController.position.maxScrollExtent) {
+    if (widget.scrollController.position.pixels ==
+        widget.scrollController.position.maxScrollExtent) {
       _fetchData();
     }
   }
@@ -73,8 +82,8 @@ class _ScrollPaginationWidgetState extends State<ScrollPaginationWidget> {
         return false;
       },
       child: ListView.builder(
-        physics: const ClampingScrollPhysics(),
-        controller: _scrollController,
+        physics: widget.isMainScroll ? const AlwaysScrollableScrollPhysics() : const ClampingScrollPhysics(),
+        shrinkWrap: !widget.isMainScroll,
         itemCount: widget.content.length + (_isLoading ? 1 : 0),
         itemBuilder: (context, index) {
           if (widget.content.length == widget.totalElements &&

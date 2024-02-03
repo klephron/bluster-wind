@@ -3,7 +3,7 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
@@ -167,7 +167,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ],
                       ),
                     ),
-                    ScrollPaginationWidget2<PostCardModel>(
+                    ScrollPaginationWidget<PostCardModel>(
                         scrollController: scrollController,
                         onLastPage: () {},
                         fetchData: () => viewModel.refresh(
