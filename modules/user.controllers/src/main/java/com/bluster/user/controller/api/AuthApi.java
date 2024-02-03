@@ -1,9 +1,7 @@
 package com.bluster.user.controller.api;
 
 import com.bluster.user.controller.model.UserDTO;
-import com.bluster.user.request.LoginRequest;
 import com.bluster.user.request.RegisterRequest;
-import com.bluster.user.response.LoginResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -41,24 +39,4 @@ public interface AuthApi {
     )
     @PostMapping("/register")
     ResponseEntity<UserDTO> register(@RequestBody RegisterRequest request);
-
-    @Operation(
-        summary = "Метод для аутентификации пользователя",
-        responses = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "Успешная аутентификация",
-                content = {
-                    @Content(
-                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                        schema = @Schema(implementation = LoginRequest.class)
-                    )
-                }
-
-            ),
-
-        }
-    )
-    @PostMapping("/login")
-    ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request);
 }

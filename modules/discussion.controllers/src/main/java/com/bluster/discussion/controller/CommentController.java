@@ -11,17 +11,15 @@ import com.bluster.discussion.model.enums.ReactionEnum;
 import com.bluster.discussion.model.enums.StatusEnum;
 import com.bluster.discussion.service.api.CommentService;
 import com.bluster.discussion.service.api.DiscussionService;
-import com.bluster.security.UserDetailsImpl;
 import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
+import com.bluster.user.service.api.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,15 +30,15 @@ public class CommentController implements CommentApi {
 
     private final CommentService commentService;
     private final UserAuthService userAuthService;
+    private final UserService userService;
     private final DiscussionService discussionService;
     private final ReactionsMapper reactionsMapper;
     private final CommentMapper commentMapper;
 
     @Override
     public ResponseEntity<CommentDTO> addComment(Long discussionId, CommentCreateDTO commentRequest) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        UserData user = userDetails.getUser();
+        Long userId = userAuthService.getUserId();
+        UserData user = userService.findById(userId);
 
         CommentData comment = CommentData.builder()
             .text(commentRequest.getText())
@@ -60,7 +58,7 @@ public class CommentController implements CommentApi {
             .createdDate(savedComment.getCreatedDate())
             .build();
 
-        if(savedComment.getParentComment() != null) {
+        if (savedComment.getParentComment() != null) {
             savedCommentDto.setParentCommentId(savedComment.getParentComment().getId());
         }
 

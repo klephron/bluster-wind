@@ -58,7 +58,8 @@ public class RegisterRequest {
 
     @JsonProperty(BIRTH_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    @Schema(example = "2002-02-22")
+
+    @Schema(example = "2012-04-21T18:25:43-05:00")
     public OffsetDateTime getBirthDate() {
         return this.birthDate;
     }

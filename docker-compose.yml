@@ -68,8 +68,11 @@ services:
       KEYCLOAK_DATABASE_NAME: ${BL_KEYCLOAK_POSTGRES_DATABASE:-db_keycloak}
       KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_USERNAME:-keycloak}
       KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD:-keycloak}
+      KEYCLOAK_EXTRA_ARGS: '--import-realm'
     ports:
       - '${BL_KEYCLOAK_PORT:-8080}:8080'
+    volumes:
+      - './services/keycloak/realm-export.json:/opt/bitnami/keycloak/data/import/realm.json'
 
   application: # use profile application if want to use docker to run service
     profiles: ["application"]
