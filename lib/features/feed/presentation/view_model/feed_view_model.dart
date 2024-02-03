@@ -1,12 +1,13 @@
 import 'dart:developer';
 
-import 'package:bluster_mobile/network/dto/feed/feed_response.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/features/feed/domain/entity/feed_entity.dart';
 import 'package:bluster_mobile/domain/interactors/feed_interactor_impl.dart';
-import 'package:bluster_mobile/features/feed/presentation/model/feed_model.dart';
 import 'package:flutter/material.dart';
 
 class FeedViewModel extends ChangeNotifier {
-  final FeedModel feedModel = FeedModel(content: []);
+  final feedEntity = FeedEntity(content: []);
+  List<PostCardModel> postsCardModel = [];
 
   String feedType = "home";
   int page = 0;
@@ -14,7 +15,7 @@ class FeedViewModel extends ChangeNotifier {
 
 
   Future<void> refresh() async {
-    feedModel.content.clear();
+    feedEntity.content.clear();
     page = 0;
     getFeed();
     page++;
@@ -26,8 +27,9 @@ class FeedViewModel extends ChangeNotifier {
     response.when(left: (left) {
       log("$left");
     }, right: (right) {
-      final res = right as FeedResponse;
-      feedModel.updateFeed(res);
+      final res = right as FeedEntity;
+      feedEntity.updateDiscussionList(res);
+      postsCardModel = feedEntity.convertToPostCardList();
     });
     notifyListeners();
   }
