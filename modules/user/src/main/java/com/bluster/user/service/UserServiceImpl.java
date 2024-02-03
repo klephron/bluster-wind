@@ -100,12 +100,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserData findById(Long userId) {
-        return userRepository.findById(userId)
-            .orElseThrow(UserNotFoundException::new);
-    }
-
-    @Override
     @Transactional(readOnly = true)
     public Page<UserData> findByUsername(String username, Pageable pageable) {
         return userRepository.searchAllByUsername(username, pageable);

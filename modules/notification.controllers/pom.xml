@@ -26,11 +26,6 @@
             <artifactId>user</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <dependency>
-            <groupId>com.bluster</groupId>
-            <artifactId>user.controllers</artifactId>
-            <version>${project.version}</version>
-        </dependency>
     </dependencies>
 
 </project>

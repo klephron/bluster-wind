@@ -26,26 +26,6 @@ spring:
       host: ${BL_APP_MONGO_HOST}
       port: ${BL_APP_MONGO_PORT}
 
-  security:
-    oauth2:
-      client:
-        registration:
-          keycloak:
-            client-id: bluster-rest-api
-            authorization-grant-type: authorization_code
-            scope: openid
-
-        provider:
-          keycloak:
-            issuer-uri: http://localhost:8080/realms/bluster_realm
-            user-name-attribute: preferred_username
-
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8080/realms/bluster_realm
-          jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
-
-
 springdoc:
   api-docs:
     path: "/api-docs"

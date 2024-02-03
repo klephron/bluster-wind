@@ -55,12 +55,6 @@ public class UserExceptionHandler {
         return new ResponseEntity<>(new ErrorResponse("User isn't your follower"), HttpStatus.BAD_REQUEST);
     }
 
-
-    @ExceptionHandler(UserNotAuthenticatedException.class)
-    ResponseEntity<ErrorResponse> userNotAuthenticatedException(UserNotAuthenticatedException e) {
-        return new ResponseEntity<>(new ErrorResponse("the user is not authenticated"), HttpStatus.BAD_REQUEST);
-    }
-
     @ExceptionHandler(FirstnameNotValidException.class)
     ResponseEntity<ErrorResponse> firstnameNotValidHandler(FirstnameNotValidException e) {
         return new ResponseEntity<>(new ErrorResponse("Firstname not valid. Should contain only" +
