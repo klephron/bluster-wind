@@ -1,4 +1,4 @@
-name: Development
+name: Development force restart
 
 on: workflow_dispatch
 
@@ -6,11 +6,9 @@ jobs:
   deploy:
     runs-on: self-hosted
 
-    needs:
-      - namer
-      - build-push
-
-    if: github.ref_name == 'master'
+    env:
+      env_path: ${{ vars.ENV_PATH }}
+      project_path: ${{ vars.PROJECT_PATH }}
 
     steps:
       - name: Run SSH commands
@@ -20,6 +18,7 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           username: ${{ secrets.SSH_USER }}
           password: ${{ secrets.SSH_PASSWORD }}
+          script_stop: true
           script: |-
             cd ${{ env.project_path }}
             git pull
