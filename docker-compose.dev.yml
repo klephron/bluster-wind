@@ -159,6 +159,10 @@ services:
       BL_APP_JWT_SECRET_KEY: ${BL_APP_JWT_SECRET_KEY}
       BL_APP_JWT_EXPIRATION: ${BL_APP_JWT_EXPIRATION}
       BL_APP_JWT_REFRESH_EXPIRATION: ${BL_APP_JWT_REFRESH_EXPIRATION}
+
+      BL_APP_OAUTH_CLIENT_KEYCLOAK_ISSUER_URI: https://keycloak:8443/realms/bluster_realm
+      BL_APP_OAUTH_RESOURCESERVER_JWT_ISSUER_URI: https://keycloak:8443/realms/bluster_realm
+
       BL_APP_PORT: 8871
     ports:
       - "${BL_APP_PORT}:8871"
