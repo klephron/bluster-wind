@@ -15,6 +15,9 @@ public class KeycloakClient {
     @Value("${BL_APP_OAUTH_KEYCLOAK_URI:http://localhost:8080}")
     private String keycloakUrl;
 
+    @Value("${BL_APP_OAUTH_KEYCLOAK_ADMIN_PASSWORD:keycloak}")
+    private String keycloakPassword;
+
     public Keycloak getInstance() {
         if (keycloak == null) {
 
@@ -23,7 +26,7 @@ public class KeycloakClient {
                 .realm("master")
                 .clientId("admin-cli")
                 .username("keycloak")
-                .password("keycloak")
+                .password(keycloakPassword)
                 .build();
         }
         return keycloak;

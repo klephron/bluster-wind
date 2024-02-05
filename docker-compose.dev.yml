@@ -166,6 +166,7 @@ services:
       BL_APP_OAUTH_CLIENT_KEYCLOAK_ISSUER_URI: http://keycloak:8080/realms/bluster_realm
       BL_APP_OAUTH_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/bluster_realm
       BL_APP_OAUTH_KEYCLOAK_URI: http://keycloak:8080
+      BL_APP_OAUTH_KEYCLOAK_ADMIN_PASSWORD: ${BL_KEYCLOAK_ADMIN_PASSWORD}
 
       BL_APP_PORT: 8871
     ports:
