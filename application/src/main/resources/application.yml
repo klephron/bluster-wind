@@ -37,12 +37,12 @@ spring:
 
         provider:
           keycloak:
-            issuer-uri: http://localhost:8080/realms/bluster_realm
+            issuer-uri: ${BL_APP_OAUTH_CLIENT_KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/bluster_realm}
             user-name-attribute: preferred_username
 
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080/realms/bluster_realm
+          issuer-uri: ${BL_APP_OAUTH_RESOURCESERVER_JWT_ISSUER_URI:http://localhost:8080/realms/bluster_realm}
           jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
 
 
