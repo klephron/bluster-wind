@@ -129,11 +129,14 @@ services:
       KEYCLOAK_HTTPS_USE_PEM: true
       KEYCLOAK_HTTPS_CERTIFICATE_FILE: '/opt/bitnami/keycloak/certs/tls.crt'
       KEYCLOAK_HTTPS_CERTIFICATE_KEY_FILE: '/opt/bitnami/keycloak/certs/tls.key'
+
+      KEYCLOAK_EXTRA_ARGS: '--import-realm'
     ports:
       - '${BL_KEYCLOAK_HTTPS_PORT}:8443'
     volumes:
       - '${BL_SSL_PATH}/certs/server.cert:/opt/bitnami/keycloak/certs/tls.crt'
       - '${BL_SSL_PATH}/certs/server.key:/opt/bitnami/keycloak/certs/tls.key'
+      - './services/keycloak/realm-export.json:/opt/bitnami/keycloak/data/import/realm.json'
 
   application:
     image: ${BL_REGISTRY_IMAGE_APP}
