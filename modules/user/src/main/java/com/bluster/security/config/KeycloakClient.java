@@ -12,11 +12,14 @@ public class KeycloakClient {
 
     private static Keycloak keycloak;
 
+    @Value("${BL_APP_OAUTH_KEYCLOAK_URI:http://localhost:8080}")
+    private String keycloakUrl;
+
     public Keycloak getInstance() {
         if (keycloak == null) {
 
             return keycloak = KeycloakBuilder.builder()
-                .serverUrl("http://localhost:8080")
+                .serverUrl(keycloakUrl)
                 .realm("master")
                 .clientId("admin-cli")
                 .username("keycloak")
