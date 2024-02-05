@@ -125,15 +125,15 @@ services:
       KEYCLOAK_DATABASE_USER: ${BL_KEYCLOAK_POSTGRES_USERNAME}
       KEYCLOAK_DATABASE_PASSWORD: ${BL_KEYCLOAK_POSTGRES_PASSWORD}
 
-      # KEYCLOAK_ENABLE_HTTPS: true
-      # KEYCLOAK_HTTPS_USE_PEM: true
-      # KEYCLOAK_HTTPS_CERTIFICATE_FILE: '/opt/bitnami/keycloak/certs/tls.crt'
-      # KEYCLOAK_HTTPS_CERTIFICATE_KEY_FILE: '/opt/bitnami/keycloak/certs/tls.key'
+      KEYCLOAK_ENABLE_HTTPS: true
+      KEYCLOAK_HTTPS_USE_PEM: true
+      KEYCLOAK_HTTPS_CERTIFICATE_FILE: '/opt/bitnami/keycloak/certs/tls.crt'
+      KEYCLOAK_HTTPS_CERTIFICATE_KEY_FILE: '/opt/bitnami/keycloak/certs/tls.key'
     ports:
-      - '${BL_KEYCLOAK_PORT}:8080'
-    # volumes:
-    #   - '${BL_SSL_PATH}/certs/server.cert:/opt/bitnami/keycloak/certs/tls.crt'
-    #   - '${BL_SSL_PATH}/certs/server.key:/opt/bitnami/keycloak/certs/tls.key'
+      - '${BL_KEYCLOAK_HTTPS_PORT}:8443'
+    volumes:
+      - '${BL_SSL_PATH}/certs/server.cert:/opt/bitnami/keycloak/certs/tls.crt'
+      - '${BL_SSL_PATH}/certs/server.key:/opt/bitnami/keycloak/certs/tls.key'
 
   application:
     image: ${BL_REGISTRY_IMAGE_APP}
