@@ -19,6 +19,8 @@ public interface UserService {
 
     Boolean isFollowed(Long userId, Long anotherUserId);
 
+    UserData findById(Long userId);
+
     Page<UserData> findByUsername(String username, Pageable pageable);
 
     void updateProfile(Long userId, UserData newData);
