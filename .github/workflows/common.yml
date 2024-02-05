@@ -1,0 +1,42 @@
+name: Common pipeline
+
+on:
+  workflow_call:
+    inputs:
+      image:
+        type: string
+        required: true
+      tag:
+        type: string
+        required: true
+
+jobs:
+  build-and-push:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Clean and build without tests
+      run: mvn clean package -DskipTests
+
+    - name: Run docker build and add tags
+      run: |
+        docker build -t ${{ secrets.REGISTRY }}/${{ inputs.image }}:${{ inputs.tag }} -f backend-from-jar.dockerfile .
+
+    - name: Login to GitHub Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ${{ secrets.REGISTRY }}
+        username: ${{ secrets.REGISTRY_USERNAME }}
+        password: ${{ secrets.REGISTRY_PASSWORD }}
+
+    - name: Push docker to registry
+      run: |
+        docker push ${{ secrets.REGISTRY }}/${{ inputs.image }}:${{ inputs.tag }}
+
+    - name: Remove local images
+      if: always()
+      run: |
+        docker image prune -f

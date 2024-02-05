@@ -1,0 +1,59 @@
+name: Development
+
+on:
+  pull_request:
+
+
+jobs:
+  namer:
+    runs-on: self-hosted
+
+    outputs:
+      tag: ${{ steps.name.outputs.tag }}
+      repository: ${{ github.event.repository.name }}
+
+    steps:
+      - name: Get repository name & branch name
+        id: name
+        run: |-
+          branch=${{ github.event.pull_request.head.ref }}
+          tag="${branch////-}"
+          echo "tag=${tag}"
+          echo "tag=${tag}" >> $GITHUB_OUTPUT
+
+  build-push:
+    needs: namer
+
+    uses: ./.github/workflows/common.yml
+
+    with:
+      image: ${{ needs.namer.outputs.repository }}
+      tag: ${{ needs.namer.outputs.tag }}
+
+    secrets: inherit
+
+  deploy:
+    runs-on: self-hosted
+
+    needs:
+      - namer
+      - build-push
+
+    if: github.ref_name == 'master'
+
+    steps:
+      - name: Run SSH commands
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script: |-
+            cd ${{ env.project_path }}
+            git pull
+            source ./scripts/export_env.sh ${{ env.env_path }}
+            source ./scripts/compose_incl.sh
+            ${DOCKER_COMPOSE} pull
+            ${DOCKER_COMPOSE} up -d
+
