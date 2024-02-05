@@ -18,7 +18,7 @@ jobs:
       - name: Get repository name & branch name
         id: name
         run: |-
-          branch=${{ github.event.pull_request.head.ref }}
+          branch=${{ github.head_ref || github.ref_name }}
           tag="${branch////-}"
           echo "tag=${tag}"
           echo "tag=${tag}" >> $GITHUB_OUTPUT
