@@ -5,7 +5,6 @@ import 'package:bluster_mobile/common/post_card/presentation/view_model/post_car
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
-import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -65,14 +64,16 @@ class _FeedScreenState extends State<FeedScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: viewModel.refresh,
-        child: ScrollPaginationWidget(
+        child: ScrollPaginationWidget<PostCardModel>(
+          scrollController: ScrollController(),
           onLastPage: () {},
           fetchData: viewModel.getFeed,
           increasePage: () {
             viewModel.page++;
           },
-          totalElements: viewModel.feedModel.totalElements ?? 0,
-          content: viewModel.feedModel.content,
+          totalElements: viewModel.feedEntity.totalElements ?? 0,
+          content: viewModel.postsCardModel,
+          isMainScroll: true,
           itemBuilder: (data) {
             return Container(
               padding: const EdgeInsets.only(
@@ -82,19 +83,8 @@ class _FeedScreenState extends State<FeedScreen> {
               child: ChangeNotifierProvider(
             create: (_) => PostCardViewModel(),
             child: PostCardWidget(
-                data: PostCardModel(
-                    discussionId: data["discussionId"] ?? 1,
-                    name: data["name"] ?? "name",
-                    userId: data["userId"],
-                    title: data["title"] ?? "title",
-                    text: data["text"] ?? "text",
-                    createdDate: DateTime.now(), // TODO исправить
-                    commentsAmount: data["id"] ?? 1, // Временно для тестов
-                    viewsAmount: data["watchAmount"] ?? 0,
-                    likesAmount: data["countLikes"] ?? 0,
-                    image: "image",
-                    color: getEnumColorFromString(data["discussionDesign"])
-                ), onCommentsPressed: (discussionId){
+                data: data,
+              onCommentsPressed: (discussionId){
                   Navigator.pushNamed(context, NavRoute.comments.name, arguments: {'discussionId': discussionId});
               },
               ),

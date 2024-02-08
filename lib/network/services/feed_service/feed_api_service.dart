@@ -4,18 +4,18 @@ import 'package:chopper/chopper.dart';
 
 part 'feed_api_service.chopper.dart';
 
-@ChopperApi(baseUrl: "/api/v1")
+@ChopperApi(baseUrl: "/api/v1/feed")
 abstract class FeedApiService extends ChopperService {
-  @Get(path: "/feed?page={page}&countOnPage={countOnPage}")
+  @Get()
   Future<Response> getHomeFeed(
-      @Path("page") int page,
-      @Path("countOnPage") int countOnPage,
+      @Query("page") int page,
+      @Query("countOnPage") int countOnPage,
       );
 
-  @Get(path: "/feed/subscriptions?page={page}&countOnPage={countOnPage}")
+  @Get(path: "/subscriptions")
   Future<Response> getSubsFeed(
-      @Path("page") int page,
-      @Path("countOnPage") int countOnPage
+      @Query("page") int page,
+      @Query("countOnPage") int countOnPage
       );
 
   static FeedApiService create() {
