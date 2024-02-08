@@ -2,10 +2,12 @@ import 'package:bluster_mobile/common/post_card/presentation/resources/PostCardS
 import 'package:bluster_mobile/common/post_card/presentation/ui/reaction_enum.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/core/ui/snackbar_message.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -59,13 +61,23 @@ class _PostCardWidgetState extends State<PostCardWidget> {
           children: [
             Row(
               children: [
-                const Icon(Icons.account_circle),
-                const SizedBox(width: 7.0),
-                Text(widget.data.name,
-                    style: getTheme()
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: AppColors.black)),
+                InkWell(
+                  onTap: () {
+                    Navigator.pushNamed(context, "/profile",arguments: ProfileArgs(accountType: AccountType.other, userId: widget.data.userId));
+                  },
+                  child: Row(
+                    children: [
+                      const Icon(Icons.account_circle),
+                      const SizedBox(width: 7.0),
+                      Text(widget.data.name,
+                          style: getTheme()
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: AppColors.black)),
+                    ],
+                  ),
+                ),
+
                 const SizedBox(width: 7.0),
                 Text(widget.data.createdDate.toString(),
                     style: getTheme().textTheme.bodySmall),
