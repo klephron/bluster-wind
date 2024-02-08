@@ -1,7 +1,7 @@
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
-import 'package:bluster_mobile/core/network/services/voting_service/poll_voting_service.dart';
-import 'package:bluster_mobile/core/network/utils/either.dart';
-import 'package:bluster_mobile/core/network/utils/repository_request.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/services/voting_service/poll_voting_service.dart';
+import 'package:bluster_mobile/network/utils/either.dart';
+import 'package:bluster_mobile/network/utils/repository_request.dart';
 import 'package:bluster_mobile/features/discussion/domain/entity/voting_entity.dart';
 import 'package:bluster_mobile/features/discussion/domain/repositoty/voting_repository.dart';
 

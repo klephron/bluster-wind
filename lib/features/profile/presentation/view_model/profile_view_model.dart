@@ -1,7 +1,7 @@
 import 'dart:developer';
 
-import 'package:bluster_mobile/core/network/dto/profile/profile_response.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
 import 'package:bluster_mobile/features/profile/presentation/model/profile_model.dart';
@@ -52,8 +52,8 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> unfollowUser(int followId) async {
-    final response = await profileInteractorImpl.unfollowUser(followId);
+  Future<void> unfollowUser(int unfollowId) async {
+    final response = await profileInteractorImpl.unfollowUser(unfollowId);
     response.when(
         left: (left) {
           log("Error while unfollowing user.");

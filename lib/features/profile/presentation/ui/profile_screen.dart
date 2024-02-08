@@ -1,7 +1,8 @@
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget.dart';
+import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
@@ -116,7 +117,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             child: const TextField(
                               decoration: InputDecoration(
                                 hintText: "#Одежда #Свидание #ВзаимоПомощь",
-                                //Todo
+                                //Todo теги
                                 hintStyle: TextStyle(color: AppColors.black),
                                 border: InputBorder.none,
                               ),
@@ -184,15 +185,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           return Container(
                               padding: const EdgeInsets.only(
                                   left: 13.0, right: 12.0, top: 6.0),
-                              child: PostCardWidget(
-                                data: data,
-                                onCommentsPressed: (discussionId) {
-                                  Navigator.pushNamed(
-                                      context, NavRoute.comments.name,
-                                      arguments: {
-                                        'discussionId': discussionId
-                                      });
-                                },
+                              child: ChangeNotifierProvider(
+                                create: (_) => PostCardViewModel(),
+                                child: PostCardWidget(
+                                  data: data,
+                                  onCommentsPressed: (discussionId) {
+                                    Navigator.pushNamed(
+                                        context, NavRoute.comments.name,
+                                        arguments: {
+                                          'discussionId': discussionId
+                                        });
+                                  },
+                                ),
                               ));
                         }),
                     const SizedBox(height: 10.0)

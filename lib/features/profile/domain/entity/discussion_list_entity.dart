@@ -1,5 +1,5 @@
-import 'package:bluster_mobile/core/ui/post_card/poll_design_color_enum.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
 
 class DiscussionListEntity {
   int? totalElements;
@@ -19,21 +19,21 @@ class DiscussionListEntity {
   //преобразование в PostCardModel для отображения
   List<PostCardModel> convertToPostCardList() {
     return content.map((contentItem) {
-          return PostCardModel(
-            id: contentItem.discussionId ?? 0,
-            name: contentItem.createdBy ?? 'Unknown',
-            title: contentItem.title ?? 'Unknown',
-            text: contentItem.text ?? 'Unknown',
-            createdDate: DateTime.fromMillisecondsSinceEpoch(
-                (contentItem.createdDate! * 1000).round()),
-            commentsAmount: contentItem.countOfComments ?? 0,
-            viewsAmount: contentItem.watchCount ?? 0,
-            votesAmount: contentItem.countLikes ?? 0,
-            image: 'Image',
-            color:
-                getEnumColorFromString(contentItem.discussionDesign ?? "BLACK"),
-          );
-        }).toList();
+      return PostCardModel(
+        discussionId: contentItem.discussionId ?? 0,
+        name: contentItem.createdBy ?? 'Unknown',
+        userId: contentItem.userId ?? 0,
+        title: contentItem.title ?? 'Unknown',
+        text: contentItem.text ?? 'Unknown',
+        createdDate: DateTime.fromMillisecondsSinceEpoch(
+            ((contentItem.createdDate ?? 0) * 1000).round()),
+        commentsAmount: contentItem.countOfComments ?? 0,
+        viewsAmount: contentItem.watchCount ?? 0,
+        likesAmount: contentItem.countLikes ?? 0,
+        image: 'Image',
+        color: getEnumColorFromString(contentItem.discussionDesign ?? "BLACK"),
+      );
+    }).toList();
   }
 }
 
@@ -42,6 +42,7 @@ class Content {
   String? title;
   String? text;
   String? createdBy;
+  int? userId;
   double? createdDate;
   String? discussionDesign;
   bool? isPollInside;
@@ -56,6 +57,7 @@ class Content {
       this.title,
       this.text,
       this.createdBy,
+      this.userId,
       this.createdDate,
       this.discussionDesign,
       this.isPollInside,

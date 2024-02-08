@@ -1,5 +1,5 @@
 
-import '../../core/network/dto/create_post/create_post_request.dart';
+import '../../network/dto/create_post/create_post_request.dart';
 import '../../features/create_post/domain/entity/create_post_entity.dart';
 
 extension CreatePostEntityToRequest on CreatePostEntity {
