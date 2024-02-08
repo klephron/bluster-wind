@@ -1,6 +1,7 @@
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
+import 'package:bluster_mobile/core/utils/token_type.dart';
 import 'package:bluster_mobile/features/authorization/presentation/ui/auth_page.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/ui/comments_list_screen.dart';
@@ -22,7 +23,7 @@ class MainApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    String token = spStorage.getToken() ?? "";
+    String token = spStorage.getToken(TokenType.ACCESS_TOKEN) ?? "";
     String initialRoute =
         (token == "") ? NavRoute.auth.name : NavRoute.feed.name;
     return MaterialApp(
