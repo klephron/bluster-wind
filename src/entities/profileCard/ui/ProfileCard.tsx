@@ -10,10 +10,11 @@ interface ProfileCardProps {
   location: UserDTO["location"];
   birthDate: UserDTO["birthDate"];
   self: boolean;
+  className?: string;
 }
 
-export const ProfileCard = ({ username, sex, location, birthDate, self }: ProfileCardProps) => {
-  const borderClasses = "w-80 h-[101px] border border-stroke rounded-md rounded-s-[50.5px] m-1";
+export const ProfileCard = ({ username, sex, location, birthDate, self, className }: ProfileCardProps) => {
+  const borderClasses = "h-[101px] border border-stroke rounded-md rounded-s-[50.5px] m-1";
   const layoutClasses = "flex justify-between relative";
 
   const getAge = () => {
@@ -32,7 +33,7 @@ export const ProfileCard = ({ username, sex, location, birthDate, self }: Profil
   };
 
   return (
-    <div className={classNames(borderClasses, layoutClasses)}>
+    <div className={classNames(borderClasses, layoutClasses, className)}>
       <div className="flex flex-row gap-3">
         <Avatar size="large" className="m-[-1px]" />
         <div className="flex flex-col py-2">

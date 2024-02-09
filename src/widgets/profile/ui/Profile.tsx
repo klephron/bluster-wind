@@ -33,8 +33,9 @@ export const Profile = observer(() => {
   const { sex, location, birthDate, followings, followers } = profile;
   const tmpText = "У меня завтра свидание, так что этот опрос может решить мое будущее, помогите ╥﹏╥";
   return (
-    <div className="w-full flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4">
       <ProfileCard
+        className="w-full"
         username={username}
         // ! Костыль. У AnotherUserDTO пол это всё ещё string
         sex={sex as UserDTOSexEnum}
@@ -49,7 +50,7 @@ export const Profile = observer(() => {
         followers={followers}
         sex={sex as UserDTOSexEnum}
       />
-      <TagGroup labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
+      <TagGroup className="w-full" labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
       <UserDiscussions username={username} />
     </div>
   );

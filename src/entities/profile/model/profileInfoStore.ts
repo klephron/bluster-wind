@@ -1,6 +1,6 @@
 import { UserDTO } from "@shared/api/generatedApi";
 import { api } from "@shared/api/initApi";
-import { getAuthToken, setAuthToken } from "@shared/lib/sessionStorageUtils";
+import { clearAuthToken, getAuthToken, setAuthToken } from "@shared/lib/sessionStorageUtils";
 import { makeAutoObservable } from "mobx";
 
 export class ProfileInfoStore {
@@ -31,6 +31,11 @@ export class ProfileInfoStore {
     const token = (data as any).token;
     setAuthToken(token);
     return await this.fetchUserInfo();
+  };
+
+  logout = () => {
+    clearAuthToken();
+    this.user = null;
   };
 
   get user() {
