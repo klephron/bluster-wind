@@ -21,9 +21,9 @@ jobs:
           script_stop: true
           script: |-
             cd ${{ env.project_path }}
-            echo git pull ${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }}
-            echo source ./scripts/export_env.sh ${{ env.env_path }}
-            echo source ./scripts/compose_incl.sh
+            git pull ${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }}
+            source ./scripts/export_env.sh ${{ env.env_path }}
+            source ./scripts/compose_incl.sh
             echo ${DOCKER_COMPOSE} down --volumes
             echo ${DOCKER_COMPOSE} up -d
 
