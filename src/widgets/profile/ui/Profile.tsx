@@ -50,7 +50,7 @@ export const Profile = observer(() => {
         followers={followers}
         sex={sex as UserDTOSexEnum}
       />
-      <TagGroup className="w-full" labelName="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
+      <TagGroup label="Любимые теги" tags={["Лол", "Кек", "Чебурек"]} />
       <UserDiscussions username={username} />
     </div>
   );
