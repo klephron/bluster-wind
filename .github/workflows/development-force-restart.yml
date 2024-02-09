@@ -21,8 +21,8 @@ jobs:
           script_stop: true
           script: |-
             cd ${{ env.project_path }}
-            git pull https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }}
-            git switch -f -c ${{ github.ref_name }} origin/${{ github.ref_name }}
+            git fetch https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }}
+            git switch -C ${{ github.ref_name }} origin/${{ github.ref_name }}
             source ./scripts/export_env.sh ${{ env.env_path }}
             source ./scripts/compose_incl.sh
             echo ${DOCKER_COMPOSE} down --volumes
