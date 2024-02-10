@@ -18,8 +18,8 @@ import static com.bluster.discussion.controller.model.CommentDTO.*;
 @NoArgsConstructor
 @JsonTypeName("Comment")
 @JsonPropertyOrder({
-    ID_PROPERTY, TEXT_PROPERTY, PARENT_COMMENT_ID_PROPERTY, USER_ID_PROPERTY, COUNT_LIKES_PROPERTY, COUNT_DISLIKES_PROPERTY,
-    CREATED_DATE
+    ID_PROPERTY, TEXT_PROPERTY, PARENT_COMMENT_ID_PROPERTY, USER_ID_PROPERTY, CREATED_BY_PROPERTY, COUNT_LIKES_PROPERTY,
+    COUNT_DISLIKES_PROPERTY, CREATED_DATE
 })
 public class CommentDTO {
 
@@ -34,6 +34,9 @@ public class CommentDTO {
 
     public static final String USER_ID_PROPERTY = "userId";
     private Long userId;
+
+    public static final String CREATED_BY_PROPERTY = "createdBy";
+    private String createdBy;
 
     public static final String COUNT_LIKES_PROPERTY = "countLikes";
     private Long countLikes;
@@ -115,6 +118,19 @@ public class CommentDTO {
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    @JsonProperty(CREATED_BY_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    @Schema(example = "JhonD", description = "this field equals \"me\" when its own comment")
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    @JsonProperty(CREATED_BY_PROPERTY)
+    @JsonInclude(value = JsonInclude.Include.ALWAYS)
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
 
     @JsonProperty(CREATED_DATE)

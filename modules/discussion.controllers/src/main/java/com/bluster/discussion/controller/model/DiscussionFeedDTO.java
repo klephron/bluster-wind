@@ -198,7 +198,7 @@ public class DiscussionFeedDTO {
 
     @JsonProperty(CREATED_BY_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    @Schema(example = "MyUniqueUsername")
+    @Schema(example = "MyUniqueUsername", description = "this field equals \"me\" when its own discussion")
     public String getCreatedBy() {
         return createdBy;
     }

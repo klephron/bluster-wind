@@ -1,8 +1,9 @@
 package com.bluster.discussion.controller.mapper;
 
+import com.bluster.discussion.controller.model.DiscussionDTO;
 import com.bluster.discussion.controller.model.DiscussionFeedDTO;
 import com.bluster.discussion.model.DiscussionData;
-import com.bluster.discussion.controller.model.DiscussionDTO;
+import com.bluster.user.controller.service.UserAuthService;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.PropertyMap;
 import org.springframework.stereotype.Component;
@@ -10,7 +11,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class DiscussionMapper extends ModelMapper {
 
-    public DiscussionMapper() {
+    private final UserAuthService userAuthService;
+
+    public DiscussionMapper(UserAuthService userAuthService) {
+        this.userAuthService = userAuthService;
+
         this.addMappings(new PropertyMap<DiscussionData, DiscussionFeedDTO>() {
             @Override
             protected void configure() {
@@ -33,10 +38,18 @@ public class DiscussionMapper extends ModelMapper {
     }
 
     public DiscussionDTO mapFromDiscussionData(DiscussionData discussionData) {
-        return map(discussionData, DiscussionDTO.class);
+        DiscussionDTO discussionDTO = map(discussionData, DiscussionDTO.class);
+        if(discussionDTO.getUserId().equals(userAuthService.getUserId())) {
+            discussionDTO.setCreatedBy("me");
+        }
+        return discussionDTO;
     }
 
     public DiscussionFeedDTO mapToDiscussionFeedDTO(DiscussionData discussionData) {
-        return map(discussionData, DiscussionFeedDTO.class);
+        DiscussionFeedDTO discussionFeedDTO = map(discussionData, DiscussionFeedDTO.class);
+        if(discussionFeedDTO.getUserId().equals(userAuthService.getUserId())) {
+            discussionFeedDTO.setCreatedBy("me");
+        }
+        return discussionFeedDTO;
     }
 }
