@@ -21,6 +21,6 @@ abstract class AuthApiService extends ChopperService {
   );
 
   static AuthApiService create() {
-    return _$AuthApiService(chopperClient);
+    return _$AuthApiService(tokenClient);
   }
 }

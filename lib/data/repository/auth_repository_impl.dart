@@ -20,7 +20,7 @@ class AuthRepositoryImpl extends RepositoryRequest implements AuthRepository {
       if (right == null) {
         return Either.left(DataError.noData());
       }
-      TokenResponse result = right as TokenResponse;
+      TokenResponse result = TokenResponse.fromJson(right);
       spStorage.setToken(result.accessToken ?? "", TokenType.ACCESS_TOKEN);
       spStorage.setToken(result.refreshToken ?? "", TokenType.REFRESH_TOKEN);
       return Either.right(true);
