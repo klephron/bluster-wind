@@ -13,4 +13,6 @@ class ProfileStrings{
 
   static String byDate = "по дате";
   static String byPopularity = "по популярности";
+
+  static String editProfile = "Редактировать профиль";
 }

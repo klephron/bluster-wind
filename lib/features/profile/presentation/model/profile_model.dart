@@ -3,6 +3,9 @@ import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 class ProfileModel {
   int? id;
   String? username;
+  String? firstname;
+  String? lastname;
+  String? aboutMe;
   String? email;
   String? phone;
   DateTime? birthDate;
@@ -17,6 +20,9 @@ class ProfileModel {
   ProfileModel(
       {this.id = 0,
         this.username = "",
+        this.firstname = "",
+        this.lastname = "",
+        this.aboutMe = "",
         this.email = "",
         this.phone = "",
         this.birthDate,
@@ -32,6 +38,9 @@ class ProfileModel {
   void updateProfile(ProfileResponse response) {
     id = response.id ?? id;
     username = response.username ?? username;
+    firstname = response.firstname ?? firstname;
+    lastname = response.lastname ?? lastname;
+    aboutMe = response.aboutMe ?? aboutMe;
     email = response.email ?? email;
     phone = response.phone ?? phone;
     birthDate = DateTime.fromMillisecondsSinceEpoch((response.birthDate! * 1000 ).round());

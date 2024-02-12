@@ -1,5 +1,7 @@
+import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/discussions_list_response.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
+import 'package:bluster_mobile/network/dto/profile/edit_profile_request.dart';
 
 extension DiscussionListToEntity on DiscussionsListResponse {
   DiscussionListEntity toEntity() {
@@ -44,6 +46,21 @@ extension CommentsToEntity on CommentsResponse {
         countLikes: countLikes,
         countDislikes: countDislikes,
         createdDate: createdDate
+    );
+  }
+}
+
+extension EditProfileEntityToRequest on EditProfileEntity {
+  EditProfileRequest toRequest() {
+    return EditProfileRequest(
+      firstname: firstname,
+      lastname: lastname,
+      aboutMe: aboutMe,
+      email: email,
+      birthDate: birthDate?.toUtc().millisecondsSinceEpoch ?? 0,
+      sex: sex,
+      location: location,
+      accountType: accountType
     );
   }
 }

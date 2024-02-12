@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
@@ -94,6 +95,19 @@ class ProfileViewModel extends ChangeNotifier {
           final result = right as DiscussionListEntity;
           discussionsListEntity.updateDiscussionList(result);
           postsCardModel = discussionsListEntity.convertToPostCardList();
+        }
+    );
+    notifyListeners();
+  }
+
+  Future<void> editProfile(EditProfileEntity entity) async {
+    final response = await profileInteractorImpl.editProfile(entity);
+    response.when(
+        left: (left) {
+          log("Error while editing profile.");
+        },
+        right: (right){
+          log("Profile edited successful.");
         }
     );
     notifyListeners();
