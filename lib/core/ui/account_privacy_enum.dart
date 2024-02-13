@@ -1,0 +1,4 @@
+
+enum AccountPrivacy{
+  PUBLIC, PRIVATE
+}

@@ -1,26 +1,37 @@
-
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 
 class DataFormField extends StatefulWidget {
   final String hint;
+  final String? text;
   final ValueChanged<String>? onChanged;
   final TextInputType? inputType;
-  const DataFormField(
-      {Key? key,
-      required this.hint,
-      this.onChanged,
-      this.inputType,})
-      : super(key: key);
+
+  const DataFormField({
+    Key? key,
+    required this.hint,
+    this.text,
+    this.onChanged,
+    this.inputType,
+  }) : super(key: key);
 
   @override
   State<DataFormField> createState() => _DataFormFieldState();
 }
 
 class _DataFormFieldState extends State<DataFormField> {
+  final TextEditingController _textController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
+    _textController.value = TextEditingValue(
+      text: widget.text ?? "",
+      selection: TextSelection.fromPosition(
+        TextPosition(offset: widget.text?.length ?? 0),
+      ),
+    );
+
     return Container(
       margin: const EdgeInsets.only(
           top: Dimen.paddingVertical13,
@@ -37,6 +48,7 @@ class _DataFormFieldState extends State<DataFormField> {
           ),
           Expanded(
             child: TextField(
+              controller: _textController,
               keyboardType: widget.inputType,
               decoration: InputDecoration(
                 hintText: widget.hint,

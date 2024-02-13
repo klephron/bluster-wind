@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/ui/gender_enum.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
@@ -29,7 +30,7 @@ class _SubscribersCardWidgetState extends State<SubscribersCardWidget> {
           children: [
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: viewModel.profileModel.sex == "male"
+              child: viewModel.profileModel.sex == GenderEnum.MALE
                   ? SvgPicture.asset("assets/boy_icon.svg")
                   : SvgPicture.asset("assets/girl_icon.svg"),
             ),

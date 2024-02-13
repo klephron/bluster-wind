@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/ui/gender_enum.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 
 class ProfileModel {
@@ -9,7 +10,7 @@ class ProfileModel {
   String? email;
   String? phone;
   DateTime? birthDate;
-  String? sex;
+  GenderEnum? sex;
   String? location;
   int? followers;
   int? followings;
@@ -26,7 +27,7 @@ class ProfileModel {
         this.email = "",
         this.phone = "",
         this.birthDate,
-        this.sex = "",
+        this.sex,
         this.location = "",
         this.followers = 0,
         this.followings = 0,
@@ -44,7 +45,7 @@ class ProfileModel {
     email = response.email ?? email;
     phone = response.phone ?? phone;
     birthDate = DateTime.fromMillisecondsSinceEpoch((response.birthDate! * 1000 ).round());
-    sex = response.sex ?? sex;
+    sex = response.sex == null ? sex : response.sex == GenderEnum.MALE.name ? GenderEnum.MALE : GenderEnum.FEMALE;
     location = response.location ?? location;
     followers = response.followers ?? followers;
     followings = response.followings ?? followings;

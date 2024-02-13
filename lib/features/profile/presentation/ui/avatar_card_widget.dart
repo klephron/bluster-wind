@@ -52,7 +52,7 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(viewModel.profileModel.sex ?? "",
+                        Text(viewModel.profileModel.sex?.name ?? "",
                             style: getTheme().textTheme.bodyMedium),
                         const SizedBox(height: 5.0),
                         Text(viewModel.profileModel.location ?? "",

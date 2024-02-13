@@ -71,8 +71,9 @@ class _CreatePostScreen extends StatelessWidget {
               onPressed: viewModel.createPostModel.isButtonEnabled
                   ? () async {
                       await viewModel.createPost();
-                      if (context.mounted && viewModel.isSuccess)
+                      if (context.mounted && viewModel.isSuccess) {
                         Navigator.pop(context);
+                      }
                     }
                   : null,
               child: Text(

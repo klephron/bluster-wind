@@ -1,4 +1,5 @@
-
+import 'package:bluster_mobile/core/ui/account_privacy_enum.dart';
+import 'package:bluster_mobile/core/ui/gender_enum.dart';
 import 'package:bluster_mobile/features/profile/presentation/model/profile_model.dart';
 
 class EditProfileEntity {
@@ -7,19 +8,19 @@ class EditProfileEntity {
   String? aboutMe;
   String? email;
   DateTime? birthDate;
-  String? sex;
+  GenderEnum? sex;
   String? location;
-  String? accountType;
+  AccountPrivacy? accountPrivacy;
 
   EditProfileEntity(
       {this.firstname,
-        this.lastname,
-        this.aboutMe,
-        this.email,
-        this.birthDate,
-        this.sex,
-        this.location,
-        this.accountType});
+      this.lastname,
+      this.aboutMe,
+      this.email,
+      this.birthDate,
+      this.sex,
+      this.location,
+      this.accountPrivacy});
 
   void updateProfileEntity(ProfileModel profileModel) {
     firstname = profileModel.firstname ?? "";
@@ -27,8 +28,10 @@ class EditProfileEntity {
     aboutMe = profileModel.aboutMe ?? "";
     email = profileModel.email ?? "";
     birthDate = profileModel.birthDate;
-    sex = profileModel.sex ?? "";
+    sex = profileModel.sex;
     location = profileModel.location;
-    accountType = profileModel.accountType;
+    accountPrivacy = profileModel.accountType == AccountPrivacy.PUBLIC.name
+        ? AccountPrivacy.PUBLIC
+        : AccountPrivacy.PRIVATE;
   }
 }

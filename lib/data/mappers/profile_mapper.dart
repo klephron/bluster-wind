@@ -58,9 +58,9 @@ extension EditProfileEntityToRequest on EditProfileEntity {
       aboutMe: aboutMe,
       email: email,
       birthDate: birthDate?.toUtc().millisecondsSinceEpoch ?? 0,
-      sex: sex,
+      sex: sex?.name,
       location: location,
-      accountType: accountType
+      accountType: accountPrivacy?.name
     );
   }
 }
