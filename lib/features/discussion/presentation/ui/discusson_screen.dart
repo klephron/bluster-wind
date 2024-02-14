@@ -1,20 +1,22 @@
-import 'package:bluster_mobile/features/discussion/ui/created_poll.dart';
-import 'package:bluster_mobile/features/discussion/resources/strings.dart';
-import 'package:bluster_mobile/features/discussion/ui/tags.dart';
-import 'package:bluster_mobile/features/discussion/ui/user_comment.dart';
+import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
+import 'package:bluster_mobile/features/discussion/presentation/ui/created_poll.dart';
+import 'package:bluster_mobile/features/discussion/presentation/ui/tags.dart';
+import 'package:bluster_mobile/features/discussion/presentation/ui/user_comment.dart';
+import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-class DiscussionWindow extends StatefulWidget {
-  const DiscussionWindow({super.key});
+class DiscussionScreen extends StatefulWidget {
+  const DiscussionScreen({super.key});
 
   @override
-  State<DiscussionWindow> createState() => _DiscussionWindowState();
+  State<DiscussionScreen> createState() => _DiscussionScreenState();
 }
 
-class _DiscussionWindowState extends State<DiscussionWindow> {
+class _DiscussionScreenState extends State<DiscussionScreen> {
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,7 +31,7 @@ class _DiscussionWindowState extends State<DiscussionWindow> {
           leading: IconButton(
             icon: SvgPicture.asset("assets/close_icon.svg"),
             onPressed: () {
-              //Todo
+              Navigator.pop(context);
             },
           ),
         ),
@@ -41,14 +43,22 @@ class _DiscussionWindowState extends State<DiscussionWindow> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(DiscussionStrings.header,
-                        style: getTheme().textTheme.titleMedium),
-                    Text(DiscussionStrings.main_text_survey,
-                        style: getTheme().textTheme.bodyMedium),
+                    Text(
+                      "DiscussionStrings.header",
+                      style: getTheme().textTheme.bodyMedium?.copyWith(
+                            color: AppColors.black,
+                          ),
+                    ),
+                    Text(
+                      "DiscussionStrings.main_text_survey",
+                      style: getTheme().textTheme.bodyMedium?.copyWith(
+                          color: AppColors.blackMainText
+                      ),
+                    ),
                     PollWidget(
                       options: [
-                        PollOption(text: DiscussionStrings.option1),
-                        PollOption(text: DiscussionStrings.option2),
+                        PollOption(text: "DiscussionStrings.option1"),
+                        PollOption(text: "DiscussionStrings.option2"),
                       ],
                     ),
                     SizedBox(

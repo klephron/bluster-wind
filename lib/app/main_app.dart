@@ -7,6 +7,7 @@ import 'package:bluster_mobile/features/comments_list/presentation/ui/comments_l
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/discussion/presentation/ui/discusson_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
@@ -23,8 +24,8 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String token = spStorage.getToken() ?? "";
-    String initialRoute =
-        (token == "") ? NavRoute.auth.name : NavRoute.feed.name;
+    //String initialRoute = (token == "") ? NavRoute.auth.name : NavRoute.feed.name;
+    String initialRoute = "/disc";
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
@@ -62,7 +63,8 @@ class MainApp extends StatelessWidget {
         NavRoute.comments.name: (context) => ChangeNotifierProvider(
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
-            )
+            ),
+        "/disc": (context) => const DiscussionScreen() // TODO !!!!!!!!!!!
       },
     );
   }

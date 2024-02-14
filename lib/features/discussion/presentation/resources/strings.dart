@@ -1,9 +1,6 @@
 class DiscussionStrings {
   static String survey = 'Опрос';
-  static String header = 'Заголовок';
-  static String main_text_survey = 'Основной текст';
-  static String option1 = 'Вариант 1';
-  static String option2 = 'Вариант 2';
+
   static String button_text = 'Посмотреть результаты';
   static String notes = 'Заметки автора';
   static String long_notes =
