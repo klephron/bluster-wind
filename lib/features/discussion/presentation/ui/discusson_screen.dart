@@ -1,12 +1,15 @@
+import 'package:bluster_mobile/features/discussion/domain/entity/discussion_entity.dart';
 import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/created_poll.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/tags.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/user_comment.dart';
+import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 
 class DiscussionScreen extends StatefulWidget {
   const DiscussionScreen({super.key});
@@ -16,26 +19,59 @@ class DiscussionScreen extends StatefulWidget {
 }
 
 class _DiscussionScreenState extends State<DiscussionScreen> {
+  late DiscussionViewModel viewModel;
+  @override
+  void initState() {
+    final discussionId = 123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
+    Provider.of<DiscussionViewModel>(context, listen: false).getDiscussionById(discussionId);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<DiscussionViewModel>(context);
+    final discussionId = 123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
+
+
+    List<PollOption> buildPollOptions() {
+      List<PollOption> result = [];
+      List<PollOptions>? pollOptions =
+          viewModel.discussionEntity.poll?.pollPages?.firstOrNull?.pollOptions;
+      if (pollOptions != null) {
+        for (final option in pollOptions) {
+          if (option.title != null && option.title!.isNotEmpty) {
+            result.add(PollOption(text: option.title!));
+          }
+          else {
+            return List.empty();
+          }
+        }
+        return result;
+      }
+      else {
+        return List.empty();
+      }
+    }
+
     return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            DiscussionStrings.survey,
-            style: getTheme().textTheme.bodyMedium,
-          ),
-          titleSpacing: 0,
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          leading: IconButton(
-            icon: SvgPicture.asset("assets/close_icon.svg"),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
+      appBar: AppBar(
+        title: Text(
+          DiscussionStrings.survey,
+          style: getTheme().textTheme.bodyMedium,
         ),
-        body: SingleChildScrollView(
+        titleSpacing: 0,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        leading: IconButton(
+          icon: SvgPicture.asset("assets/close_icon.svg"),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: RefreshIndicator(
+        onRefresh: () => viewModel.refresh(discussionId),
+        child: SingleChildScrollView(
           child: Padding(
               padding: const EdgeInsets.symmetric(
                   horizontal: Dimen.paddingHorizontal13),
@@ -44,22 +80,21 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      "DiscussionStrings.header",
+                      viewModel.discussionEntity.title ?? "",
                       style: getTheme().textTheme.bodyMedium?.copyWith(
                             color: AppColors.black,
                           ),
                     ),
                     Text(
-                      "DiscussionStrings.main_text_survey",
-                      style: getTheme().textTheme.bodyMedium?.copyWith(
-                          color: AppColors.blackMainText
-                      ),
+                      viewModel.discussionEntity.text ?? "",
+                      style: getTheme()
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: AppColors.blackMainText),
                     ),
                     PollWidget(
-                      options: [
-                        PollOption(text: "DiscussionStrings.option1"),
-                        PollOption(text: "DiscussionStrings.option2"),
-                      ],
+                      options: buildPollOptions()
+
                     ),
                     SizedBox(
                       width: Dimen.width303,
@@ -77,22 +112,24 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                             ),
                           ),
                           Text(
-                            DiscussionStrings.long_notes,
+                            viewModel.discussionEntity.poll?.summary?.text ?? "",
                             style: getTheme().textTheme.bodyMedium,
                           )
                         ],
                       ),
                     ),
                     UserComment(
-                      comment: DiscussionStrings.comment_string,
-                      user_nickname: DiscussionStrings.nickname,
-                      date: DiscussionStrings.date,
+                      comment: "Commnet",
+                      userNickname: "Name",
+                      date: "Date",
                     ),
                     const Padding(
                       padding: EdgeInsets.only(top: Dimen.paddingVertical22),
                       child: PostTegs(),
                     ),
                   ])),
-        ));
+        ),
+      ),
+    );
   }
 }

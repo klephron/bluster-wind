@@ -8,10 +8,10 @@ import 'package:flutter/material.dart';
 class PollWidget extends StatefulWidget {
   final List<PollOption> options;
 
-  PollWidget({required this.options});
+  const PollWidget({super.key, required this.options});
 
   @override
-  _PollWidgetState createState() => _PollWidgetState();
+  State<PollWidget> createState() => _PollWidgetState();
 }
 
 class _PollWidgetState extends State<PollWidget> {

@@ -8,6 +8,7 @@ import 'package:bluster_mobile/features/comments_list/presentation/view_model/co
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/discusson_screen.dart';
+import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
@@ -64,7 +65,9 @@ class MainApp extends StatelessWidget {
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
             ),
-        "/disc": (context) => const DiscussionScreen() // TODO !!!!!!!!!!!
+        "/disc": (context) => ChangeNotifierProvider(
+            create: (context) => DiscussionViewModel(),
+            child: const DiscussionScreen()) // TODO !!!!!!!!!!!
       },
     );
   }

@@ -7,14 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class UserComment extends StatefulWidget {
-  String comment;
-  String user_nickname;
-  String date;
+  final String comment;
+  final String userNickname;
+  final String date;
 
-  UserComment({
+  const UserComment({
     super.key,
     required this.comment,
-    required this.user_nickname,
+    required this.userNickname,
     required this.date,
   });
 
@@ -36,7 +36,7 @@ class _UserCommentState extends State<UserComment> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(
-                DiscussionStrings.comments_count,
+                "0",
                 style: getTheme().textTheme.bodySmall,
               ),
             ),
@@ -45,7 +45,7 @@ class _UserCommentState extends State<UserComment> {
               icon: SvgPicture.asset("assets/arrow_up.svg"),
               iconSize: 20,
             ),
-            Text(DiscussionStrings.raiting,
+            Text("0",
                 style: getTheme().textTheme.bodySmall),
             IconButton(
               onPressed: () {},
@@ -64,13 +64,13 @@ class _UserCommentState extends State<UserComment> {
             CommentString(
                 comment: widget.comment,
                 date: widget.date,
-                nickname: widget.user_nickname),
+                nickname: widget.userNickname),
             Padding(
               padding: const EdgeInsets.only(bottom: 15),
               child: CommentString(
                   comment: widget.comment,
                   date: widget.date,
-                  nickname: widget.user_nickname),
+                  nickname: widget.userNickname),
             )
           ]),
         ),

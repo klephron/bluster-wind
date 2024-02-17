@@ -29,6 +29,23 @@ class DiscussionEntity {
       this.comments,
       this.watchCount,
       this.poll});
+
+  void updateDiscussionEntity(DiscussionEntity entity){
+    discussionId = entity.discussionId ?? discussionId;
+    title = entity.title ?? title;
+    text = entity.text ?? text;
+    createdBy = entity.createdBy ?? createdBy;
+    userId = entity.userId ?? userId;
+    createdDate = entity.createdDate ?? createdDate;
+    discussionDesign = entity.discussionDesign ?? discussionDesign;
+    isPollInside = entity.isPollInside ?? isPollInside;
+    tags = entity.tags ?? tags;
+    countLikes = entity.countLikes ?? countLikes;
+    countOfComments = entity.countOfComments ?? countOfComments;
+    comments = entity.comments ?? comments;
+    watchCount = entity.watchCount ?? watchCount;
+    poll = entity.poll ?? poll;
+  }
 }
 
 class Tags {

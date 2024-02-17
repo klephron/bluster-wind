@@ -1,5 +1,4 @@
 import 'package:bluster_mobile/core/ui/default_comment.dart';
-import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -83,7 +82,7 @@ class _NotificationCommentState extends State<NotificationComment> {
               icon: SvgPicture.asset("assets/arrow_up.svg"),
               iconSize: 20,
             ),
-            Text(DiscussionStrings.raiting,
+            Text("DiscussionStrings.raiting",
                 style: getTheme().textTheme.bodySmall),
             IconButton(
               onPressed: () {},
@@ -98,14 +97,14 @@ class _NotificationCommentState extends State<NotificationComment> {
                 iconSize: 20,
               ),
             ),
-            Text(DiscussionStrings.raiting,
+            Text("DiscussionStrings.raiting",
                 style: getTheme().textTheme.bodySmall),
             IconButton(
               onPressed: () {},
               icon: SvgPicture.asset("assets/eye.svg"),
               iconSize: 20,
             ),
-            Text(DiscussionStrings.raiting,
+            Text("DiscussionStrings.raiting",
                 style: getTheme().textTheme.bodySmall)
           ],
         ),

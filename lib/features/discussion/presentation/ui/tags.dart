@@ -15,6 +15,7 @@ class _PostTegsState extends State<PostTegs> {
   @override
   Widget build(BuildContext context) {
     return Column(
+
       children: [
         Align(
           alignment: Alignment.bottomLeft,
@@ -35,7 +36,7 @@ class _PostTegsState extends State<PostTegs> {
                 right: 100,
                 left: 15),
             child: Text(
-              DiscussionStrings.tags_string,
+              "DiscussionStrings .tags_ string",
               style: getTheme().textTheme.bodyMedium,
             ),
           ),
