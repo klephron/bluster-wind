@@ -21,7 +21,7 @@ jobs:
           script_stop: true
           script: |-
             cd ${{ env.project_path }}
-            git pull https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }} ${{github.ref_name}}:${{github.ref_name}}
+            git pull -f https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }} ${{github.ref_name}}:${{github.ref_name}}
             git checkout ${{ github.ref_name }}
             source ./scripts/export_env.sh ${{ env.env_path }}
             source ./scripts/compose_incl.sh
