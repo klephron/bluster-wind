@@ -25,6 +25,6 @@ jobs:
             git checkout ${{ github.ref_name }}
             source ./scripts/export_env.sh ${{ env.env_path }}
             source ./scripts/compose_incl.sh
-            echo ${DOCKER_COMPOSE} down --volumes
-            echo ${DOCKER_COMPOSE} up -d
+            ${DOCKER_COMPOSE} down --volumes
+            ${DOCKER_COMPOSE} up -d
 
