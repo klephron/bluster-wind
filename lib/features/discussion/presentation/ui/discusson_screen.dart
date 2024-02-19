@@ -1,8 +1,8 @@
 import 'package:bluster_mobile/features/discussion/domain/entity/discussion_entity.dart';
 import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
+import 'package:bluster_mobile/features/discussion/presentation/ui/comments_widget.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/created_poll.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/tags.dart';
-import 'package:bluster_mobile/features/discussion/presentation/ui/user_comment.dart';
 import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
@@ -20,18 +20,21 @@ class DiscussionScreen extends StatefulWidget {
 
 class _DiscussionScreenState extends State<DiscussionScreen> {
   late DiscussionViewModel viewModel;
+
   @override
   void initState() {
-    final discussionId = 123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
-    Provider.of<DiscussionViewModel>(context, listen: false).getDiscussionById(discussionId);
+    final discussionId =
+        123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
+    Provider.of<DiscussionViewModel>(context, listen: false)
+        .getDiscussionById(discussionId);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<DiscussionViewModel>(context);
-    final discussionId = 123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
-
+    final discussionId =
+        123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
 
     List<PollOption> buildPollOptions() {
       List<PollOption> result = [];
@@ -41,14 +44,12 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
         for (final option in pollOptions) {
           if (option.title != null && option.title!.isNotEmpty) {
             result.add(PollOption(text: option.title!));
-          }
-          else {
+          } else {
             return List.empty();
           }
         }
         return result;
-      }
-      else {
+      } else {
         return List.empty();
       }
     }
@@ -72,6 +73,7 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
       body: RefreshIndicator(
         onRefresh: () => viewModel.refresh(discussionId),
         child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
           child: Padding(
               padding: const EdgeInsets.symmetric(
                   horizontal: Dimen.paddingHorizontal13),
@@ -92,41 +94,63 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                           .bodyMedium
                           ?.copyWith(color: AppColors.blackMainText),
                     ),
-                    PollWidget(
-                      options: buildPollOptions()
-
-                    ),
-                    SizedBox(
-                      width: Dimen.width303,
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                top: Dimen.paddingVertical28),
-                            child: Align(
-                              alignment: Alignment.bottomLeft,
-                              child: Text(
-                                DiscussionStrings.notes,
-                                style: getTheme().textTheme.titleMedium,
-                              ),
+                    Padding(
+                        padding: const EdgeInsets.only(top: 5.0),
+                        child: PollWidget(options: buildPollOptions())),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              top: Dimen.paddingVertical28),
+                          child: Align(
+                            alignment: Alignment.bottomLeft,
+                            child: Text(
+                              DiscussionStrings.notes,
+                              style: getTheme().textTheme.titleMedium,
                             ),
                           ),
-                          Text(
-                            viewModel.discussionEntity.poll?.summary?.text ?? "",
-                            style: getTheme().textTheme.bodyMedium,
-                          )
-                        ],
-                      ),
+                        ),
+                        Text(
+                          viewModel.discussionEntity.poll?.summary?.text ??
+                              "",
+                          style: getTheme().textTheme.bodyMedium,
+                        )
+                      ],
                     ),
-                    UserComment(
-                      comment: "Commnet",
-                      userNickname: "Name",
-                      date: "Date",
+                    Row(
+                      children: [
+                        Text(
+                          DiscussionStrings.comments,
+                          style: getTheme().textTheme.bodyMedium,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            "0",
+                            style: getTheme().textTheme.bodySmall,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {},
+                          icon: SvgPicture.asset("assets/arrow_up.svg"),
+                          iconSize: 20,
+                        ),
+                        Text("0", style: getTheme().textTheme.bodySmall),
+                        IconButton(
+                          onPressed: () {},
+                          icon: SvgPicture.asset("assets/arrow_down.svg"),
+                          iconSize: 20,
+                        )
+                      ],
                     ),
+                    const CommentsWidget(),
+
                     const Padding(
                       padding: EdgeInsets.only(top: Dimen.paddingVertical22),
-                      child: PostTegs(),
+                      child: PostTags(),
                     ),
+                    const SizedBox(height: Dimen.height13),
                   ])),
         ),
       ),

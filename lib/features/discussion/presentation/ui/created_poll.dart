@@ -23,59 +23,64 @@ class _PollWidgetState extends State<PollWidget> {
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
       alignment: Alignment.bottomCenter,
       decoration: BoxDecoration(
         border: Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
         borderRadius: BorderRadius.circular(Dimen.radius5),
       ),
+      padding: const EdgeInsets.all(18.0),
       child: Column(
         children: [
           for (int i = 0; i < widget.options.length; i++)
-            InkWell(
-              onTap: () {
-                if (!voted) {
-                  setState(() {
-                    selectedOption = i;
-                  });
-                }
-              },
-              child: Container(
-                height: 40,
-                width: 333,
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.symmetric(vertical: 5.0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.0),
-                  border: Border.all(
-                    color: selectedOption == i ? AppColors.red : AppColors.grey,
-                    width: 0.75,
+            Column(
+              children: [
+                InkWell(
+                  onTap: () {
+                    if (!voted) {
+                      setState(() {
+                        selectedOption = i;
+                      });
+                    }
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8.0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimen.radius10),
+                      border: Border.all(
+                        color: selectedOption == i
+                            ? AppColors.red
+                            : AppColors.stroke,
+                        width: Dimen.borderWidth,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              left: Dimen.paddingHorizontal8,
+                              right: Dimen.paddingHorizontal8),
+                          child: Container(
+                              width: 16,
+                              height: 16,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: selectedOption == i
+                                    ? AppColors.red
+                                    : AppColors.grey,
+                              )),
+                        ),
+                        Text(
+                          widget.options[i].text,
+                          style: getTheme().textTheme.bodyMedium,
+                          maxLines: null,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          left: Dimen.paddingHorizontal8,
-                          right: Dimen.paddingHorizontal8),
-                      child: Container(
-                          width: 16,
-                          height: 16,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: selectedOption == i
-                                ? AppColors.red
-                                : AppColors.grey,
-                          )),
-                    ),
-                    Text(
-                      widget.options[i].text,
-                      style: getTheme().textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-              ),
+                const SizedBox(height: 10.0)
+              ],
             ),
           const SizedBox(height: 12.0),
           DefaultButton(
@@ -85,7 +90,7 @@ class _PollWidgetState extends State<PollWidget> {
                   setState(() {
                     voted = true;
                     showInfo = true;
-                    buttonText = DiscussionStrings.button_text;
+                    buttonText = DiscussionStrings.showResults;
                   });
                 }
               }),
@@ -93,7 +98,7 @@ class _PollWidgetState extends State<PollWidget> {
             height: 8,
           ),
           if (showInfo)
-            Text(DiscussionStrings.poll_info,
+            Text(DiscussionStrings.pollInfo,
                 style: getTheme().textTheme.bodySmall),
         ],
       ),

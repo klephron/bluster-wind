@@ -25,10 +25,19 @@ class DiscussionViewModel extends ChangeNotifier {
           createdDate: "20.23.23",
           discussionDesign: "BLACK",
           isPollInside: true,
-          tags: [Tags(title: "TAG")],
+          tags: [Tags(title: "TAG"), Tags(title: "TAG2"), Tags(title: "TAG3"), ],
           countLikes: 123,
           countOfComments: 323,
           comments: [
+            Comments(
+                id: 123,
+                text: "Comment text",
+                parentCommentId: null,
+                userId: 1,
+                createdBy: "Name comment",
+                countLikes: 32,
+                countDislikes: 12,
+                createdDate: "2.22.22"),
             Comments(
                 id: 123,
                 text: "Comment text",

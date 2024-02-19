@@ -1,3 +1,5 @@
+import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
+
 class DiscussionEntity {
   int? discussionId;
   String? title;
@@ -14,23 +16,22 @@ class DiscussionEntity {
   int? watchCount;
   Poll? poll;
 
-  DiscussionEntity(
-      {this.discussionId,
-      this.title,
-      this.text,
-      this.createdBy,
-      this.userId,
-      this.createdDate,
-      this.discussionDesign,
-      this.isPollInside,
-      this.tags,
-      this.countLikes,
-      this.countOfComments,
-      this.comments,
-      this.watchCount,
-      this.poll});
+  DiscussionEntity({this.discussionId,
+    this.title,
+    this.text,
+    this.createdBy,
+    this.userId,
+    this.createdDate,
+    this.discussionDesign,
+    this.isPollInside,
+    this.tags,
+    this.countLikes,
+    this.countOfComments,
+    this.comments,
+    this.watchCount,
+    this.poll});
 
-  void updateDiscussionEntity(DiscussionEntity entity){
+  void updateDiscussionEntity(DiscussionEntity entity) {
     discussionId = entity.discussionId ?? discussionId;
     title = entity.title ?? title;
     text = entity.text ?? text;
@@ -45,6 +46,26 @@ class DiscussionEntity {
     comments = entity.comments ?? comments;
     watchCount = entity.watchCount ?? watchCount;
     poll = entity.poll ?? poll;
+  }
+
+  List<CommentCardModel> convertToCommentList() {
+    List<CommentCardModel> result = [];
+
+    if (comments != null) {
+      for (var comment in comments!) {
+        result.add(CommentCardModel(
+            id: comment.id ?? 0,
+            text: comment.text ?? "",
+            parentCommentId: comment.parentCommentId,
+            userId: comment.userId,
+            countLikes: comment.countLikes,
+            countDislikes: comment.countDislikes,
+            createdBy: comment.createdBy ?? "Unknown",
+            createdDate: comment.createdDate ?? ""));
+      }
+    }
+
+    return result;
   }
 }
 
@@ -62,17 +83,16 @@ class Comments {
   String? createdBy;
   int? countLikes;
   int? countDislikes;
-  String? createdDate;   // Todo наверно не string
+  String? createdDate; // Todo наверно не string
 
-  Comments(
-      {this.id,
-      this.text,
-      this.parentCommentId,
-      this.userId,
-      this.createdBy,
-      this.countLikes,
-      this.countDislikes,
-      this.createdDate});
+  Comments({this.id,
+    this.text,
+    this.parentCommentId,
+    this.userId,
+    this.createdBy,
+    this.countLikes,
+    this.countDislikes,
+    this.createdDate});
 }
 
 class Poll {

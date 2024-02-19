@@ -21,7 +21,7 @@ class CommentCardWidget extends StatelessWidget {
           children: [
             const Icon(Icons.account_circle),
             const SizedBox(width: 7.0),
-            Text(data.name,
+            Text(data.createdBy,
                 style: getTheme()
                     .textTheme
                     .bodySmall
