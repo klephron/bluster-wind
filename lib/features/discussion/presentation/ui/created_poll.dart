@@ -1,9 +1,11 @@
 import 'package:bluster_mobile/core/ui/default_button.dart';
 import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
+import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class PollWidget extends StatefulWidget {
   final List<PollOption> options;
@@ -19,10 +21,17 @@ class _PollWidgetState extends State<PollWidget> {
   int? selectedOption;
   bool voted = false;
   bool showInfo = false;
-  String buttonText = 'Проголосовать';
+  String buttonText = DiscussionStrings.vote;
 
   @override
   Widget build(BuildContext context) {
+    DiscussionViewModel viewModel = Provider.of<DiscussionViewModel>(context);
+    if(viewModel.isPollEnded){
+      showInfo = true;
+      voted = true;
+      buttonText = DiscussionStrings.showResults;
+    }
+
     return Container(
       alignment: Alignment.bottomCenter,
       decoration: BoxDecoration(
@@ -40,6 +49,7 @@ class _PollWidgetState extends State<PollWidget> {
                     if (!voted) {
                       setState(() {
                         selectedOption = i;
+                        viewModel.selectedPollOption = widget.options[i].optionId;
                       });
                     }
                   },
@@ -82,21 +92,28 @@ class _PollWidgetState extends State<PollWidget> {
                 const SizedBox(height: 10.0)
               ],
             ),
-          const SizedBox(height: 12.0),
-          DefaultButton(
-              buttonText: buttonText,
-              onPressed: () async {
-                if (!voted && selectedOption != null) {
-                  setState(() {
-                    voted = true;
-                    showInfo = true;
-                    buttonText = DiscussionStrings.showResults;
-                  });
-                }
-              }),
-          const SizedBox(
-            height: 8,
-          ),
+          if (selectedOption != null || viewModel.isPollEnded)
+            Column(children: [
+              const SizedBox(height: 12.0),
+              DefaultButton(
+                  buttonText: buttonText,
+                  onPressed: () async {
+                    if (!voted && selectedOption != null) {
+                      setState(() {
+                        voted = true;
+                        showInfo = true;
+                        buttonText = DiscussionStrings.showResults;
+                      });
+                      await viewModel.voteInPoll();
+                    }
+                    else {
+                      // TODO navigate to results
+                    }
+                  }),
+              const SizedBox(
+                height: 8,
+              ),
+            ]),
           if (showInfo)
             Text(DiscussionStrings.pollInfo,
                 style: getTheme().textTheme.bodySmall),
@@ -108,7 +125,7 @@ class _PollWidgetState extends State<PollWidget> {
 
 class PollOption {
   final String text;
-  final bool isCorrect;
+  final int optionId;
 
-  PollOption({required this.text, this.isCorrect = false});
+  PollOption({required this.text, required this.optionId});
 }

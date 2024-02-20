@@ -27,6 +27,7 @@ class Dimen {
   static const paddingLeftPollStyle = 9.0;
 
   static const height16 = 16.0;
+  static const height5 = 5.0;
   static const height13 = 13.0;
   static const height35 = 35.0;
   static const height33 = 33.0;

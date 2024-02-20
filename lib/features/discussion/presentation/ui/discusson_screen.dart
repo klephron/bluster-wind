@@ -1,4 +1,4 @@
-import 'package:bluster_mobile/features/discussion/domain/entity/discussion_entity.dart';
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/comments_widget.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/created_poll.dart';
@@ -19,40 +19,26 @@ class DiscussionScreen extends StatefulWidget {
 }
 
 class _DiscussionScreenState extends State<DiscussionScreen> {
+  int discussionId = -1;
   late DiscussionViewModel viewModel;
 
-  @override
-  void initState() {
-    final discussionId =
-        123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
-    Provider.of<DiscussionViewModel>(context, listen: false)
-        .getDiscussionById(discussionId);
-    super.initState();
+  List<PollOption> buildPollOptions() {
+    final pollOptions =
+        viewModel.discussionEntity.poll?.pollPages?.firstOrNull?.pollOptions;
+    return pollOptions
+            ?.where((option) => option.title?.isNotEmpty ?? false)
+            .map((option) =>
+                PollOption(text: option.title!, optionId: option.id!))
+            .toList() ??
+        [];
   }
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = Provider.of<DiscussionViewModel>(context);
-    final discussionId =
+    viewModel = Provider.of<DiscussionViewModel>(context);
+    discussionId =
         123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
-
-    List<PollOption> buildPollOptions() {
-      List<PollOption> result = [];
-      List<PollOptions>? pollOptions =
-          viewModel.discussionEntity.poll?.pollPages?.firstOrNull?.pollOptions;
-      if (pollOptions != null) {
-        for (final option in pollOptions) {
-          if (option.title != null && option.title!.isNotEmpty) {
-            result.add(PollOption(text: option.title!));
-          } else {
-            return List.empty();
-          }
-        }
-        return result;
-      } else {
-        return List.empty();
-      }
-    }
+    viewModel.discussionId = discussionId;
 
     return Scaffold(
       appBar: AppBar(
@@ -112,8 +98,7 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                           ),
                         ),
                         Text(
-                          viewModel.discussionEntity.poll?.summary?.text ??
-                              "",
+                          viewModel.discussionEntity.poll?.summary?.text ?? "",
                           style: getTheme().textTheme.bodyMedium,
                         )
                       ],
@@ -127,7 +112,8 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            "0",
+                            viewModel.discussionEntity.countOfComments
+                                .toString(),
                             style: getTheme().textTheme.bodySmall,
                           ),
                         ),
@@ -135,17 +121,25 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                           onPressed: () {},
                           icon: SvgPicture.asset("assets/arrow_up.svg"),
                           iconSize: 20,
+                          splashRadius: Dimen.splashRadius15,
                         ),
-                        Text("0", style: getTheme().textTheme.bodySmall),
+                        Text(viewModel.discussionEntity.countLikes.toString(),
+                            style: getTheme().textTheme.bodySmall),
                         IconButton(
                           onPressed: () {},
                           icon: SvgPicture.asset("assets/arrow_down.svg"),
                           iconSize: 20,
+                          splashRadius: Dimen.splashRadius15,
                         )
                       ],
                     ),
-                    const CommentsWidget(),
-
+                    InkWell(
+                      onTap: () {
+                        Navigator.pushNamed(context, NavRoute.comments.name,
+                            arguments: {'discussionId': discussionId});
+                      },
+                      child: const CommentsWidget(),
+                    ),
                     const Padding(
                       padding: EdgeInsets.only(top: Dimen.paddingVertical22),
                       child: PostTags(),

@@ -36,9 +36,8 @@ class _CommentsWidgetState extends State<CommentsWidget> {
             itemBuilder: (context, index) {
               return CommentCardWidget(
                 data: viewModel.discussionEntity.convertToCommentList()[index],
-                onReplyPressed: (commentId) {
-                  // TODO можно ли нажимать ответить на комментарий из дискусси?
-                },
+                onReplyPressed: (commentId) {}, //нельзя нажимать
+                showReplyButton: false,
               );
             }),
       ),

@@ -7,6 +7,10 @@ import 'package:flutter/material.dart';
 class DiscussionViewModel extends ChangeNotifier {
   final DiscussionEntity discussionEntity = DiscussionEntity();
 
+  int discussionId = -1;
+  bool isPollEnded = false;
+  int selectedPollOption = -1;
+
   Future<void> refresh(int discussionId) async {
     await getDiscussionById(discussionId);
   }
@@ -55,12 +59,17 @@ class DiscussionViewModel extends ChangeNotifier {
               PollOptions(id: 2, title: "Option 2"),
             ])
           ],
-          voteInfo: VoteInfo(),
+          voteInfo: VoteInfo(
+            pollExpired: true
+          ),
             dateExpired: "12.12.12",
             summary: Summary(
               text: "Sumary"
             )
           )));
+      if(discussionEntity.poll?.voteInfo == null || discussionEntity.poll?.voteInfo?.pollExpired == true){
+        isPollEnded = true;
+      }
       notifyListeners();
     }, right: (right) {
       final result = right as DiscussionEntity;
@@ -69,7 +78,7 @@ class DiscussionViewModel extends ChangeNotifier {
     });
   }
 
-  Future<void> voteInPoll(int discussionId) async {
+  Future<void> voteInPoll() async {
     final response =
         await discussionInteractorImpl.getDiscussionById(discussionId);
     response.when(
