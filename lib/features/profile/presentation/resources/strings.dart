@@ -31,5 +31,7 @@ class ProfileStrings{
 
   static String gender = "Пол";
   static String accountPrivacy = "Приватность аккаунта";
+  static String emailError = "Email введён неверно";
+  static String dateError = "Дата должна быть в формате ДД.ММ.ГГГГ";
 
 }

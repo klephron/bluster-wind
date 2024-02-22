@@ -15,10 +15,7 @@ class CreatePostScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => CreatePostViewModel(),
-      child: _CreatePostScreen(),
-    );
+    return _CreatePostScreen();
   }
 }
 

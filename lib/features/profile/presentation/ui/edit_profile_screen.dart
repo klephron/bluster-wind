@@ -1,37 +1,59 @@
+import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
 import 'package:bluster_mobile/core/ui/account_privacy_enum.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
 import 'package:bluster_mobile/core/ui/gender_enum.dart';
+import 'package:bluster_mobile/core/utils/date_converter.dart';
+import 'package:bluster_mobile/core/utils/valid_fields_checker.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/privacy_choice.dart';
 import 'package:bluster_mobile/core/ui/gender_choice.dart';
+import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 class EditProfileScreen extends StatefulWidget {
-  final EditProfileEntity profileEntity;
+  final EditProfileArgs arguments;
 
-  const EditProfileScreen({super.key, required this.profileEntity});
+  const EditProfileScreen({super.key, required this.arguments});
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
+  String? firstname;
+  String? lastname;
+  String? aboutMe;
+  String? email;
+  String? birthDate;
+  GenderEnum? sex;
+  String? location;
+  AccountPrivacyEnum? accountPrivacy;
+
+  bool isValidEmail = true;
+  bool isValidDate = true;
+
+  @override
+  void initState() {
+    firstname = widget.arguments.firstname;
+    lastname = widget.arguments.lastname;
+    aboutMe = widget.arguments.aboutMe;
+    email = widget.arguments.email;
+    birthDate = DateConverter.datetimeToString(widget.arguments.birthDate);
+    sex = widget.arguments.sex;
+    location = widget.arguments.location;
+    accountPrivacy = widget.arguments.accountPrivacy;
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    //final viewModel = Provider.of<ProfileViewModel>(context);
-    String? firstname = widget.profileEntity.firstname;
-    String? lastname = widget.profileEntity.lastname;
-    String? aboutMe = widget.profileEntity.aboutMe;
-    String? email = widget.profileEntity.email;
-    DateTime? birthDate = widget.profileEntity.birthDate;
-    GenderEnum? sex = widget.profileEntity.sex;
-    String? location = widget.profileEntity.location;
-    AccountPrivacy? accountPrivacy = widget.profileEntity.accountPrivacy;
+    final viewModel = Provider.of<ProfileViewModel>(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -61,7 +83,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 foregroundColor: AppColors.grey,
               ),
               onPressed: () {
-                //TODO
+                if(isValidDate && isValidEmail){
+                  viewModel.editProfile(EditProfileEntity(
+                      firstname: firstname,
+                      lastname: lastname,
+                      aboutMe: aboutMe,
+                      email: email,
+                      birthDate: DateConverter.dateStringToDatetime(birthDate),
+                      sex: sex,
+                      location: location,
+                      accountPrivacy: accountPrivacy
+                  ));
+                }
               },
               child: Text(
                 ProfileStrings.save,
@@ -80,46 +113,72 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           children: [
             DataFormField(
               hint: ProfileStrings.firstname,
-              text: widget.profileEntity.firstname,
+              text: firstname,
               onChanged: (value) {
                 firstname = value;
               },
             ),
             DataFormField(
               hint: ProfileStrings.lastname,
-              text: widget.profileEntity.lastname,
+              text: lastname,
               onChanged: (value) {
                 lastname = value;
               },
             ),
             DataFormField(
               hint: ProfileStrings.aboutMe,
-              text: widget.profileEntity.aboutMe,
+              text: aboutMe,
               onChanged: (value) {
                 aboutMe = value;
               },
             ),
             DataFormField(
               hint: ProfileStrings.email,
-              text: widget.profileEntity.email,
+              text: email,
               inputType: TextInputType.emailAddress,
               onChanged: (value) {
                 email = value;
+                  setState(() {
+                    isValidEmail = ValidFieldsChecker.isValidEmail(value);
+                  });
               },
             ),
+            if(!isValidEmail)
+              Container(
+                padding: const EdgeInsets.only(
+                  top: Dimen.paddingVertical5,
+                  left: Dimen.paddingHorizontal28),
+                child: Text(
+                  ProfileStrings.emailError,
+                  style: getTheme().textTheme.bodyMedium?.copyWith(color: AppColors.red),
+                ),
+              ),
             DataFormField(
               hint: ProfileStrings.birthDate,
-              text: widget.profileEntity.birthDate.toString(),
+              text: birthDate?.toString()?? "",
               inputType: TextInputType.datetime,
               onChanged: (value) {
-                birthDate = DateTime.parse(value);
+                birthDate = value;
+                setState(() {
+                  isValidDate = ValidFieldsChecker.isValidDateFormat(value);
+                });
               },
             ),
+            if(!isValidDate)
+              Container(
+                padding: const EdgeInsets.only(
+                    top: Dimen.paddingVertical5,
+                    left: Dimen.paddingHorizontal28),
+                child: Text(
+                  ProfileStrings.dateError,
+                  style: getTheme().textTheme.bodyMedium?.copyWith(color: AppColors.red),
+                ),
+              ),
             DataFormField(
               hint: ProfileStrings.location,
-              text: widget.profileEntity.location,
+              text: location,
               onChanged: (value) {
-                firstname = value;
+                location = value;
               },
             ),
             Padding(
@@ -153,12 +212,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
             ),
             PrivacyChoice(
-                onPrivacySelectedCallback: (AccountPrivacy privacy) {
+                onPrivacySelectedCallback: (AccountPrivacyEnum privacy) {
                   accountPrivacy = privacy;
                 },
                 alreadySelectedPrivacy: accountPrivacy,
               ),
-
           ],
         ),
       ),

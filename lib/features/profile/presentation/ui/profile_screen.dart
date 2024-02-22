@@ -2,6 +2,7 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.
 import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget.dart';
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
@@ -38,23 +39,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
         appBar: AppBar(
-          title: Text(
-            widget.arguments.accountType == AccountType.mine
-                ? ProfileStrings.yourAccount
-                : viewModel.profileModel.username ?? "",
-            style: theme.textTheme.bodyMedium,
-          ),
-          titleSpacing: 0,
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          leading: IconButton(
-            icon: SvgPicture.asset("assets/close_icon.svg"),
-            splashRadius: Dimen.splashRadius20,
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-        ),
+            title: Text(
+              widget.arguments.accountType == AccountType.mine
+                  ? ProfileStrings.yourAccount
+                  : viewModel.profileModel.username ?? "",
+              style: theme.textTheme.bodyMedium,
+            ),
+            titleSpacing: 0,
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+            leading: IconButton(
+              icon: SvgPicture.asset("assets/close_icon.svg"),
+              splashRadius: Dimen.splashRadius20,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+            actions: <Widget>[
+              if(widget.arguments.accountType == AccountType.mine)
+              IconButton(
+                icon: SvgPicture.asset("assets/edit_icon.svg"),
+                splashRadius: Dimen.splashRadius15,
+                onPressed: () {
+                  Navigator.pushNamed(context, NavRoute.editProfile.name,
+                      arguments: EditProfileArgs(
+                          firstname: viewModel.profileModel.firstname,
+                          lastname: viewModel.profileModel.lastname,
+                          aboutMe: viewModel.profileModel.aboutMe,
+                          email: viewModel.profileModel.email,
+                          birthDate: viewModel.profileModel.birthDate,
+                          sex: viewModel.profileModel.sex,
+                          location: viewModel.profileModel.location,
+                          accountPrivacy: viewModel.profileModel.accountType));
+                },
+              ),
+            ]),
         body: Stack(
           children: [
             RefreshIndicator(

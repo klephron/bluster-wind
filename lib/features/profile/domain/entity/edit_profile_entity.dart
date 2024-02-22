@@ -10,7 +10,7 @@ class EditProfileEntity {
   DateTime? birthDate;
   GenderEnum? sex;
   String? location;
-  AccountPrivacy? accountPrivacy;
+  AccountPrivacyEnum? accountPrivacy;
 
   EditProfileEntity(
       {this.firstname,
@@ -30,8 +30,8 @@ class EditProfileEntity {
     birthDate = profileModel.birthDate;
     sex = profileModel.sex;
     location = profileModel.location;
-    accountPrivacy = profileModel.accountType == AccountPrivacy.PUBLIC.name
-        ? AccountPrivacy.PUBLIC
-        : AccountPrivacy.PRIVATE;
+    accountPrivacy = profileModel.accountType == AccountPrivacyEnum.PUBLIC
+        ? AccountPrivacyEnum.PUBLIC
+        : AccountPrivacyEnum.PRIVATE;
   }
 }

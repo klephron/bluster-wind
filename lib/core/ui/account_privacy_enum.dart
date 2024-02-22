@@ -1,4 +1,4 @@
 
-enum AccountPrivacy{
+enum AccountPrivacyEnum{
   PUBLIC, PRIVATE
 }

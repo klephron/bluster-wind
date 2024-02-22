@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 class PrivacyChoice extends StatefulWidget {
   final Function onPrivacySelectedCallback;
-  final AccountPrivacy? alreadySelectedPrivacy;
+  final AccountPrivacyEnum? alreadySelectedPrivacy;
 
   const PrivacyChoice(
       {Key? key, required this.onPrivacySelectedCallback, this.alreadySelectedPrivacy})
@@ -21,7 +21,7 @@ class _PrivacyChoiceState extends State<PrivacyChoice> {
 
   @override
   void initState() {
-    selectedElement = widget.alreadySelectedPrivacy == null ? -1 : widget.alreadySelectedPrivacy == AccountPrivacy.PRIVATE ? 0 : 1;
+    selectedElement = widget.alreadySelectedPrivacy == null ? -1 : widget.alreadySelectedPrivacy == AccountPrivacyEnum.PRIVATE ? 0 : 1;
     super.initState();
   }
 
@@ -29,7 +29,7 @@ class _PrivacyChoiceState extends State<PrivacyChoice> {
     setState(() {
       selectedElement = index;
       widget.onPrivacySelectedCallback(
-          index == 0 ? AccountPrivacy.PRIVATE : AccountPrivacy.PUBLIC);
+          index == 0 ? AccountPrivacyEnum.PRIVATE : AccountPrivacyEnum.PUBLIC);
     });
   }
 
