@@ -1,5 +1,6 @@
 import 'package:bluster_mobile/core/ui/account_privacy_enum.dart';
 import 'package:bluster_mobile/core/ui/gender_enum.dart';
+import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 
 class ProfileModel {
@@ -44,8 +45,7 @@ class ProfileModel {
     aboutMe = response.aboutMe ?? aboutMe;
     email = response.email ?? email;
     phone = response.phone ?? phone;
-    birthDate = DateTime.fromMillisecondsSinceEpoch(
-        (response.birthDate! * 1000).round());
+    birthDate = DateConverter.timestampToDatetime(response.birthDate);
     sex = response.sex == null
         ? sex
         : response.sex == GenderEnum.MALE.name
