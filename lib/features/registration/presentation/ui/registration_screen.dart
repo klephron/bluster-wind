@@ -74,6 +74,24 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     },
                   ),
                   DataFormField(
+                    hint: RegistrationStrings.firstname,
+                    onChanged: (value) {
+                      setState(() {
+                        viewModel.firstname = value;
+                        viewModel.checkFields();
+                      });
+                    },
+                  ),
+                  DataFormField(
+                    hint: RegistrationStrings.lastname,
+                    onChanged: (value) {
+                      setState(() {
+                        viewModel.lastname = value;
+                        viewModel.checkFields();
+                      });
+                    },
+                  ),
+                  DataFormField(
                     hint: RegistrationStrings.birthDate,
                     inputType: TextInputType.datetime,
                     onChanged: (value) {

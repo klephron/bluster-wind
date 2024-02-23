@@ -4,6 +4,8 @@ class RegistrationStrings {
   static const enjoy = "Зарегистрируйте аккаунт и наслаждайтесь!";
   static const phoneNumber = "Ваш номер телефона";
   static const nickname = "Ваш ник";
+  static const firstname = "Ваше имя";
+  static const lastname = "Ваша фамилия";
   static const birthDate = "Ваша дата рождения";
   static const city = "Ваш город";
   static const password = "Пароль";

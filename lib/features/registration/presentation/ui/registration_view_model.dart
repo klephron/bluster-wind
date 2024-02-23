@@ -8,6 +8,8 @@ import 'package:flutter/cupertino.dart';
 class RegistrationViewModel extends ChangeNotifier {
   String phone = "";
   String username = "";
+  String firstname = "";
+  String lastname = "";
   String birthDate = "";
   String location = "";
   String gender = "";
@@ -24,6 +26,8 @@ class RegistrationViewModel extends ChangeNotifier {
   void checkFields() {
     isButtonEnabled = phone.isNotEmpty &&
         username.isNotEmpty &&
+        firstname.isNotEmpty &&
+        lastname.isNotEmpty &&
         birthDate.isNotEmpty &&
         location.isNotEmpty &&
         gender.isNotEmpty &&
@@ -80,6 +84,8 @@ class RegistrationViewModel extends ChangeNotifier {
         RegistrationEntity(
             phone: phone,
             username: username,
+            firstname: firstname,
+            lastname: lastname,
             birthDate: birthDate,
             location: location,
             sex: gender,
