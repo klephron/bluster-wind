@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Set;
 
 @Entity
@@ -40,4 +41,8 @@ public class PollData {
     @JoinColumn(name = "poll_expiration_id", referencedColumnName = "poll_expiration_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private PollExpirationData pollExpiration;
+
+    public void setExpirationDate(OffsetDateTime expirationDate) {
+        this.expirationDate = expirationDate.withOffsetSameInstant(ZoneOffset.UTC);
+    }
 }

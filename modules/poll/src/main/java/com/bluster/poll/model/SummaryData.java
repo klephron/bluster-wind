@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "summary")
@@ -32,4 +33,8 @@ public class SummaryData {
     @Column(name = "created_date")
     @CreationTimestamp
     private OffsetDateTime createdDate;
+
+    public void setCreatedDate(OffsetDateTime createdDate) {
+        this.createdDate = createdDate.withOffsetSameInstant(ZoneOffset.UTC);
+    }
 }

@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "poll_expiration")
@@ -25,4 +26,8 @@ public class PollExpirationData {
 
     @Column(name = "expired_date")
     private OffsetDateTime expiredDate;
+
+    public void setExpiredDate(OffsetDateTime expiredDate) {
+        this.expiredDate = expiredDate.withOffsetSameInstant(ZoneOffset.UTC);
+    }
 }
