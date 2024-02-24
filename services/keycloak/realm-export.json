@@ -1,6 +1,8 @@
 {
     "id": "8168ac8a-98a7-4f08-af35-33ca9595dbfc",
     "realm": "bluster_realm",
+    "displayName": "",
+    "displayNameHtml": "",
     "notBefore": 0,
     "defaultSignatureAlgorithm": "RS256",
     "revokeRefreshToken": false,
@@ -450,8 +452,8 @@
     "otpPolicyPeriod": 30,
     "otpPolicyCodeReusable": false,
     "otpSupportedApplications": [
-        "totpAppFreeOTPName",
         "totpAppGoogleName",
+        "totpAppFreeOTPName",
         "totpAppMicrosoftAuthenticatorName"
     ],
     "webAuthnPolicyRpEntityName": "keycloak",
@@ -642,18 +644,18 @@
             "clientId": "bluster-rest-api",
             "name": "",
             "description": "",
-            "rootUrl": "http://localhost:8097",
-            "adminUrl": "http://localhost:8097",
+            "rootUrl": "http://90.156.229.249:8871",
+            "adminUrl": "http://90.156.229.249:8871",
             "baseUrl": "",
             "surrogateAuthRequired": false,
             "enabled": true,
             "alwaysDisplayInConsole": false,
             "clientAuthenticatorType": "client-secret",
             "redirectUris": [
-                "http://localhost:8097/*"
+                "http://90.156.229.249:8871/*"
             ],
             "webOrigins": [
-                "http://localhost:8097"
+                "http://90.156.229.249:8871"
             ],
             "notBefore": 0,
             "bearerOnly": false,
@@ -667,6 +669,8 @@
             "protocol": "openid-connect",
             "attributes": {
                 "access.token.lifespan": "86400",
+                "client.secret.creation.time": "1708771990",
+                "token.endpoint.auth.signing.alg": "RS256",
                 "post.logout.redirect.uris": "+",
                 "oauth2.device.authorization.grant.enabled": "false",
                 "backchannel.logout.revoke.offline.tokens": "false",
@@ -1415,11 +1419,11 @@
                 "subComponents": {},
                 "config": {
                     "allowed-protocol-mapper-types": [
+                        "oidc-sha256-pairwise-sub-mapper",
                         "oidc-full-name-mapper",
                         "saml-user-property-mapper",
-                        "oidc-sha256-pairwise-sub-mapper",
-                        "oidc-address-mapper",
                         "saml-user-attribute-mapper",
+                        "oidc-address-mapper",
                         "saml-role-list-mapper",
                         "oidc-usermodel-property-mapper",
                         "oidc-usermodel-attribute-mapper"
@@ -1473,14 +1477,14 @@
                 "subComponents": {},
                 "config": {
                     "allowed-protocol-mapper-types": [
-                        "oidc-sha256-pairwise-sub-mapper",
-                        "saml-user-attribute-mapper",
-                        "saml-user-property-mapper",
-                        "oidc-usermodel-attribute-mapper",
-                        "oidc-address-mapper",
                         "saml-role-list-mapper",
+                        "saml-user-attribute-mapper",
+                        "oidc-sha256-pairwise-sub-mapper",
+                        "oidc-usermodel-attribute-mapper",
                         "oidc-usermodel-property-mapper",
-                        "oidc-full-name-mapper"
+                        "oidc-full-name-mapper",
+                        "saml-user-property-mapper",
+                        "oidc-address-mapper"
                     ]
                 }
             },
@@ -1509,6 +1513,14 @@
                 "name": "Consent Required",
                 "providerId": "consent-required",
                 "subType": "anonymous",
+                "subComponents": {},
+                "config": {}
+            }
+        ],
+        "org.keycloak.userprofile.UserProfileProvider": [
+            {
+                "id": "0826afe3-cba5-4efd-95af-bcf58e075757",
+                "providerId": "declarative-user-profile",
                 "subComponents": {},
                 "config": {}
             }
@@ -2211,9 +2223,11 @@
         "actionTokenGeneratedByUserLifespan-idp-verify-account-via-email": "",
         "parRequestUriLifespan": "60",
         "clientSessionMaxLifespan": "0",
+        "frontendUrl": "http://keycloak:8080",
+        "acr.loa.map": "{}",
         "shortVerificationUri": ""
     },
-    "keycloakVersion": "22.0.5",
+    "keycloakVersion": "21.1.2",
     "userManagedAccessAllowed": false,
     "clientProfiles": {
         "profiles": []
