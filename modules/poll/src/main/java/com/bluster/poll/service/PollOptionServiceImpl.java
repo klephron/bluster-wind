@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -16,7 +17,7 @@ public class PollOptionServiceImpl implements PollOptionService {
     private final PollOptionRepository pollOptionRepository;
     @Override
     @Transactional
-    public Optional<PollOptionData> findByPollIdAndUserId(Long pollId, Long userId) {
+    public List<Optional<PollOptionData>> findByPollIdAndUserId(Long pollId, Long userId) {
         return pollOptionRepository.findByPollIdAndUserId(pollId, userId);
     }
 }

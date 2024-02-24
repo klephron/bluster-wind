@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import lombok.*;
 
-import java.time.OffsetDateTime;
+import java.util.List;
 
 import static com.bluster.poll.controller.model.PollVoteInfoDTO.*;
 
@@ -21,22 +21,22 @@ import static com.bluster.poll.controller.model.PollVoteInfoDTO.*;
 })
 public class PollVoteInfoDTO {
 
-    public static final String USER_VOTE_PROPERTY = "voteOption";
-    private PollOptionDTO voteOption;
+    public static final String USER_VOTE_PROPERTY = "voteOptions";
+    private List<PollOptionDTO> voteOptions;
 
     public static final String POLL_EXPIRED_PROPERTY = "pollExpired";
     private boolean pollExpired = false;
 
     @JsonProperty(USER_VOTE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public PollOptionDTO getVoteOptionId() {
-        return voteOption;
+    public List<PollOptionDTO> getVoteOptionsIds() {
+        return voteOptions;
     }
 
     @JsonProperty(USER_VOTE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setVoteOptionId(PollOptionDTO voteOptionId) {
-        this.voteOption = voteOptionId;
+    public void setVoteOptionsIds(List<PollOptionDTO> voteOptionsIds) {
+        this.voteOptions = voteOptionsIds;
     }
 
     @JsonProperty(POLL_EXPIRED_PROPERTY)
