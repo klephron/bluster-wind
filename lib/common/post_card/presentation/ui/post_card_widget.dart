@@ -67,7 +67,7 @@ class _PostCardWidgetState extends State<PostCardWidget> {
                         .bodySmall
                         ?.copyWith(color: AppColors.black)),
                 const SizedBox(width: 7.0),
-                Text(widget.data.createdDate.toString(),
+                Text(widget.data.createdDate?.toString() ?? "",
                     style: getTheme().textTheme.bodySmall),
                 const Spacer(),
                 InkWell(

@@ -1,6 +1,9 @@
 class ProfileResponse {
   int? id;
   String? username;
+  String? firstname;
+  String? lastname;
+  String? aboutMe;
   String? email;
   String? phone;
   double? birthDate;
@@ -15,6 +18,9 @@ class ProfileResponse {
   ProfileResponse(
       {this.id,
       this.username,
+      this.firstname,
+      this.lastname,
+      this.aboutMe,
       this.email,
       this.phone,
       this.birthDate,
@@ -29,6 +35,9 @@ class ProfileResponse {
   ProfileResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     username = json['username'];
+    firstname = json['firstname'];
+    lastname = json['lastname'];
+    aboutMe = json['aboutMe'];
     email = json['email'];
     phone = json['phone'];
     birthDate = json['birthDate'];

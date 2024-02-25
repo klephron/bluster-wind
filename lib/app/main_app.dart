@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/core/utils/token_type.dart';
@@ -10,6 +11,7 @@ import 'package:bluster_mobile/features/create_post/presentation/view_model/crea
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
+import 'package:bluster_mobile/features/profile/presentation/ui/edit_profile_screen.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
@@ -34,12 +36,27 @@ class MainApp extends StatelessWidget {
         highlightColor: Colors.transparent,
       ),
       initialRoute: initialRoute,
+      onUnknownRoute: (RouteSettings settings) {
+        return MaterialPageRoute(
+          builder: (_) => ChangeNotifierProvider(
+            create: (_) => FeedViewModel(),
+            child: const FeedScreen(),
+          ),
+        );
+      },
       onGenerateRoute: (RouteSettings settings) {
         if (settings.name == NavRoute.profile.name) {
           return MaterialPageRoute(
               builder: (_) => ChangeNotifierProvider(
                   create: (_) => ProfileViewModel(),
-                  child: ProfileScreen(arguments: settings.arguments as ProfileArgs)));
+                  child: ProfileScreen(
+                      arguments: settings.arguments as ProfileArgs)));
+        } else if (settings.name == NavRoute.editProfile.name) {
+          return MaterialPageRoute(
+              builder: (_) => ChangeNotifierProvider(
+                  create: (_) => ProfileViewModel(),
+                  child: EditProfileScreen(
+                      arguments: settings.arguments as EditProfileArgs)));
         }
         return null;
       },

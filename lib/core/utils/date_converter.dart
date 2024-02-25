@@ -1,0 +1,71 @@
+
+import 'package:logger/logger.dart';
+
+class DateConverter {
+  /// convert timestamp to String date (e.g 1085011200.0 -> 20.05.2004)
+  static String? timestampToDateString(double timestamp) {
+    DateTime convertedDate =
+        DateTime.fromMillisecondsSinceEpoch((timestamp * 1000).toInt());
+    return '${convertedDate.day.toString().padLeft(2, '0')}.${convertedDate.month.toString().padLeft(2, '0')}.${convertedDate.year}';
+  }
+
+  /// convert String date to timestamp (e.g 20.05.2004 -> 1085011200.0)
+  static double? dateStringToTimestamp(String? dateString) {
+    try{
+      List<String> parts = dateString!.split('.');
+      int day = int.parse(parts[0]);
+      int month = int.parse(parts[1]);
+      int year = int.parse(parts[2]);
+      DateTime date = DateTime(year, month, day);
+      return date.millisecondsSinceEpoch / 1000.0;
+    }catch(e){
+      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      return null;
+    }
+  }
+
+  /// convert datetime to string
+  static String? datetimeToString(DateTime? dateTime) {
+    try{
+      String day = dateTime!.day.toString().padLeft(2, '0');
+      String month = dateTime.month.toString().padLeft(2, '0');
+      String year = dateTime.year.toString();
+      return '$day.$month.$year';
+    }catch(e){
+      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      return null;
+    }
+  }
+
+  ///convert date string DD.MM.YYYY to DateTime
+  static DateTime? dateStringToDatetime(String? dateString) {
+    try{
+      List<String> parts = dateString!.split('.');
+      if (parts.length != 3) {
+        Logger().e('Error while converting date',error: 'Error while converting date in dateStringToDatetime()');
+        return null;
+      }
+
+      int day = int.parse(parts[0]);
+      int month = int.parse(parts[1]);
+      int year = int.parse(parts[2]);
+
+      return DateTime(year, month, day);
+    }
+    catch (e){
+      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      return null;
+    }
+  }
+
+  ///convert timestamp to DateTime
+  static DateTime? timestampToDatetime(double? timestamp){
+    try{
+      return DateTime.fromMillisecondsSinceEpoch((timestamp! * 1000).toInt());
+    }
+    catch(e){
+      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      return null;
+    }
+  }
+}

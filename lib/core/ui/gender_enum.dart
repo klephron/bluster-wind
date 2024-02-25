@@ -1,0 +1,4 @@
+
+enum GenderEnum {
+  MALE, FEMALE
+}
