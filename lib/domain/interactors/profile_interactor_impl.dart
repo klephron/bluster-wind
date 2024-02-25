@@ -1,4 +1,5 @@
 
+import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/utils/either.dart';
@@ -31,6 +32,13 @@ class ProfileInteractorImpl implements ProfileInteractor{
   Future<Either<DataError, DiscussionListEntity>> getDiscussions(int userId, int page, int size) async{
     return await profileRepositoryImpl.getDiscussions(userId, page, size);
   }
+
+  @override
+  Future<Either<DataError, bool>> editProfile(EditProfileEntity entity) async{
+    return await profileRepositoryImpl.editProfile(entity);
+  }
+
+
 }
 
 final profileInteractorImpl = ProfileInteractorImpl();

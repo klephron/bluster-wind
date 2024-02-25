@@ -1,4 +1,5 @@
 
+import 'package:bluster_mobile/network/converters/encoded_converter.dart';
 import 'package:bluster_mobile/network/converters/json_data_converter.dart';
 import 'package:bluster_mobile/network/converters/network_error_converter.dart';
 import 'package:bluster_mobile/network/interceptors/token_interceptor.dart';
@@ -17,6 +18,16 @@ final chopperClient = ChopperClient(
   converter: JsonDataConverter(factories),
   interceptors: [
     const TokenInterceptor(),
+    HttpLoggingInterceptor()
+  ],
+  errorConverter: NetworkErrorConverter(),
+);
+
+final tokenClient = ChopperClient(
+  baseUrl: Uri.parse("http://90.156.229.249:8080"),
+  services: [],
+  converter: EncodedConverter(factories),
+  interceptors: [
     HttpLoggingInterceptor()
   ],
   errorConverter: NetworkErrorConverter(),
