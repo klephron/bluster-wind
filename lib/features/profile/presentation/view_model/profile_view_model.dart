@@ -17,6 +17,8 @@ class ProfileViewModel extends ChangeNotifier {
   int page = 0;
   int size = 6;
 
+  bool isSuccessEditProfile = false;  //for edit profile screen
+
   Future<void> getProfile() async {
     final response = await profileInteractorImpl.getProfile();
     response.when(left: (left) {
@@ -108,9 +110,10 @@ class ProfileViewModel extends ChangeNotifier {
         },
         right: (right){
           log("Profile edited successful.");
+          isSuccessEditProfile = true;
+          notifyListeners();
         }
     );
-    notifyListeners();
   }
 
   String? getAge() {

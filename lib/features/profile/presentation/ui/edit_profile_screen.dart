@@ -1,10 +1,13 @@
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/account_privacy_enum.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
 import 'package:bluster_mobile/core/ui/gender_enum.dart';
 import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/core/utils/valid_fields_checker.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/privacy_choice.dart';
 import 'package:bluster_mobile/core/ui/gender_choice.dart';
@@ -68,7 +71,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           icon: SvgPicture.asset("assets/close_icon.svg"),
           splashRadius: Dimen.splashRadius20,
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushReplacementNamed(context, NavRoute.profile.name,
+                arguments:
+                    ProfileArgs(accountType: AccountType.mine, userId: null));
           },
         ),
         actions: <Widget>[
@@ -82,18 +87,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 foregroundColor: AppColors.grey,
               ),
-              onPressed: () {
-                if(isValidDate && isValidEmail){
-                  viewModel.editProfile(EditProfileEntity(
+              onPressed: () async {
+                if (isValidDate && isValidEmail) {
+                  await viewModel.editProfile(EditProfileEntity(
                       firstname: firstname,
                       lastname: lastname,
                       aboutMe: aboutMe,
                       email: email,
-                      birthDate: DateConverter.dateStringToDatetime(birthDate),
+                      birthDate: DateConverter.dateStringToTimestamp(birthDate),
                       sex: sex,
                       location: location,
-                      accountPrivacy: accountPrivacy
-                  ));
+                      accountPrivacy: accountPrivacy));
+                  if (context.mounted && viewModel.isSuccessEditProfile) {
+                    Navigator.pushReplacementNamed(
+                        context, NavRoute.profile.name,
+                        arguments: ProfileArgs(
+                            accountType: AccountType.mine, userId: null));
+                  }
                 }
               },
               child: Text(
@@ -133,29 +143,35 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               },
             ),
             DataFormField(
-              hint: ProfileStrings.email,
-              text: email,
-              inputType: TextInputType.emailAddress,
-              onChanged: (value) {
-                email = value;
+                hint: ProfileStrings.email,
+                text: email,
+                inputType: TextInputType.emailAddress,
+                onChanged: (value) {
+                  email = value;
                   setState(() {
-                    isValidEmail = ValidFieldsChecker.isValidEmail(value);
+                    if (value.isNotEmpty) {
+                      isValidEmail = ValidFieldsChecker.isValidEmail(value);
+                    } else {
+                      isValidEmail = true;
+                    }
                   });
-              },
-            ),
-            if(!isValidEmail)
+                }),
+            if (!isValidEmail)
               Container(
                 padding: const EdgeInsets.only(
-                  top: Dimen.paddingVertical5,
-                  left: Dimen.paddingHorizontal28),
+                    top: Dimen.paddingVertical5,
+                    left: Dimen.paddingHorizontal28),
                 child: Text(
                   ProfileStrings.emailError,
-                  style: getTheme().textTheme.bodyMedium?.copyWith(color: AppColors.red),
+                  style: getTheme()
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(color: AppColors.red),
                 ),
               ),
             DataFormField(
               hint: ProfileStrings.birthDate,
-              text: birthDate?.toString()?? "",
+              text: birthDate?.toString() ?? "",
               inputType: TextInputType.datetime,
               onChanged: (value) {
                 birthDate = value;
@@ -164,14 +180,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 });
               },
             ),
-            if(!isValidDate)
+            if (!isValidDate)
               Container(
                 padding: const EdgeInsets.only(
                     top: Dimen.paddingVertical5,
                     left: Dimen.paddingHorizontal28),
                 child: Text(
                   ProfileStrings.dateError,
-                  style: getTheme().textTheme.bodyMedium?.copyWith(color: AppColors.red),
+                  style: getTheme()
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(color: AppColors.red),
                 ),
               ),
             DataFormField(
@@ -207,16 +226,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               child: Text(
                 ProfileStrings.accountPrivacy,
                 style: getTheme().textTheme.bodyMedium?.copyWith(
-                  color: AppColors.black,
-                ),
+                      color: AppColors.black,
+                    ),
               ),
             ),
             PrivacyChoice(
-                onPrivacySelectedCallback: (AccountPrivacyEnum privacy) {
-                  accountPrivacy = privacy;
-                },
-                alreadySelectedPrivacy: accountPrivacy,
-              ),
+              onPrivacySelectedCallback: (AccountPrivacyEnum privacy) {
+                accountPrivacy = privacy;
+              },
+              alreadySelectedPrivacy: accountPrivacy,
+            ),
           ],
         ),
       ),

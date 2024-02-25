@@ -10,13 +10,18 @@ class DateConverter {
   }
 
   /// convert String date to timestamp (e.g 20.05.2004 -> 1085011200.0)
-  static double? dateStringToTimestamp(String dateString) {
-    List<String> parts = dateString.split('.');
-    int day = int.parse(parts[0]);
-    int month = int.parse(parts[1]);
-    int year = int.parse(parts[2]);
-    DateTime date = DateTime(year, month, day);
-    return date.millisecondsSinceEpoch / 1000.0;
+  static double? dateStringToTimestamp(String? dateString) {
+    try{
+      List<String> parts = dateString!.split('.');
+      int day = int.parse(parts[0]);
+      int month = int.parse(parts[1]);
+      int year = int.parse(parts[2]);
+      DateTime date = DateTime(year, month, day);
+      return date.millisecondsSinceEpoch / 1000.0;
+    }catch(e){
+      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      return null;
+    }
   }
 
   /// convert datetime to string

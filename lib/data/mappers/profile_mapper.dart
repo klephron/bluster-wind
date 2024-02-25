@@ -57,7 +57,7 @@ extension EditProfileEntityToRequest on EditProfileEntity {
       lastname: lastname,
       aboutMe: aboutMe,
       email: email,
-      birthDate: birthDate?.toUtc().millisecondsSinceEpoch ?? 0,
+      birthDate: birthDate,
       sex: sex?.name,
       location: location,
       accountType: accountPrivacy?.name

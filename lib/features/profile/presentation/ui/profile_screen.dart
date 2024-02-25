@@ -61,7 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: SvgPicture.asset("assets/edit_icon.svg"),
                 splashRadius: Dimen.splashRadius15,
                 onPressed: () {
-                  Navigator.pushNamed(context, NavRoute.editProfile.name,
+                  Navigator.pushReplacementNamed(context, NavRoute.editProfile.name,
                       arguments: EditProfileArgs(
                           firstname: viewModel.profileModel.firstname,
                           lastname: viewModel.profileModel.lastname,
@@ -81,7 +81,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   widget.arguments.userId ?? 0, true),
               child: SingleChildScrollView(
                 controller: scrollController,
-                physics: const ClampingScrollPhysics(),
+                physics: const AlwaysScrollableScrollPhysics(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
