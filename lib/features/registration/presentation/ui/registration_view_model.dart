@@ -80,7 +80,9 @@ class RegistrationViewModel extends ChangeNotifier {
         RegistrationEntity(
             phone: phone,
             username: username,
-            birthDate: birthDate,
+            firstname: "Thomas",  // TODO поля в ui
+            lastname: "Johnson",  // TODO поля в ui
+            birthDate: 1707372409.0,
             location: location,
             sex: gender,
             password: password));

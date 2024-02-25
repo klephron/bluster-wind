@@ -1,23 +1,23 @@
+import 'package:bluster_mobile/core/utils/token_type.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesStorage {
-  final String tokenKey = "token";
   static SharedPreferences? prefs;
   static Future init() async {
     prefs = await SharedPreferences.getInstance();
   }
   SharedPreferencesStorage();
 
-  String? getToken() {
-    return prefs?.getString(tokenKey);
+  String? getToken(TokenType tokenType) {
+    return prefs?.getString(tokenType.name);
   }
 
-  void setToken(String token) {
-    prefs?.setString(tokenKey, token);
+  void setToken(String token, TokenType tokenType) {
+    prefs?.setString(tokenType.name, token);
   }
 
-  void removeToken() {
-    prefs?.remove(tokenKey);
+  void removeToken(TokenType tokenType) {
+    prefs?.remove(tokenType.name);
   }
 
   void clearStorage() {
