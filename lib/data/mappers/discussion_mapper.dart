@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/features/discussion/domain/entity/discussion_entity.dart';
 import 'package:bluster_mobile/network/dto/discussion/discussion_response.dart';
 
@@ -9,7 +10,7 @@ extension DiscussionResponseToEntity on DiscussionResponse {
         text: text,
         createdBy: createdBy,
         userId: userId,
-        createdDate: createdDate,
+        createdDate: DateConverter.timestampToDateString(createdDate),
         discussionDesign: discussionDesign,
         isPollInside: isPollInside,
         tags: tags?.map((tag) => tag.toEntity()).toList(),
@@ -37,7 +38,7 @@ extension CommentsResponseToEntity on CommentsResponse {
       createdBy: createdBy,
       countLikes: countLikes,
       countDislikes: countDislikes,
-      createdDate: createdDate,
+      createdDate: DateConverter.timestampToDateString(createdDate),
     );
   }
 }
@@ -48,7 +49,7 @@ extension PollResponseToEntity on PollResponse {
         id: id,
         pollPages: pollPages?.map((page) => page.toEntity()).toList(),
         voteInfo: voteInfo?.toEntity(),
-        dateExpired: dateExpired,
+        dateExpired: DateConverter.timestampToDatetime(dateExpired),
         summary: summary?.toEntity());
   }
 }

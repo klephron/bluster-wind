@@ -6,7 +6,7 @@ class DiscussionEntity {
   String? text;
   String? createdBy;
   int? userId;
-  String? createdDate; // Todo наверно не string
+  String? createdDate;
   String? discussionDesign;
   bool? isPollInside;
   List<Tags>? tags;
@@ -83,7 +83,7 @@ class Comments {
   String? createdBy;
   int? countLikes;
   int? countDislikes;
-  String? createdDate; // Todo наверно не string
+  String? createdDate;
 
   Comments({this.id,
     this.text,
@@ -99,7 +99,7 @@ class Poll {
   int? id;
   List<PollPages>? pollPages;
   VoteInfo? voteInfo;
-  String? dateExpired;
+  DateTime? dateExpired;
   Summary? summary;
 
   Poll(

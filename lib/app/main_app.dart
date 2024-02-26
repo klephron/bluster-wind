@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/discussion_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
@@ -59,6 +60,12 @@ class MainApp extends StatelessWidget {
                   create: (_) => ProfileViewModel(),
                   child: EditProfileScreen(
                       arguments: settings.arguments as EditProfileArgs)));
+        } else if (settings.name == NavRoute.discussion.name) {
+          return MaterialPageRoute(
+              builder: (_) => ChangeNotifierProvider(
+                  create: (_) => DiscussionViewModel(),
+                  child: DiscussionScreen(
+                      arguments: settings.arguments as DiscussionArgs)));
         }
         return null;
       },
@@ -83,9 +90,6 @@ class MainApp extends StatelessWidget {
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
             ),
-        "/disc": (context) => ChangeNotifierProvider(
-            create: (context) => DiscussionViewModel(),
-            child: const DiscussionScreen()) // TODO !!!!!!!!!!!
       },
     );
   }

@@ -1,4 +1,5 @@
 
+import 'package:bluster_mobile/common/post_card/presentation/ui/reaction_enum.dart';
 import 'package:bluster_mobile/data/mappers/report_mapper.dart';
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/common/post_card/domain/repository/post_card_repository.dart';
@@ -44,8 +45,8 @@ class PostCardRepositoryImpl extends RepositoryRequest implements PostCardReposi
   }
 
   @override
-  Future<Either<DataError, ReactionResponse>> reactDiscussion(int discussionId, String reaction) async{
-    final response = await request(reactApi.reactDiscussion(discussionId, reaction));
+  Future<Either<DataError, ReactionResponse>> reactDiscussion(int discussionId, ReactionEnum reaction) async{
+    final response = await request(reactApi.reactDiscussion(discussionId, reaction.name));
 
     return response.when(
         left: (left) {

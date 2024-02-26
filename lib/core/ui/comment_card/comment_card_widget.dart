@@ -25,13 +25,13 @@ class CommentCardWidget extends StatelessWidget {
           children: [
             const Icon(Icons.account_circle),
             const SizedBox(width: 7.0),
-            Text(data.createdBy,
+            Text(data.createdBy ?? "Unknown",
                 style: getTheme()
                     .textTheme
                     .bodySmall
                     ?.copyWith(color: AppColors.black)),
             const SizedBox(width: 7.0),
-            Text(data.createdDate, style: getTheme().textTheme.bodySmall),
+            Text(data.createdDate ?? "", style: getTheme().textTheme.bodySmall),
             const Spacer(),
             InkWell(
               customBorder: const CircleBorder(),

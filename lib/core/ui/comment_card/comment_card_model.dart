@@ -1,3 +1,5 @@
+import 'package:bluster_mobile/core/utils/date_converter.dart';
+
 class CommentCardModel {
   final int id;
   final String text;
@@ -5,8 +7,8 @@ class CommentCardModel {
   final int? userId;
   final int? countLikes;
   final int? countDislikes;
-  final String createdBy;
-  final String createdDate;
+  final String? createdBy;
+  final String? createdDate;
   List<CommentCardModel>? childComments;
 
   CommentCardModel({
@@ -21,7 +23,6 @@ class CommentCardModel {
     this.childComments,
   });
 
-  //TODO бэк добавит недостающие поля
   factory CommentCardModel.fromJson(Map<String, dynamic> json) {
     return CommentCardModel(
       id: json['id'],
@@ -31,7 +32,7 @@ class CommentCardModel {
       countLikes: json['countLikes'],
       countDislikes: json['countDislikes'],
       createdBy: json['createdBy'],
-      createdDate: json['createdDate'], // ToDO проверить работает ли createdDate
+      createdDate: DateConverter.timestampToDateString(json['createdDate']), //TODO переделать все, убрать dynamic, сделать нормальный парсинг в data слое
     );
   }
 

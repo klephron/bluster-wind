@@ -21,12 +21,23 @@ class CommentsListScreen extends StatefulWidget {
 
 class _CommentsListScreenState extends State<CommentsListScreen> {
   final theme = getTheme();
+  late TextEditingController textFieldController;
 
+  @override
+  void initState() {
+    textFieldController = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    textFieldController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<CommentsListViewModel>(context);
-    var textFieldController = TextEditingController();
     final discussionId = ((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
 
     return Scaffold(

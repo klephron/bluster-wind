@@ -5,7 +5,7 @@ class DiscussionResponse {
   String? text;
   String? createdBy;
   int? userId;
-  String? createdDate;
+  double? createdDate;
   String? discussionDesign;
   bool? isPollInside;
   List<TagsResponse>? tags;
@@ -77,7 +77,7 @@ class CommentsResponse {
   String? createdBy;
   int? countLikes;
   int? countDislikes;
-  String? createdDate;
+  double? createdDate;
 
   CommentsResponse(
       {this.id,
@@ -105,7 +105,7 @@ class PollResponse {
   int? id;
   List<PollPagesResponse>? pollPages;
   VoteInfoResponse? voteInfo;
-  String? dateExpired;
+  double? dateExpired;
   SummaryResponse? summary;
 
   PollResponse(

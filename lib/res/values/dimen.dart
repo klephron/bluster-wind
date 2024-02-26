@@ -2,6 +2,8 @@ class Dimen {
   static const radius10 = 10.0;
   static const radius5 = 5.0;
 
+  static const iconSize20 = 20.0;
+
   static const borderWidth = 0.5;
 
   static const paddingHorizontal13 = 13.0;

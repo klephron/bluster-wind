@@ -1,4 +1,7 @@
+import 'package:bluster_mobile/common/post_card/presentation/ui/reaction_enum.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/discussion_args.dart';
+import 'package:bluster_mobile/features/discussion/domain/entity/discussion_entity.dart';
 import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/comments_widget.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/created_poll.dart';
@@ -12,19 +15,18 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 class DiscussionScreen extends StatefulWidget {
-  const DiscussionScreen({super.key});
+  final DiscussionArgs arguments;
+
+  const DiscussionScreen({super.key, required this.arguments});
 
   @override
   State<DiscussionScreen> createState() => _DiscussionScreenState();
 }
 
 class _DiscussionScreenState extends State<DiscussionScreen> {
-  int discussionId = -1;
   late DiscussionViewModel viewModel;
 
-  List<PollOption> buildPollOptions() {
-    final pollOptions =
-        viewModel.discussionEntity.poll?.pollPages?.firstOrNull?.pollOptions;
+  List<PollOption> buildPollOptions(List<PollOptions>? pollOptions) {
     return pollOptions
             ?.where((option) => option.title?.isNotEmpty ?? false)
             .map((option) =>
@@ -34,11 +36,15 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
   }
 
   @override
+  void initState() {
+    Provider.of<DiscussionViewModel>(context, listen: false)
+        .refresh(widget.arguments.discussionId);
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     viewModel = Provider.of<DiscussionViewModel>(context);
-    discussionId =
-        123; //((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
-    viewModel.discussionId = discussionId;
 
     return Scaffold(
       appBar: AppBar(
@@ -57,7 +63,7 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
         ),
       ),
       body: RefreshIndicator(
-        onRefresh: () => viewModel.refresh(discussionId),
+        onRefresh: () => viewModel.refresh(widget.arguments.discussionId),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Padding(
@@ -69,7 +75,7 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                   children: <Widget>[
                     Text(
                       viewModel.discussionEntity.title ?? "",
-                      style: getTheme().textTheme.bodyMedium?.copyWith(
+                      style: getTheme().textTheme.titleMedium?.copyWith(
                             color: AppColors.black,
                           ),
                     ),
@@ -82,27 +88,31 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                     ),
                     Padding(
                         padding: const EdgeInsets.only(top: 5.0),
-                        child: PollWidget(options: buildPollOptions())),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(
-                              top: Dimen.paddingVertical28),
-                          child: Align(
-                            alignment: Alignment.bottomLeft,
-                            child: Text(
-                              DiscussionStrings.notes,
-                              style: getTheme().textTheme.titleMedium,
+                        child: PollWidget(
+                            options: buildPollOptions(viewModel.discussionEntity
+                                .poll?.pollPages?.firstOrNull?.pollOptions))),
+                    if (viewModel.discussionEntity.poll?.summary?.text != null)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                top: Dimen.paddingVertical28),
+                            child: Align(
+                              alignment: Alignment.bottomLeft,
+                              child: Text(
+                                DiscussionStrings.notes,
+                                style: getTheme().textTheme.bodyMedium,
+                              ),
                             ),
                           ),
-                        ),
-                        Text(
-                          viewModel.discussionEntity.poll?.summary?.text ?? "",
-                          style: getTheme().textTheme.bodyMedium,
-                        )
-                      ],
-                    ),
+                          Text(
+                            viewModel.discussionEntity.poll?.summary?.text ??
+                                "",
+                            style: getTheme().textTheme.bodyMedium,
+                          )
+                        ],
+                      ),
                     Row(
                       children: [
                         Text(
@@ -118,17 +128,25 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () {},
+                          onPressed: () async{
+                            await viewModel.reactDiscussion(
+                                widget.arguments.discussionId, ReactionEnum.UPVOTE);
+                            viewModel.refresh(widget.arguments.discussionId);
+                          },
                           icon: SvgPicture.asset("assets/arrow_up.svg"),
-                          iconSize: 20,
+                          iconSize: Dimen.iconSize20,
                           splashRadius: Dimen.splashRadius15,
                         ),
                         Text(viewModel.discussionEntity.countLikes.toString(),
                             style: getTheme().textTheme.bodySmall),
                         IconButton(
-                          onPressed: () {},
+                          onPressed: () async{
+                            await viewModel.reactDiscussion(
+                                widget.arguments.discussionId, ReactionEnum.DOWNVOTE);
+                            viewModel.refresh(widget.arguments.discussionId);
+                          },
                           icon: SvgPicture.asset("assets/arrow_down.svg"),
-                          iconSize: 20,
+                          iconSize: Dimen.iconSize20,
                           splashRadius: Dimen.splashRadius15,
                         )
                       ],
@@ -136,14 +154,17 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                     InkWell(
                       onTap: () {
                         Navigator.pushNamed(context, NavRoute.comments.name,
-                            arguments: {'discussionId': discussionId});
+                            arguments: {
+                              'discussionId': widget.arguments.discussionId
+                            });
                       },
                       child: const CommentsWidget(),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.only(top: Dimen.paddingVertical22),
-                      child: PostTags(),
-                    ),
+                    if (viewModel.discussionEntity.tags != null)
+                      const Padding(
+                        padding: EdgeInsets.only(top: Dimen.paddingVertical22),
+                        child: PostTags(),
+                      ),
                     const SizedBox(height: Dimen.height13),
                   ])),
         ),

@@ -5,6 +5,7 @@ import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 
 class PollWidget extends StatefulWidget {
@@ -104,6 +105,7 @@ class _PollWidgetState extends State<PollWidget> {
                         showInfo = true;
                         buttonText = DiscussionStrings.showResults;
                       });
+                      Logger().d("LOG");
                       await viewModel.voteInPoll();
                     }
                     else {
