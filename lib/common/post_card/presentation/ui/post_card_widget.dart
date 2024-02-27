@@ -4,10 +4,12 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/discussion_args.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/core/ui/snackbar_message.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -59,20 +61,34 @@ class _PostCardWidgetState extends State<PostCardWidget> {
         ),
         child: Padding(
           padding:
-              const EdgeInsets.only(top: 15, left: 15, right: 16, bottom: 15),
+          const EdgeInsets.only(top: 15, left: 15, right: 16, bottom: 15),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.account_circle),
-                  const SizedBox(width: 7.0),
-                  Text(widget.data.name,
-                      style: getTheme()
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: AppColors.black)),
-                  const SizedBox(width: 7.0),
+                  InkWell(
+                    onTap: () {
+                      Navigator.pushNamed(context, NavRoute.profile.name,
+                          arguments: ProfileArgs(
+                              accountType: widget.data.createdBy == "me"
+                                  ? AccountType.mine
+                                  : AccountType.other,
+                              userId: widget.data.userId));
+                    },
+                    child: Row(
+                      children: [
+                        const Icon(Icons.account_circle),
+                        const SizedBox(width: 7.0),
+                        Text(widget.data.createdBy,
+                            style: getTheme()
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: AppColors.black)),
+                        const SizedBox(width: 7.0),
+                      ],
+                    ),
+                  ),
                   Text(widget.data.createdDate?.toString() ?? "",
                       style: getTheme().textTheme.bodySmall),
                   const Spacer(),
@@ -81,38 +97,40 @@ class _PostCardWidgetState extends State<PostCardWidget> {
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
-                        builder: (context) => BottomPostSettings(
-                          onBlockUser: () {
-                            // Todo
-                            debugPrint("block");
-                          },
-                          onReport: () {
-                            viewModel.reportDiscussion(
-                                widget.data.discussionId,
-                                ReportDiscussionEntity(
-                                  userId: widget.data.userId,
-                                  reportCause: "SPAM",
-                                  discussionId: widget.data.discussionId,
-                                  description: "SPAM",
-                                  date: DateTime.now()
-                                      .millisecondsSinceEpoch
-                                      .toDouble(),
-                                )); //TODO исправить ввод description репорта
-                            Navigator.of(context).pop();
-                          },
-                          onHidePost: () {
-                            // Todo
-                            debugPrint("hide");
-                          },
-                          onFollow: () async {
-                            Navigator.of(context).pop();
-                            await viewModel.followUser(widget.data.userId);
-                            if (viewModel.isErrorFollow) {
-                              showError();
-                              viewModel.isErrorFollow = false;
-                            }
-                          },
-                        ),
+                        builder: (context) =>
+                            BottomPostSettings(
+                              onBlockUser: () {
+                                // Todo
+                                debugPrint("block");
+                              },
+                              onReport: () {
+                                viewModel.reportDiscussion(
+                                    widget.data.discussionId,
+                                    ReportDiscussionEntity(
+                                      userId: widget.data.userId,
+                                      reportCause: "SPAM",
+                                      discussionId: widget.data.discussionId,
+                                      description: "SPAM",
+                                      date: DateTime
+                                          .now()
+                                          .millisecondsSinceEpoch
+                                          .toDouble(),
+                                    )); //TODO исправить ввод description репорта
+                                Navigator.of(context).pop();
+                              },
+                              onHidePost: () {
+                                // Todo
+                                debugPrint("hide");
+                              },
+                              onFollow: () async {
+                                Navigator.of(context).pop();
+                                await viewModel.followUser(widget.data.userId);
+                                if (viewModel.isErrorFollow) {
+                                  showError();
+                                  viewModel.isErrorFollow = false;
+                                }
+                              },
+                            ),
                       );
                     },
                     child: const Icon(Icons.more_horiz),
@@ -123,9 +141,9 @@ class _PostCardWidgetState extends State<PostCardWidget> {
               Text(widget.data.title,
                   style: getTheme().textTheme.titleMedium?.copyWith(
                       color:
-                          widget.data.color == DiscussionDesignColorEnum.GREEN
-                              ? AppColors.green
-                              : widget.data.color.color)),
+                      widget.data.color == DiscussionDesignColorEnum.GREEN
+                          ? AppColors.green
+                          : widget.data.color.color)),
               const SizedBox(height: 4.0),
               Text(
                 widget.data.text,
@@ -198,9 +216,9 @@ class _PostCardWidgetState extends State<PostCardWidget> {
                               const SizedBox(width: 4),
                               Text(widget.data.commentsAmount.toString(),
                                   style:
-                                      getTheme().textTheme.bodySmall?.copyWith(
-                                            color: widget.data.color.color,
-                                          )),
+                                  getTheme().textTheme.bodySmall?.copyWith(
+                                    color: widget.data.color.color,
+                                  )),
                             ],
                           ),
                         ),
