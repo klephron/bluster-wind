@@ -3,11 +3,9 @@ import 'dart:developer';
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/reaction_enum.dart';
 import 'package:bluster_mobile/domain/interactors/post_card_interactor_impl.dart';
-import 'package:bluster_mobile/network/dto/reaction/reaction_response.dart';
 import 'package:flutter/material.dart';
 
 class PostCardViewModel extends ChangeNotifier {
-  int likesCount = 0;
   bool isErrorFollow = false;
 
   Future<void> followUser(int followId) async {
@@ -36,11 +34,10 @@ class PostCardViewModel extends ChangeNotifier {
 
   Future<void> reactDiscussion(int discussionId, ReactionEnum reaction) async {
     final response = await postCardInteractorImpl.reactDiscussion(
-        discussionId, reaction.name);
+        discussionId, reaction);
     response.when(left: (left) {
       debugPrint(left.toString());
     }, right: (right) {
-      likesCount = (right as ReactionResponse).upvotes ?? 0;
       notifyListeners();
       debugPrint("Successfully reacted");
     });

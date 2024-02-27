@@ -4,7 +4,7 @@ import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 
 class DefaultButton extends StatelessWidget {
-  final buttonText;
+  final String buttonText;
   final VoidCallback? onPressed;
 
   const DefaultButton(

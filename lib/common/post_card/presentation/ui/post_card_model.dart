@@ -6,7 +6,7 @@ class PostCardModel {
   final int userId;
   final String title;
   final String text;
-  final DateTime createdDate;
+  final DateTime? createdDate;
   final int commentsAmount;
   final int viewsAmount;
   final int likesAmount;

@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/discussions_list_response.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
@@ -85,6 +86,22 @@ class ProfileRepositoryImpl extends RepositoryRequest
         right: (right) {
           debugPrint("right $right");
           return Either.right(DiscussionsListResponse.fromJson(right).toEntity());
+        }
+    );
+  }
+
+  @override
+  Future<Either<DataError, bool>> editProfile(EditProfileEntity entity) async{
+    final response = await request(profileApi.editProfile(entity.toRequest().toJson()));
+
+    return response.when(
+        left: (left) {
+          debugPrint("left $left");
+          return Either.left(left);
+        },
+        right: (right) {
+          debugPrint("right $right");
+          return Either.right(true);
         }
     );
   }

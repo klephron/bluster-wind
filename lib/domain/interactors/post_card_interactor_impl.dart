@@ -1,6 +1,7 @@
 
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/common/post_card/domain/interactor/post_card_interactor.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/reaction_enum.dart';
 import 'package:bluster_mobile/data/repository/post_card_repository_impl.dart';
 import 'package:bluster_mobile/network/dto/reaction/reaction_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
@@ -18,7 +19,7 @@ class PostCardInteractorImpl implements PostCardInteractor{
   }
 
   @override
-  Future<Either<DataError, ReactionResponse>> reactDiscussion(int discussionId, String reaction) async{
+  Future<Either<DataError, ReactionResponse>> reactDiscussion(int discussionId, ReactionEnum reaction) async{
     return await postCardRepositoryImpl.reactDiscussion(discussionId, reaction);
   }
 
