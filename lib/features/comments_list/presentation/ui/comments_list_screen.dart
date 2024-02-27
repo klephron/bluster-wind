@@ -8,7 +8,6 @@ import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
@@ -22,12 +21,23 @@ class CommentsListScreen extends StatefulWidget {
 
 class _CommentsListScreenState extends State<CommentsListScreen> {
   final theme = getTheme();
+  late TextEditingController textFieldController;
 
+  @override
+  void initState() {
+    textFieldController = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    textFieldController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<CommentsListViewModel>(context);
-    var textFieldController = TextEditingController();
     final discussionId = ((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
 
     return Scaffold(

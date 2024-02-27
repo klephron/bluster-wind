@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/discussion_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
@@ -9,6 +10,8 @@ import 'package:bluster_mobile/features/comments_list/presentation/ui/comments_l
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/view_model/create_post_view_model.dart';
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
+import 'package:bluster_mobile/features/discussion/presentation/ui/discusson_screen.dart';
+import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/edit_profile_screen.dart';
@@ -57,6 +60,12 @@ class MainApp extends StatelessWidget {
                   create: (_) => ProfileViewModel(),
                   child: EditProfileScreen(
                       arguments: settings.arguments as EditProfileArgs)));
+        } else if (settings.name == NavRoute.discussion.name) {
+          return MaterialPageRoute(
+              builder: (_) => ChangeNotifierProvider(
+                  create: (_) => DiscussionViewModel(),
+                  child: DiscussionScreen(
+                      arguments: settings.arguments as DiscussionArgs)));
         }
         return null;
       },
@@ -80,7 +89,7 @@ class MainApp extends StatelessWidget {
         NavRoute.comments.name: (context) => ChangeNotifierProvider(
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
-            )
+            ),
       },
     );
   }

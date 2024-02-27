@@ -24,13 +24,19 @@ class _DataFormFieldState extends State<DataFormField> {
   final TextEditingController _textController = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
     _textController.value = TextEditingValue(
       text: widget.text ?? "",
       selection: TextSelection.fromPosition(
         TextPosition(offset: widget.text?.length ?? 0),
       ),
     );
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
 
     return Container(
       margin: const EdgeInsets.only(

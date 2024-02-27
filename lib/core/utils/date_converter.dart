@@ -3,10 +3,15 @@ import 'package:logger/logger.dart';
 
 class DateConverter {
   /// convert timestamp to String date (e.g 1085011200.0 -> 20.05.2004)
-  static String? timestampToDateString(double timestamp) {
-    DateTime convertedDate =
-        DateTime.fromMillisecondsSinceEpoch((timestamp * 1000).toInt());
-    return '${convertedDate.day.toString().padLeft(2, '0')}.${convertedDate.month.toString().padLeft(2, '0')}.${convertedDate.year}';
+  static String? timestampToDateString(double? timestamp) {
+    try{
+      DateTime convertedDate =
+      DateTime.fromMillisecondsSinceEpoch((timestamp! * 1000).toInt());
+      return '${convertedDate.day.toString().padLeft(2, '0')}.${convertedDate.month.toString().padLeft(2, '0')}.${convertedDate.year}';
+    }catch(e){
+      return null;
+    }
+
   }
 
   /// convert String date to timestamp (e.g 20.05.2004 -> 1085011200.0)
