@@ -1,4 +1,5 @@
 
+import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/domain/interactors/registration_interactor_impl.dart';
 import 'package:bluster_mobile/features/registration/domain/entity/registration_entity.dart';
@@ -22,6 +23,7 @@ class RegistrationViewModel extends ChangeNotifier {
   bool isUsernameValid = false;
   bool isPasswordValid = false;
   bool isUserRegister = false;
+  bool isBirthdayValid = false;
 
   void checkFields() {
     isButtonEnabled = phone.isNotEmpty &&
@@ -34,6 +36,7 @@ class RegistrationViewModel extends ChangeNotifier {
         password.isNotEmpty &&
         confirmPassword.isNotEmpty &&
         isUsernameValid &&
+        isBirthdayValid &&
         isPasswordValid;
     notifyListeners();
   }
@@ -86,7 +89,7 @@ class RegistrationViewModel extends ChangeNotifier {
             username: username,
             firstname: firstname,
             lastname: lastname,
-            birthDate: birthDate,
+            birthDate: DateConverter.dateStringToTimestamp(birthDate) ?? 0,
             location: location,
             sex: gender,
             password: password));

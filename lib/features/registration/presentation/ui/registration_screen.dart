@@ -1,5 +1,6 @@
-
 import 'package:bluster_mobile/core/ui/default_button.dart';
+import 'package:bluster_mobile/core/ui/gender_enum.dart';
+import 'package:bluster_mobile/core/utils/valid_fields_checker.dart';
 import 'package:bluster_mobile/features/registration/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
 import 'package:bluster_mobile/core/ui/gender_choice.dart';
@@ -96,11 +97,29 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     inputType: TextInputType.datetime,
                     onChanged: (value) {
                       setState(() {
+                        viewModel.isBirthdayValid =
+                            ValidFieldsChecker.isValidDateFormat(value);
                         viewModel.birthDate = value;
                         viewModel.checkFields();
                       });
                     },
                   ),
+                  if (!viewModel.isBirthdayValid && viewModel.birthDate.isNotEmpty)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: const EdgeInsets.only(
+                            top: Dimen.paddingVertical5,
+                            left: Dimen.paddingHorizontal28),
+                        child: Text(
+                          RegistrationStrings.invalidBirthDate,
+                          style: getTheme()
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(color: AppColors.red),
+                        ),
+                      ),
+                    ),
                   DataFormField(
                     hint: RegistrationStrings.city,
                     onChanged: (value) {
@@ -122,8 +141,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
             ),
             GenderChoice(
-              onGenderSelectedCallback: (String gender) {
-                viewModel.gender = gender;
+              onGenderSelectedCallback: (GenderEnum gender) {
+                viewModel.gender = gender.name;
                 viewModel.checkFields();
               },
             ),

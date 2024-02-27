@@ -46,7 +46,7 @@ class _FeedScreenState extends State<FeedScreen> {
         ],
         leading: InkWell(
           onTap: () {
-            Navigator.pushNamed(context, "/profile",arguments: ProfileArgs(accountType: AccountType.mine, userId: null));
+            Navigator.pushNamed(context, NavRoute.profile.name,arguments: ProfileArgs(accountType: AccountType.mine, userId: null));
           },
           child: CircleAvatar(
             radius: Dimen.splashRadius15,
@@ -117,7 +117,7 @@ class _FeedScreenState extends State<FeedScreen> {
             ),
             InkWell(
               onTap: () {
-                Navigator.pushNamed(context, "/create_post");
+                Navigator.pushNamed(context, NavRoute.createPost.name);
               },
               child: SizedBox(
                 width: Dimen.width42,
