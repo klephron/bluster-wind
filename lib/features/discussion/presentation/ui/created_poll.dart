@@ -26,7 +26,7 @@ class _PollWidgetState extends State<PollWidget> {
   @override
   Widget build(BuildContext context) {
     DiscussionViewModel viewModel = Provider.of<DiscussionViewModel>(context);
-    if(viewModel.isPollEnded){
+    if (viewModel.isPollEnded) {
       showInfo = true;
       voted = true;
       buttonText = DiscussionStrings.showResults;
@@ -49,7 +49,8 @@ class _PollWidgetState extends State<PollWidget> {
                     if (!voted) {
                       setState(() {
                         selectedOption = i;
-                        viewModel.selectedPollOption = widget.options[i].optionId;
+                        viewModel.selectedPollOption =
+                            widget.options[i].optionId;
                       });
                     }
                   },
@@ -80,10 +81,13 @@ class _PollWidgetState extends State<PollWidget> {
                                     : AppColors.grey,
                               )),
                         ),
-                        Text(
-                          widget.options[i].text,
-                          style: getTheme().textTheme.bodyMedium,
-                          maxLines: null,
+                        Expanded(
+                          child: Text(
+                            widget.options[i].text,
+                            style: getTheme().textTheme.bodyMedium,
+                            maxLines: null,
+                            textAlign: TextAlign.justify,
+                          ),
                         ),
                       ],
                     ),
@@ -105,8 +109,7 @@ class _PollWidgetState extends State<PollWidget> {
                         buttonText = DiscussionStrings.showResults;
                       });
                       await viewModel.voteInPoll();
-                    }
-                    else {
+                    } else {
                       // TODO navigate to results
                     }
                   }),

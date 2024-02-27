@@ -1,4 +1,7 @@
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
+import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -23,14 +26,27 @@ class CommentCardWidget extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Icon(Icons.account_circle),
-            const SizedBox(width: 7.0),
-            Text(data.createdBy ?? "Unknown",
-                style: getTheme()
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: AppColors.black)),
-            const SizedBox(width: 7.0),
+            InkWell(
+              onTap: () {
+                Navigator.pushNamed(context, NavRoute.profile.name, arguments: ProfileArgs(
+                    accountType: data.createdBy == "me"
+                        ? AccountType.mine
+                        : AccountType.other,
+                    userId: data.userId));
+              },
+              child: Row(
+                children: [
+                  const Icon(Icons.account_circle),
+                  const SizedBox(width: 7.0),
+                  Text(data.createdBy ?? "Unknown",
+                      style: getTheme()
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: AppColors.black)),
+                  const SizedBox(width: 7.0),
+                ],
+              ),
+            ),
             Text(data.createdDate ?? "", style: getTheme().textTheme.bodySmall),
             const Spacer(),
             InkWell(
