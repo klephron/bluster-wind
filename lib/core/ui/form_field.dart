@@ -56,6 +56,7 @@ class _DataFormFieldState extends State<DataFormField> {
             child: TextField(
               controller: _textController,
               keyboardType: widget.inputType,
+              textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 hintText: widget.hint,
                 hintStyle: const TextStyle(color: AppColors.textHint),
