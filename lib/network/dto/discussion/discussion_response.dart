@@ -156,15 +156,18 @@ class PollOptionsResponse {
 }
 
 class VoteInfoResponse {
-  PollOptionsResponse? voteOption;
+  List<PollOptionsResponse>? voteOptions;
   bool? pollExpired;
 
-  VoteInfoResponse({this.voteOption, this.pollExpired});
+  VoteInfoResponse({this.voteOptions, this.pollExpired});
 
   VoteInfoResponse.fromJson(Map<String, dynamic> json) {
-    voteOption = json['voteOption'] != null
-        ? PollOptionsResponse.fromJson(json['voteOption'])
-        : null;
+    if (json['voteOptions'] != null) {
+      voteOptions = <PollOptionsResponse>[];
+      json['voteOptions'].forEach((v) {
+        voteOptions!.add(PollOptionsResponse.fromJson(v));
+      });
+    }
     pollExpired = json['pollExpired'];
   }
 }

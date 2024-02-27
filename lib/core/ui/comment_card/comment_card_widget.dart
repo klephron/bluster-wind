@@ -68,6 +68,7 @@ class CommentCardWidget extends StatelessWidget {
                 onReplyPressed: (commentId) {
                   onReplyPressed(data.childComments![index].id);
                 },
+                showReplyButton: showReplyButton,
               );
             }),
       ],

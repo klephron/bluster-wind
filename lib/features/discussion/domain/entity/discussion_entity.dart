@@ -9,14 +9,15 @@ class DiscussionEntity {
   String? createdDate;
   String? discussionDesign;
   bool? isPollInside;
-  List<Tags>? tags;
+  List<Tag>? tags;
   int? countLikes;
   int? countOfComments;
-  List<Comments>? comments;
+  List<Comment>? comments;
   int? watchCount;
   Poll? poll;
 
-  DiscussionEntity({this.discussionId,
+  DiscussionEntity({
+    this.discussionId,
     this.title,
     this.text,
     this.createdBy,
@@ -49,11 +50,11 @@ class DiscussionEntity {
   }
 
   List<CommentCardModel> convertToCommentList() {
-    List<CommentCardModel> result = [];
+    List<CommentCardModel> commentsList = [];
 
     if (comments != null) {
       for (var comment in comments!) {
-        result.add(CommentCardModel(
+        var defaultComment = CommentCardModel(
             id: comment.id ?? 0,
             text: comment.text ?? "",
             parentCommentId: comment.parentCommentId,
@@ -61,21 +62,29 @@ class DiscussionEntity {
             countLikes: comment.countLikes,
             countDislikes: comment.countDislikes,
             createdBy: comment.createdBy ?? "Unknown",
-            createdDate: comment.createdDate ?? ""));
+            createdDate: comment.createdDate ?? "");
+
+        if (comment.parentCommentId == null){
+          commentsList.add(defaultComment);
+        }
+        else {
+          CommentCardModel parentComment = commentsList.firstWhere((parent) => parent.id == comment.parentCommentId);
+          parentComment.childComments ??= [];
+          parentComment.childComments!.add(defaultComment);
+        }
       }
     }
-
-    return result;
+    return commentsList;
   }
 }
 
-class Tags {
+class Tag {
   String? title;
 
-  Tags({this.title});
+  Tag({this.title});
 }
 
-class Comments {
+class Comment {
   int? id;
   String? text;
   int? parentCommentId;
@@ -85,7 +94,7 @@ class Comments {
   int? countDislikes;
   String? createdDate;
 
-  Comments({this.id,
+  Comment({this.id,
     this.text,
     this.parentCommentId,
     this.userId,
@@ -120,7 +129,7 @@ class PollOptions {
 }
 
 class VoteInfo {
-  PollOptions? voteOption;
+  List<PollOptions>? voteOption;
   bool? pollExpired;
 
   VoteInfo({this.voteOption, this.pollExpired});

@@ -23,14 +23,14 @@ extension DiscussionResponseToEntity on DiscussionResponse {
 }
 
 extension TagsResponseToEntity on TagsResponse {
-  Tags toEntity() {
-    return Tags(title: title);
+  Tag toEntity() {
+    return Tag(title: title);
   }
 }
 
 extension CommentsResponseToEntity on CommentsResponse {
-  Comments toEntity() {
-    return Comments(
+  Comment toEntity() {
+    return Comment(
       id: id,
       text: text,
       parentCommentId: parentCommentId,
@@ -71,7 +71,8 @@ extension PollOptionsResponseToEntity on PollOptionsResponse {
 extension VoteInfoResponseToEntity on VoteInfoResponse {
   VoteInfo toEntity() {
     return VoteInfo(
-        voteOption: voteOption?.toEntity(), pollExpired: pollExpired);
+        voteOption: voteOptions?.map((option) => option.toEntity()).toList(),
+        pollExpired: pollExpired);
   }
 }
 

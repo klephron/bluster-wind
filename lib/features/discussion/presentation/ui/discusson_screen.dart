@@ -35,6 +35,17 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
         [];
   }
 
+  Widget buildComments() {
+    if (!(viewModel.discussionEntity.comments?.isEmpty ?? true)) {
+      return const CommentsWidget();
+    } else {
+      return Padding(
+        padding: const EdgeInsets.only(left: Dimen.paddingHorizontal8),
+        child: Text(DiscussionStrings.noComments),
+      );
+    }
+  }
+
   @override
   void initState() {
     Provider.of<DiscussionViewModel>(context, listen: false)
@@ -128,9 +139,10 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () async{
+                          onPressed: () async {
                             await viewModel.reactDiscussion(
-                                widget.arguments.discussionId, ReactionEnum.UPVOTE);
+                                widget.arguments.discussionId,
+                                ReactionEnum.UPVOTE);
                             viewModel.refresh(widget.arguments.discussionId);
                           },
                           icon: SvgPicture.asset("assets/arrow_up.svg"),
@@ -140,9 +152,10 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                         Text(viewModel.discussionEntity.countLikes.toString(),
                             style: getTheme().textTheme.bodySmall),
                         IconButton(
-                          onPressed: () async{
+                          onPressed: () async {
                             await viewModel.reactDiscussion(
-                                widget.arguments.discussionId, ReactionEnum.DOWNVOTE);
+                                widget.arguments.discussionId,
+                                ReactionEnum.DOWNVOTE);
                             viewModel.refresh(widget.arguments.discussionId);
                           },
                           icon: SvgPicture.asset("assets/arrow_down.svg"),
@@ -152,14 +165,13 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
                       ],
                     ),
                     InkWell(
-                      onTap: () {
-                        Navigator.pushNamed(context, NavRoute.comments.name,
-                            arguments: {
-                              'discussionId': widget.arguments.discussionId
-                            });
-                      },
-                      child: const CommentsWidget(),
-                    ),
+                        onTap: () {
+                          Navigator.pushNamed(context, NavRoute.comments.name,
+                              arguments: {
+                                'discussionId': widget.arguments.discussionId
+                              });
+                        },
+                        child: buildComments()),
                     if (viewModel.discussionEntity.tags != null)
                       const Padding(
                         padding: EdgeInsets.only(top: Dimen.paddingVertical22),

@@ -63,7 +63,6 @@ class CommentsListModel {
         parentComment.childComments!.add(comment);
       }
     }
-
     return comments;
   }
 }
