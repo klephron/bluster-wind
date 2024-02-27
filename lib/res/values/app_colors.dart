@@ -5,6 +5,7 @@ class AppColors {
   static const textHint = Color.fromRGBO(188, 188, 188, 1);
   static const stroke = Color.fromRGBO(231, 231, 231, 1);
   static const black = Color.fromRGBO(0, 0, 0, 1);
+  static const blackMainText = Color.fromRGBO(54, 54, 54, 1.0);
   static const red = Color.fromRGBO(217, 73, 76, 1);
   static const grey = Color.fromRGBO(188, 188, 188, 1);
   static const moodGreen = Color.fromRGBO(186, 225, 190, 1.0);

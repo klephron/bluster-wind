@@ -3,7 +3,7 @@ class RegistrationEntity {
   final String username;
   final String firstname;
   final String lastname;
-  final String birthDate;
+  final double birthDate;
   final String location;
   final String sex;
   final String password;

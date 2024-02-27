@@ -1,6 +1,6 @@
 import 'package:bluster_mobile/core/ui/default_comment.dart';
-import 'package:bluster_mobile/features/discussion/resources/strings.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
+import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -81,31 +81,31 @@ class _NotificationCommentState extends State<NotificationComment> {
             IconButton(
               onPressed: () {},
               icon: SvgPicture.asset("assets/arrow_up.svg"),
-              iconSize: 20,
+              iconSize: Dimen.iconSize20,
             ),
-            Text(DiscussionStrings.raiting,
+            Text("DiscussionStrings.raiting",
                 style: getTheme().textTheme.bodySmall),
             IconButton(
               onPressed: () {},
               icon: SvgPicture.asset("assets/arrow_down.svg"),
-              iconSize: 20,
+              iconSize: Dimen.iconSize20,
             ),
             Padding(
               padding: EdgeInsets.only(left: 10),
               child: IconButton(
                 onPressed: () {},
                 icon: SvgPicture.asset("assets/comments_icon.svg"),
-                iconSize: 20,
+                iconSize: Dimen.iconSize20,
               ),
             ),
-            Text(DiscussionStrings.raiting,
+            Text("DiscussionStrings.raiting",
                 style: getTheme().textTheme.bodySmall),
             IconButton(
               onPressed: () {},
               icon: SvgPicture.asset("assets/eye.svg"),
-              iconSize: 20,
+              iconSize: Dimen.iconSize20,
             ),
-            Text(DiscussionStrings.raiting,
+            Text("DiscussionStrings.raiting",
                 style: getTheme().textTheme.bodySmall)
           ],
         ),

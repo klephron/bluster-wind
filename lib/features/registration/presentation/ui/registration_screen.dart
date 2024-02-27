@@ -2,7 +2,7 @@
 import 'package:bluster_mobile/core/ui/default_button.dart';
 import 'package:bluster_mobile/features/registration/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
-import 'package:bluster_mobile/features/registration/presentation/ui/gender_choice.dart';
+import 'package:bluster_mobile/core/ui/gender_choice.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -122,7 +122,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
             ),
             GenderChoice(
-              viewModel: viewModel,
+              onGenderSelectedCallback: (String gender) {
+                viewModel.gender = gender;
+                viewModel.checkFields();
+              },
             ),
             DataFormField(
               hint: RegistrationStrings.password,
