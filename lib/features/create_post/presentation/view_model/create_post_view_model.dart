@@ -1,7 +1,7 @@
 import 'package:bluster_mobile/domain/interactors/create_post_interactor_impl.dart';
 import 'package:bluster_mobile/features/create_post/domain/entity/create_post_entity.dart';
 import 'package:bluster_mobile/features/create_post/presentation/model/create_post_model.dart';
-import 'package:bluster_mobile/features/create_post/presentation/resources/poll_design_color_enum.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 

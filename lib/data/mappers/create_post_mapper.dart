@@ -1,5 +1,5 @@
 
-import '../../core/network/dto/create_post/create_post_request.dart';
+import '../../network/dto/create_post/create_post_request.dart';
 import '../../features/create_post/domain/entity/create_post_entity.dart';
 
 extension CreatePostEntityToRequest on CreatePostEntity {
@@ -9,7 +9,7 @@ extension CreatePostEntityToRequest on CreatePostEntity {
       discussionText: discussionText,
       //pollTitle: pollTitle,
       pollOptions: pollOptions.map((option) => option.toRequest()).toList(),
-        discussionDesign: discussionDesign,
+      discussionDesign: discussionDesign,
       tags: tags.map((tag) => tag.toRequest()).toList(),
       expirationPollDate: expirationPollDate
     );

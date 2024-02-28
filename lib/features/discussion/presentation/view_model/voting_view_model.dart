@@ -1,6 +1,5 @@
-import 'dart:developer';
 
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/domain/interactors/voting_interactor_impl.dart';
 import 'package:bluster_mobile/features/discussion/domain/entity/voting_entity.dart';
 import 'package:flutter/material.dart';

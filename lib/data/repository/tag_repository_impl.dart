@@ -1,7 +1,7 @@
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
-import 'package:bluster_mobile/core/network/services/tag_service/tag_api_service.dart';
-import 'package:bluster_mobile/core/network/utils/either.dart';
-import 'package:bluster_mobile/core/network/utils/repository_request.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/services/tag_service/tag_api_service.dart';
+import 'package:bluster_mobile/network/utils/either.dart';
+import 'package:bluster_mobile/network/utils/repository_request.dart';
 import 'package:bluster_mobile/features/tags/domain/repository/tag_repository.dart';
 
 import '../../features/tags/domain/entity/tag_entity.dart';

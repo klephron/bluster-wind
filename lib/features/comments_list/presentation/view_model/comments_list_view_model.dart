@@ -1,4 +1,4 @@
-import 'package:bluster_mobile/core/network/dto/comments_list/comments_list_response.dart';
+import 'package:bluster_mobile/network/dto/comments_list/comments_list_response.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/domain/interactors/comments_list_interactor_impl.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
@@ -16,7 +16,6 @@ class CommentsListViewModel extends ChangeNotifier {
   List<CommentCardModel> commentsCardModel = [];
 
   Future<void> refresh(int discussionId) async {
-    debugPrint("refresh");
     commentsModel.content.clear();
     page = 0;
     getComments(discussionId);
@@ -24,7 +23,6 @@ class CommentsListViewModel extends ChangeNotifier {
   }
 
   Future<void> getComments(int discussionId) async {
-    debugPrint("getComments");
     final response = await commentsListInteractorImpl.getComments(discussionId, page, countOnPage);
     response.when(left: (left) {
       debugPrint("Error while getting comments.");

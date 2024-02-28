@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/ui/strings/strings.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -8,14 +9,14 @@ class BottomPostSettings extends StatelessWidget {
   final VoidCallback? onReport;
   final VoidCallback? onBlockUser;
   final VoidCallback? onHidePost;
-  final VoidCallback? onSubscribe;
+  final VoidCallback? onFollow;
 
   const BottomPostSettings(
       {Key? key,
       this.onReport,
       this.onBlockUser,
       this.onHidePost,
-      this.onSubscribe})
+      this.onFollow})
       : super(key: key);
 
   @override
@@ -63,20 +64,20 @@ class BottomPostSettings extends StatelessWidget {
               ),
               buildMenuItem(
                   icon: "assets/report_icon.svg",
-                  text: 'Пожаловаться',
+                  text: CoreStrings.report,
                   onTap: onReport),
               buildMenuItem(
                   icon: "assets/block_icon.svg",
-                  text: 'Заблокировать пользователя',
+                  text: CoreStrings.blockUser,
                   onTap: onBlockUser),
               buildMenuItem(
                   icon: "assets/eye_icon.svg",
-                  text: 'Скрыть запись',
+                  text: CoreStrings.hidePost,
                   onTap: onHidePost),
               buildMenuItem(
                   icon: "assets/subscribe_icon.svg",
-                  text: 'Подписаться',
-                  onTap: onSubscribe),
+                  text: CoreStrings.subscribe,
+                  onTap: onFollow),
               const SizedBox(height: 18.0)
             ],
           ),

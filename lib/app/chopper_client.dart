@@ -1,7 +1,8 @@
-import 'package:bluster_mobile/core/network/converters/json_data_converter.dart';
-import 'package:bluster_mobile/core/network/converters/network_error_converter.dart';
-import 'package:bluster_mobile/core/network/interceptors/token_interceptor.dart';
-import 'package:bluster_mobile/core/network/response/network_response.dart';
+
+import 'package:bluster_mobile/network/converters/json_data_converter.dart';
+import 'package:bluster_mobile/network/converters/network_error_converter.dart';
+import 'package:bluster_mobile/network/interceptors/token_interceptor.dart';
+import 'package:bluster_mobile/network/response/network_response.dart';
 import 'package:chopper/chopper.dart';
 
 typedef JsonFactory<T> = T Function(Map<String, dynamic> json);

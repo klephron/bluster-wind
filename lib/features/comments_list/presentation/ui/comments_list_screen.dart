@@ -1,6 +1,6 @@
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';
@@ -8,13 +8,13 @@ import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class CommentsListScreen extends StatefulWidget {
-  final int discussionId;
 
-  const CommentsListScreen({super.key, required this.discussionId});
+  const CommentsListScreen({super.key});
 
   @override
   State<CommentsListScreen> createState() => _CommentsListScreenState();
@@ -23,10 +23,12 @@ class CommentsListScreen extends StatefulWidget {
 class _CommentsListScreenState extends State<CommentsListScreen> {
   final theme = getTheme();
 
+
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<CommentsListViewModel>(context);
     var textFieldController = TextEditingController();
+    final discussionId = ((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
 
     return Scaffold(
         appBar: AppBar(
@@ -40,7 +42,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
           leading: IconButton(
             icon: SvgPicture.asset("assets/close_icon.svg"),
             onPressed: () {
-              //Todo
+              Navigator.pop(context);
             },
           ),
         ),
@@ -48,15 +50,17 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
           children: [
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () => viewModel.refresh(widget.discussionId),
-                child: ScrollPaginationWidget2<CommentCardModel>(
+                onRefresh: () async => viewModel.refresh(discussionId),
+                child: ScrollPaginationWidget<CommentCardModel>(
+                    scrollController: ScrollController(),
                     onLastPage: () {},
-                    fetchData: () => viewModel.getComments(widget.discussionId),
+                    fetchData: () => viewModel.getComments(discussionId),
                     increasePage: () {
                       viewModel.page++;
                     },
                     totalElements: viewModel.commentsModel.totalElements ?? 0,
                     content: viewModel.commentsCardModel,
+                    isMainScroll: true,
                     itemBuilder: (data) {
                       return Container(
                           padding: const EdgeInsets.only(
@@ -133,11 +137,11 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                           text: viewModel.commentField,
                           parentCommentId: viewModel.commentIdToReply,
                         ),
-                        widget.discussionId);
+                        discussionId);
                     viewModel.commentField = "";  //очистка поля ввода
                     textFieldController.clear();
                     viewModel.commentIdToReply = null;  //очистка id комментария на который отвечаешь
-                    viewModel.refresh(widget.discussionId);
+                    viewModel.refresh(discussionId);
                     FocusScope.of(context).unfocus();  //закрытие клавиатуры
                   },
                   child: Container(

@@ -1,5 +1,9 @@
-import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget.dart';
+import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
@@ -16,10 +20,9 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 import 'avatar_card_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
-  final AccountType accountType;
-  final int? userId;
+  final ProfileArgs arguments;
 
-  const ProfileScreen({super.key, required this.accountType, this.userId});
+  const ProfileScreen({super.key, required this.arguments});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -27,20 +30,7 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final theme = getTheme();
-
-  @override
-  void initState() {
-    super.initState();
-    switch (widget.accountType) {
-      case AccountType.mine:
-        Provider.of<ProfileViewModel>(context, listen: false).getProfile();
-        break;
-      case AccountType.other:
-        Provider.of<ProfileViewModel>(context, listen: false)
-            .getProfileById(widget.userId ?? 0);
-        break;
-    }
-  }
+  final ScrollController scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +39,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
         appBar: AppBar(
           title: Text(
-            widget.accountType == AccountType.mine
+            widget.arguments.accountType == AccountType.mine
                 ? ProfileStrings.yourAccount
                 : viewModel.profileModel.username ?? "",
             style: theme.textTheme.bodyMedium,
@@ -67,124 +57,151 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         body: Stack(
           children: [
-            SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: Dimen.paddingHorizontal13),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        AvatarCardWidget(
-                          accountType: widget.accountType,
-                          userId: widget.userId,
-                        ),
-                        const SizedBox(height: Dimen.height40),
-                        SubscribersCardWidget(accountType: widget.accountType),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.only(top: 6),
-                    height: Dimen.borderWidth,
-                    width: double.infinity,
-                    color: AppColors.stroke,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      top: Dimen.paddingVertical16,
-                      left: Dimen.paddingHorizontal13,
-                      right: Dimen.paddingHorizontal13,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          ProfileStrings.favouriteTags,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppColors.black,
+            RefreshIndicator(
+              onRefresh: () => viewModel.refresh(widget.arguments.accountType,
+                  widget.arguments.userId ?? 0, true),
+              child: SingleChildScrollView(
+                controller: scrollController,
+                physics: const ClampingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: Dimen.paddingHorizontal13),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          AvatarCardWidget(
+                            accountType: widget.arguments.accountType,
+                            userId: widget.arguments.userId,
                           ),
-                        ),
-                        const SizedBox(height: 9),
-                        Container(
-                          padding: const EdgeInsets.only(left: 9),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                                width: Dimen.borderWidth,
-                                color: AppColors.grey),
-                            borderRadius: BorderRadius.circular(Dimen.radius5),
-                          ),
-                          child: const TextField(
-                            decoration: InputDecoration(
-                              hintText: "#Одежда #Свидание #ВзаимоПомощь",
-                              //Todo
-                              hintStyle: TextStyle(color: AppColors.black),
-                              border: InputBorder.none,
+                          const SizedBox(height: Dimen.height40),
+                          SubscribersCardWidget(
+                              accountType: widget.arguments.accountType),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.only(top: 6),
+                      height: Dimen.borderWidth,
+                      width: double.infinity,
+                      color: AppColors.stroke,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: Dimen.paddingVertical16,
+                        left: Dimen.paddingHorizontal13,
+                        right: Dimen.paddingHorizontal13,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            ProfileStrings.favouriteTags,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: AppColors.black,
                             ),
-                            readOnly: true,
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          ProfileStrings.posts,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppColors.black,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: <Widget>[
-                            InkWell(
-                              onTap: () {
-                                //TODO
-                              },
-                              child: Row(
-                                children: <Widget>[
-                                  Text(ProfileStrings.byDate,
-                                      style: getTheme().textTheme.bodySmall),
-                                  const SizedBox(width: 4),
-                                  SvgPicture.asset("assets/arrow_down.svg")
-                                ],
-                              ),
+                          const SizedBox(height: 9),
+                          Container(
+                            padding: const EdgeInsets.only(left: 9),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  width: Dimen.borderWidth,
+                                  color: AppColors.grey),
+                              borderRadius:
+                                  BorderRadius.circular(Dimen.radius5),
                             ),
-                            const SizedBox(width: 42),
-                            InkWell(
-                              onTap: () {
-                                //todo
-                              },
-                              child: Row(
-                                children: <Widget>[
-                                  Text(ProfileStrings.byPopularity,
-                                      style: getTheme().textTheme.bodySmall),
-                                  const SizedBox(width: 4),
-                                  SvgPicture.asset("assets/arrow_up.svg")
-                                ],
+                            child: const TextField(
+                              decoration: InputDecoration(
+                                hintText: "#Одежда #Свидание #ВзаимоПомощь",
+                                //Todo теги
+                                hintStyle: TextStyle(color: AppColors.black),
+                                border: InputBorder.none,
                               ),
-                            )
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        // TODO лента своих/чужих постов
-                        PostCardWidget(
-                            data: PostCardModel(
-                          id: 100500,
-                          name: "ПОПОПО",
-                          title: 'Выберите что мне надеть',
-                          text:
-                              'У меня завтра свидание, так что этот опрос может решить мое будущее, помогите ╥﹏╥',
-                          createdDate: '1 день',
-                          commentsAmount: 3258,
-                          viewsAmount: 3258,
-                          votesAmount: 3258,
-                          image: 'poll_style_icon_1.png',
-                        )),
-                      ],
+                              readOnly: true,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            ProfileStrings.posts,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: AppColors.black,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: <Widget>[
+                              InkWell(
+                                onTap: () {
+                                  //TODO
+                                },
+                                child: Row(
+                                  children: <Widget>[
+                                    Text(ProfileStrings.byDate,
+                                        style: getTheme().textTheme.bodySmall),
+                                    const SizedBox(width: 4),
+                                    SvgPicture.asset("assets/arrow_down.svg")
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 42),
+                              InkWell(
+                                onTap: () {
+                                  //todo
+                                },
+                                child: Row(
+                                  children: <Widget>[
+                                    Text(ProfileStrings.byPopularity,
+                                        style: getTheme().textTheme.bodySmall),
+                                    const SizedBox(width: 4),
+                                    SvgPicture.asset("assets/arrow_up.svg")
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                        ],
+                      ),
                     ),
-                  )
-                ],
+                    ScrollPaginationWidget<PostCardModel>(
+                        scrollController: scrollController,
+                        onLastPage: () {},
+                        fetchData: () => viewModel.refresh(
+                            widget.arguments.accountType,
+                            widget.arguments.userId ?? 0,
+                            false),
+                        increasePage: () {
+                          viewModel.page++;
+                        },
+                        totalElements:
+                            viewModel.discussionsListEntity.totalElements ?? 0,
+                        content: viewModel.postsCardModel,
+                        isMainScroll: false,
+                        itemBuilder: (data) {
+                          return Container(
+                              padding: const EdgeInsets.only(
+                                  left: 13.0, right: 12.0, top: 6.0),
+                              child: ChangeNotifierProvider(
+                                create: (_) => PostCardViewModel(),
+                                child: PostCardWidget(
+                                  data: data,
+                                  onCommentsPressed: (discussionId) {
+                                    Navigator.pushNamed(
+                                        context, NavRoute.comments.name,
+                                        arguments: {
+                                          'discussionId': discussionId
+                                        });
+                                  },
+                                ),
+                              ));
+                        }),
+                    const SizedBox(height: 10.0)
+                  ],
+                ),
               ),
             ),
             SlidingUpPanel(
