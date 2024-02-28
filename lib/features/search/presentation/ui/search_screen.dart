@@ -1,11 +1,12 @@
 import 'dart:developer';
 
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget.dart';
+import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/ui/bottom_navigation_app_bar.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_model.dart';
-import 'package:bluster_mobile/core/ui/post_card/post_card_widget.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget2.dart';
 import 'package:bluster_mobile/features/search/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/search/presentation/view_model/search_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -151,37 +152,34 @@ class _SearchScreenState extends State<SearchScreen> {
                 ],
               ),
             ),
-            SliverToBoxAdapter(
-              child: ScrollPaginationWidget(
-                onLastPage: () {},
-                fetchData: viewModel.getSearchResult,
-                increasePage: () {
-                  viewModel.page++;
-                },
-                totalElements: viewModel.searchModel.totalElements ?? 0,
-                content: viewModel.searchModel.content,
-                itemBuilder: (data) {
-                  return Container(
+            ScrollPaginationWidget<PostCardModel>(
+              scrollController: ScrollController(),
+              onLastPage: () {},
+              fetchData: viewModel.getSearchResult,
+              increasePage: () {
+                viewModel.page++;
+              },
+              totalElements: viewModel.searchModel.totalElements ?? 0,
+              content: viewModel.postsCardModel,
+              isMainScroll: false,
+              itemBuilder: (data) {
+                return Container(
                     padding: const EdgeInsets.only(
                         left: Dimen.paddingHorizontal12,
                         right: Dimen.paddingHorizontal13,
                         top: Dimen.paddingVertical6),
-                    child: PostCardWidget(
-                      data: PostCardModel(
-                          id: data["id"] ?? 1,
-                          name: data["name"] ?? "name",
-                          title: data["title"] ?? "title",
-                          text: data["text"] ?? "text",
-                          createdDate: data["createdDate"].toString(),
-                          commentsAmount: data["comments"].length ?? 1,
-                          viewsAmount: data["watchAmount"] ?? 0,
-                          votesAmount: data["countLikes"] ?? 0,
-                          image: "image"),
-                    ),
-                  );
-                },
-              ),
-            )
+                    child: ChangeNotifierProvider(
+                      create: (_) => PostCardViewModel(),
+                      child: PostCardWidget(
+                        data: data,
+                        onCommentsPressed: (discussionId) {
+                          Navigator.pushNamed(context, NavRoute.comments.name,
+                              arguments: {'discussionId': discussionId});
+                        },
+                      ),
+                    ));
+              },
+            ),
           ],
         ),
       ),

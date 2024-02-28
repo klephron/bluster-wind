@@ -19,6 +19,8 @@ import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.d
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
+import 'package:bluster_mobile/features/search/presentation/ui/search_screen.dart';
+import 'package:bluster_mobile/features/search/presentation/view_model/search_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -39,10 +41,30 @@ class MainApp extends StatelessWidget {
         highlightColor: Colors.transparent,
       ),
       initialRoute: initialRoute,
+      onGenerateInitialRoutes: (_) {
+        if (initialRoute == '/auth') {
+          return [
+            MaterialPageRoute(
+              builder: (context) => ChangeNotifierProvider(
+                create: (_) => AuthorizationViewModel(),
+                child: const AuthorizationScreen(),
+              ),
+            )
+          ];
+        }
+        return [
+          MaterialPageRoute(
+            builder: (context) => ChangeNotifierProvider(
+              create: (_) => FeedViewModel(feedType: "home"),
+              child: const FeedScreen(),
+            ),
+          )
+        ];
+      },
       onUnknownRoute: (RouteSettings settings) {
         return MaterialPageRoute(
           builder: (_) => ChangeNotifierProvider(
-            create: (_) => FeedViewModel(),
+            create: (_) => FeedViewModel(feedType: "home"),
             child: const FeedScreen(),
           ),
         );
@@ -82,14 +104,22 @@ class MainApp extends StatelessWidget {
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
-        NavRoute.feed.name: (context) => ChangeNotifierProvider(
-              create: (_) => FeedViewModel(),
-              child: const FeedScreen(),
-            ),
+        NavRoute.feed.name: (context, {feedType}) {
+          final arguments = (ModalRoute.of(context)?.settings.arguments ??
+              <String, String>{}) as Map;
+          return ChangeNotifierProvider(
+            create: (_) => FeedViewModel(feedType: arguments['feedType']),
+            child: const FeedScreen(),
+          );
+        },
         NavRoute.comments.name: (context) => ChangeNotifierProvider(
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
             ),
+        NavRoute.search.name: (context) => ChangeNotifierProvider(
+          create: (_) => SearchViewModel(),
+          child: const SearchScreen(),
+        ),
       },
     );
   }

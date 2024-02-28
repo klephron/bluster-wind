@@ -92,7 +92,8 @@ class _AuthorizationScreenState extends State<AuthorizationScreen> {
                               await viewModel.login();
                               if (context.mounted && viewModel.isAuth) {
                                 Navigator.pushReplacementNamed(
-                                    context, NavRoute.feed.name);
+                                    context, NavRoute.feed.name,
+                                    arguments: {"feedType": "home"});
                               }
                             }
                           }
@@ -121,7 +122,8 @@ class _AuthorizationScreenState extends State<AuthorizationScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(top: Dimen.paddingHorizontal97),
+                    padding:
+                        const EdgeInsets.only(top: Dimen.paddingHorizontal97),
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(
@@ -129,7 +131,8 @@ class _AuthorizationScreenState extends State<AuthorizationScreen> {
                             bottom: Dimen.paddingVertical60),
                         child: DefaultButton(
                           onPressed: () {
-                            Navigator.pushNamed(context, NavRoute.registration.name);
+                            Navigator.pushNamed(
+                                context, NavRoute.registration.name);
                           },
                           buttonText: AuthStrings.register,
                         ),

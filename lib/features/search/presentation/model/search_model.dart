@@ -1,4 +1,5 @@
-import 'package:bluster_mobile/core/network/dto/search/search_response.dart';
+
+import 'package:bluster_mobile/network/dto/search/search_response.dart';
 
 class SearchModel {
   int? totalPages = 0;

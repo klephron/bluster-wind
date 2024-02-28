@@ -4,6 +4,7 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
+import 'package:bluster_mobile/core/ui/bottom_navigation_app_bar.dart';
 import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
@@ -31,7 +32,7 @@ class _FeedScreenState extends State<FeedScreen> {
         actions: [
           IconButton(
             onPressed: () {
-              //TODO NAV TO SEARCH
+              Navigator.pushNamed(context, NavRoute.search.name);
             },
             icon: SvgPicture.asset(
               "assets/search.svg",
@@ -92,67 +93,7 @@ class _FeedScreenState extends State<FeedScreen> {
           },
         ),
       ),
-      bottomNavigationBar: BottomAppBar(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Padding(
-                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
-            IconButton(
-              onPressed: (viewModel.feedType == "home")
-                  ? () {
-                      // refresh?
-                    }
-                  : () {
-                      setState(() {
-                        viewModel.feedType = "home";
-                        viewModel.refresh();
-                      });
-                    },
-              icon: SvgPicture.asset(
-                viewModel.feedType == "home"
-                    ? "assets/home_filled.svg"
-                    : "assets/home.svg",
-              ),
-            ),
-            InkWell(
-              onTap: () {
-                Navigator.pushNamed(context, NavRoute.createPost.name);
-              },
-              child: SizedBox(
-                width: Dimen.width42,
-                height: Dimen.height42,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    SvgPicture.asset("assets/rect1.svg"),
-                    SvgPicture.asset("assets/plus.svg"),
-                  ],
-                ),
-              ),
-            ),
-            IconButton(
-              onPressed: (viewModel.feedType == "subs_feed")
-                  ? () {
-                      // refresh?
-                    }
-                  : () {
-                      setState(() {
-                        viewModel.feedType = "subs_feed";
-                        viewModel.refresh();
-                      });
-                    },
-              icon: SvgPicture.asset(
-                viewModel.feedType == "subs_feed"
-                    ? "assets/subs_feed_filled.svg"
-                    : "assets/subs_feed.svg",
-              ),
-            ),
-            const Padding(
-                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
-          ],
-        ),
-      ),
+      bottomNavigationBar: BottomNavigationAppBar(feedType: viewModel.feedType,)
     );
   }
 }

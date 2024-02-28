@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:bluster_mobile/core/network/dto/search/search_response.dart';
-import 'package:bluster_mobile/core/network/errors/data_error.dart';
-import 'package:bluster_mobile/core/network/utils/either.dart';
+import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
 import 'package:bluster_mobile/domain/interactors/search_interactor_impl.dart';
+import 'package:bluster_mobile/features/search/domain/entity/search_entity.dart';
 import 'package:bluster_mobile/features/search/presentation/model/search_model.dart';
+import 'package:bluster_mobile/network/dto/search/search_response.dart';
+import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/network/utils/either.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:chopper/chopper.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +19,8 @@ class SearchViewModel extends ChangeNotifier {
   int countOnPage = 10;
   SearchModel searchModel = SearchModel(content: []);
   Timer? _searchTimer;
+  final searchEntity = SearchEntity(content: []);
+  List<PostCardModel> postsCardModel = [];
 
   TextStyle chosen = const TextStyle(
     fontFamily: 'Evolventa',
