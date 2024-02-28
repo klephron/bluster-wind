@@ -4,6 +4,8 @@ class RegistrationStrings {
   static const enjoy = "Зарегистрируйте аккаунт и наслаждайтесь!";
   static const phoneNumber = "Ваш номер телефона";
   static const nickname = "Ваш ник";
+  static const firstname = "Ваше имя";
+  static const lastname = "Ваша фамилия";
   static const birthDate = "Ваша дата рождения";
   static const city = "Ваш город";
   static const password = "Пароль";
@@ -14,4 +16,5 @@ class RegistrationStrings {
   static const invalidUsername =
       "Неверное имя: имя должно быть длиной от 4 до 25 символов, содержать только латиницу и цифры и не начинаться с цифры";
   static const invalidPassword = "Неверный пароль: пароль должен быть больше 6 символов, состоять из латиницы или цифр";
+  static const invalidBirthDate = "Дата должна быть в формате ДД.ММ.ГГГГ";
 }

@@ -6,7 +6,7 @@ import 'package:bluster_mobile/features/authorization/domain/interactor/auth_int
 
 class AuthInteractorImpl implements AuthInteractor {
   @override
-  Future<Either<DataError, bool>> login(AuthEntity entity) async {
+  Future<Either<DataError, bool>> login(LoginEntity entity) async {
     return await authRepositoryImpl.login(entity);
   }
 }

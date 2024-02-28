@@ -35,7 +35,7 @@ class AuthorizationViewModel extends ChangeNotifier {
 
   Future<void> login() async {
     final response = await authInteractorImpl
-        .login(AuthEntity(username: loginString, password: passwordString));
+        .login(LoginEntity(username: loginString, password: passwordString));
     response.when(
         left: (left) {
           errorMessage = getErrorType(left);

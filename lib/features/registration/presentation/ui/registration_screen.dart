@@ -1,8 +1,9 @@
-
 import 'package:bluster_mobile/core/ui/default_button.dart';
+import 'package:bluster_mobile/core/ui/gender_enum.dart';
+import 'package:bluster_mobile/core/utils/valid_fields_checker.dart';
 import 'package:bluster_mobile/features/registration/presentation/resources/strings.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
-import 'package:bluster_mobile/features/registration/presentation/ui/gender_choice.dart';
+import 'package:bluster_mobile/core/ui/gender_choice.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
@@ -74,15 +75,51 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     },
                   ),
                   DataFormField(
+                    hint: RegistrationStrings.firstname,
+                    onChanged: (value) {
+                      setState(() {
+                        viewModel.firstname = value;
+                        viewModel.checkFields();
+                      });
+                    },
+                  ),
+                  DataFormField(
+                    hint: RegistrationStrings.lastname,
+                    onChanged: (value) {
+                      setState(() {
+                        viewModel.lastname = value;
+                        viewModel.checkFields();
+                      });
+                    },
+                  ),
+                  DataFormField(
                     hint: RegistrationStrings.birthDate,
                     inputType: TextInputType.datetime,
                     onChanged: (value) {
                       setState(() {
+                        viewModel.isBirthdayValid =
+                            ValidFieldsChecker.isValidDateFormat(value);
                         viewModel.birthDate = value;
                         viewModel.checkFields();
                       });
                     },
                   ),
+                  if (!viewModel.isBirthdayValid && viewModel.birthDate.isNotEmpty)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: const EdgeInsets.only(
+                            top: Dimen.paddingVertical5,
+                            left: Dimen.paddingHorizontal28),
+                        child: Text(
+                          RegistrationStrings.invalidBirthDate,
+                          style: getTheme()
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(color: AppColors.red),
+                        ),
+                      ),
+                    ),
                   DataFormField(
                     hint: RegistrationStrings.city,
                     onChanged: (value) {
@@ -104,7 +141,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
             ),
             GenderChoice(
-              viewModel: viewModel,
+              onGenderSelectedCallback: (GenderEnum gender) {
+                viewModel.gender = gender.name;
+                viewModel.checkFields();
+              },
             ),
             DataFormField(
               hint: RegistrationStrings.password,

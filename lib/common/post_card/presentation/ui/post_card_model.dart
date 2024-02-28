@@ -2,11 +2,11 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_colo
 
 class PostCardModel {
   final int discussionId;
-  final String name;
+  final String createdBy;
   final int userId;
   final String title;
   final String text;
-  final DateTime createdDate;
+  final DateTime? createdDate;
   final int commentsAmount;
   final int viewsAmount;
   final int likesAmount;
@@ -15,7 +15,7 @@ class PostCardModel {
 
   PostCardModel({
     required this.discussionId,
-    required this.name,
+    required this.createdBy,
     required this.userId,
     required this.title,
     required this.text,
