@@ -101,7 +101,7 @@ class BottomPostSettings extends StatelessWidget {
               style: getTheme()
                   .textTheme
                   .bodyMedium
-                  ?.copyWith(color: AppColors.blackDiscussionText),
+                  ?.copyWith(color: AppColors.blackMainText),
             ),
           ],
         ),

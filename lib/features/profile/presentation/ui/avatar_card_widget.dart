@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/ui/gender_enum.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -10,14 +11,17 @@ class AvatarCardWidget extends StatefulWidget {
   final int? userId;
   final AccountType accountType;
 
-  const AvatarCardWidget(
-      {super.key, required this.accountType, this.userId});
+  const AvatarCardWidget({super.key, required this.accountType, this.userId});
 
   @override
   State<AvatarCardWidget> createState() => _AvatarCardWidgetState();
 }
 
 class _AvatarCardWidgetState extends State<AvatarCardWidget> {
+  String? buildName(String? firstname, String? lastname) {
+    return ("$firstname $lastname");
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<ProfileViewModel>(context);
@@ -49,19 +53,27 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                     Text(viewModel.profileModel.username ?? "",
                         style: getTheme().textTheme.titleMedium),
                     const SizedBox(height: 5.0),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Text(
+                      buildName(viewModel.profileModel.firstname,
+                              viewModel.profileModel.lastname) ??
+                          "",
+                      style: getTheme().textTheme.bodyMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 5.0),
+                    Text(viewModel.profileModel.sex?.transcription ?? "",
+                        style: getTheme().textTheme.bodyMedium),
+                    const SizedBox(height: 5.0),
+                    Row(
                       children: [
-                        Text(viewModel.profileModel.sex?.name ?? "",
-                            style: getTheme().textTheme.bodyMedium),
-                        const SizedBox(height: 5.0),
                         Text(viewModel.profileModel.location ?? "",
                             style: getTheme().textTheme.bodyMedium),
-                        const SizedBox(height: 5.0),
+                        const SizedBox(width: 5.0),
                         Text(viewModel.getAge() ?? "",
                             style: getTheme().textTheme.bodyMedium),
                       ],
                     ),
+                    const SizedBox(height: 5.0),
                   ],
                 ),
               ),

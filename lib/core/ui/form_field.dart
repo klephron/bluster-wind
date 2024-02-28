@@ -7,6 +7,7 @@ class DataFormField extends StatefulWidget {
   final String? text;
   final ValueChanged<String>? onChanged;
   final TextInputType? inputType;
+  final bool isMultiline;
 
   const DataFormField({
     Key? key,
@@ -14,6 +15,7 @@ class DataFormField extends StatefulWidget {
     this.text,
     this.onChanged,
     this.inputType,
+    this.isMultiline = false
   }) : super(key: key);
 
   @override
@@ -36,7 +38,6 @@ class _DataFormFieldState extends State<DataFormField> {
 
   @override
   Widget build(BuildContext context) {
-
 
     return Container(
       margin: const EdgeInsets.only(
@@ -65,6 +66,7 @@ class _DataFormFieldState extends State<DataFormField> {
               onChanged: (text) {
                 widget.onChanged?.call(text);
               },
+              maxLines: widget.isMultiline ? null : 1,
             ),
           ),
         ],
