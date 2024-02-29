@@ -15,7 +15,6 @@ class AppColors {
   static const moodRed = Color.fromRGBO(217, 73, 76, 1);
   static const green = Color.fromRGBO(58, 168, 69, 1.0);
 
-  static const blackDiscussionText = Color.fromRGBO(54, 54, 54, 1.0);
   static const grayLine = Color.fromRGBO(217, 217, 217, 1.0);
 
   static const textFieldBackground = Color.fromRGBO(247, 247, 247, 1.0);

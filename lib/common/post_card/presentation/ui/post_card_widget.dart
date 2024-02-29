@@ -150,7 +150,7 @@ class _PostCardWidgetState extends State<PostCardWidget> {
                 style: getTheme()
                     .textTheme
                     .bodyMedium
-                    ?.copyWith(color: AppColors.blackDiscussionText),
+                    ?.copyWith(color: AppColors.blackMainText),
               ),
               const SizedBox(height: 12.0),
               Row(

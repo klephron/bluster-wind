@@ -141,6 +141,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               onChanged: (value) {
                 aboutMe = value;
               },
+              isMultiline: true
             ),
             DataFormField(
                 hint: ProfileStrings.email,

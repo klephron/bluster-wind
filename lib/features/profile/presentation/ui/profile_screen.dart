@@ -56,23 +56,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
             ),
             actions: <Widget>[
-              if(widget.arguments.accountType == AccountType.mine)
-              IconButton(
-                icon: SvgPicture.asset("assets/edit_icon.svg"),
-                splashRadius: Dimen.splashRadius15,
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, NavRoute.editProfile.name,
-                      arguments: EditProfileArgs(
-                          firstname: viewModel.profileModel.firstname,
-                          lastname: viewModel.profileModel.lastname,
-                          aboutMe: viewModel.profileModel.aboutMe,
-                          email: viewModel.profileModel.email,
-                          birthDate: viewModel.profileModel.birthDate,
-                          sex: viewModel.profileModel.sex,
-                          location: viewModel.profileModel.location,
-                          accountPrivacy: viewModel.profileModel.accountType));
-                },
-              ),
+              if (widget.arguments.accountType == AccountType.mine)
+                IconButton(
+                  icon: SvgPicture.asset("assets/edit_icon.svg"),
+                  splashRadius: Dimen.splashRadius15,
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(
+                        context, NavRoute.editProfile.name,
+                        arguments: EditProfileArgs(
+                            firstname: viewModel.profileModel.firstname,
+                            lastname: viewModel.profileModel.lastname,
+                            aboutMe: viewModel.profileModel.aboutMe,
+                            email: viewModel.profileModel.email,
+                            birthDate: viewModel.profileModel.birthDate,
+                            sex: viewModel.profileModel.sex,
+                            location: viewModel.profileModel.location,
+                            accountPrivacy:
+                                viewModel.profileModel.accountType));
+                  },
+                ),
             ]),
         body: Stack(
           children: [
@@ -96,7 +98,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             accountType: widget.arguments.accountType,
                             userId: widget.arguments.userId,
                           ),
-                          const SizedBox(height: Dimen.height40),
+                          if (!(viewModel.profileModel.aboutMe?.isEmpty ??
+                              true))
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 15.0),
+                                Text(
+                                  ProfileStrings.aboutMe,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: AppColors.black,
+                                  ),
+                                ),
+                                const SizedBox(height: 5.0),
+                                Text(
+                                  viewModel.profileModel.aboutMe ?? "Поле не заполнено",
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: AppColors.blackMainText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          const SizedBox(height: 15),
                           SubscribersCardWidget(
                               accountType: widget.arguments.accountType),
                         ],
