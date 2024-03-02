@@ -12,6 +12,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -44,6 +46,7 @@ public class FavoriteTagController implements FavoriteTagApi {
     public Set<TagDTO> getFavoriteTags(Long userId) {
         return favoriteTagService.getFavoriteTags(userId).stream()
             .map(tagMapper::mapFromTagData)
-            .collect(Collectors.toSet());
+            .sorted(Comparator.comparing(TagDTO::getTitle))
+            .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 }
