@@ -23,9 +23,6 @@ import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
-
 @Service
 @RequiredArgsConstructor
 public class FillDiscussionServiceImpl implements FillDiscussionService {
@@ -53,15 +50,15 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             PollDTO pollDTO = pollMapper.mapFromPollData(poll);
             PollVoteInfoDTO pollVoteInfoDTO = new PollVoteInfoDTO();
 
-            if (poll.getPollExpiration() != null) {
-                pollVoteInfoDTO.setPollExpired(true);
-                pollVoteInfoDTO.setVoteOptionsIds(
-                    pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
-                        .stream()
-                        .map(pollOptionData -> pollOptionMapper.mapFromPollOptionData(pollOptionData.orElse(null)))
-                        .toList()
-                );
-            }
+            pollVoteInfoDTO.setPollExpired(poll.getPollExpiration() != null);
+
+            pollVoteInfoDTO.setVoteOptionsIds(
+                pollOptionService.findByPollIdAndUserId(poll.getId(), userId)
+                    .stream()
+                    .map(pollOptionData -> pollOptionMapper.mapFromPollOptionData(pollOptionData.orElse(null)))
+                    .toList()
+            );
+
             pollDTO.setDateExpired(poll.getExpirationDate());
             pollDTO.setVoteInfo(pollVoteInfoDTO);
 
