@@ -23,6 +23,10 @@ import com.bluster.user.controller.service.UserAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
+import java.time.ZoneId;
+
 @Service
 @RequiredArgsConstructor
 public class FillDiscussionServiceImpl implements FillDiscussionService {
@@ -59,7 +63,11 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
                     .toList()
             );
 
-            pollDTO.setDateExpired(poll.getExpirationDate());
+            ZoneId systemZone = ZoneId.systemDefault();
+
+            discussionDTO.setCreatedDate(discussionDTO.getCreatedDate().atZoneSameInstant(systemZone).toOffsetDateTime());
+            pollDTO.setDateExpired(poll.getExpirationDate().atZoneSameInstant(systemZone).toOffsetDateTime());
+
             pollDTO.setVoteInfo(pollVoteInfoDTO);
 
             discussionDTO.setPoll(pollDTO);
@@ -92,6 +100,10 @@ public class FillDiscussionServiceImpl implements FillDiscussionService {
             .map(commentMapper::mapFromCommentData)
             .limit(3)
             .toList());
+
+        ZoneId systemZone = ZoneId.systemDefault();
+        discussionFeedDTO.setCreatedDate(discussionFeedDTO.getCreatedDate().atZoneSameInstant(systemZone).toOffsetDateTime());
+
         discussionFeedDTO.setCountOfComments((long) commentService.findByDiscussionList(discussionData).size());
         discussionFeedDTO.setCountLikes(discussionReactionService.getReactions(discussionData.getId(), ReactionEnum.UPVOTE).size());
 
