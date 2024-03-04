@@ -19,8 +19,6 @@ import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.d
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
-import 'package:bluster_mobile/features/search/presentation/ui/search_screen.dart';
-import 'package:bluster_mobile/features/search/presentation/view_model/search_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -115,11 +113,7 @@ class MainApp extends StatelessWidget {
         NavRoute.comments.name: (context) => ChangeNotifierProvider(
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
-            ),
-        NavRoute.search.name: (context) => ChangeNotifierProvider(
-          create: (_) => SearchViewModel(),
-          child: const SearchScreen(),
-        ),
+            )
       },
     );
   }

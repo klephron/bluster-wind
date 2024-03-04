@@ -5,11 +5,11 @@ part 'search_api_service.chopper.dart';
 
 @ChopperApi(baseUrl: "/api/v1")
 abstract class SearchApiService extends ChopperService {
-  @Get(path: "/discussion/{tagName}?page={page}&size={size}")
+  @Get(path: "/discussion/{tagName}")
   Future<Response> getDiscussionsByTag(
       @Path("tagName") String tagName,
-      @Path("size") int size,
-      @Path("page") int page,
+      @Query("size") int size,
+      @Query("page") int page,
       );
 
   // todo: по автору, по нику, general поиск

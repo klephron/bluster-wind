@@ -1,5 +1,7 @@
-import 'package:bluster_mobile/features/search/domain/repository/search_repository.dart';
-import 'package:bluster_mobile/network/dto/search/search_response.dart';
+import 'package:bluster_mobile/data/mappers/feed_mapper.dart';
+import 'package:bluster_mobile/features/feed/domain/entity/feed_entity.dart';
+import 'package:bluster_mobile/features/feed/domain/repository/search_repository.dart';
+import 'package:bluster_mobile/network/dto/feed/feed_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/services/search_service/search_api_service.dart';
 import 'package:bluster_mobile/network/utils/either.dart';
@@ -10,7 +12,7 @@ class SearchRepositoryImpl extends RepositoryRequest
   final SearchApiService api = SearchApiService.create();
 
   @override
-  Future<Either<DataError, SearchResponse>> getDiscussionsByTag(
+  Future<Either<DataError, FeedEntity>> getDiscussionsByTag(
       String tagName, int page, int countOnPage) async {
     final response =
         await request(api.getDiscussionsByTag(tagName, countOnPage, page));
@@ -18,7 +20,7 @@ class SearchRepositoryImpl extends RepositoryRequest
     return response.when(left: (left) {
       return Either.left(left);
     }, right: (right) {
-      return Either.right(SearchResponse.fromJson(right));
+      return Either.right(FeedResponse.fromJson(right).toEntity());
     });
   }
 }
