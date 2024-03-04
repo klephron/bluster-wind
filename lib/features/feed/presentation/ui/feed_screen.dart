@@ -1,16 +1,14 @@
-
 import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_widget.dart';
 import 'package:bluster_mobile/common/post_card/presentation/view_model/post_card_view_model.dart';
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
-import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
+import 'package:bluster_mobile/core/ui/bottom_navigation_app_bar.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scroll_pagination_widget.dart';
+import 'package:bluster_mobile/features/feed/presentation/ui/feed_app_bar.dart';
+import 'package:bluster_mobile/features/feed/presentation/ui/search_app_bar.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
-import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
-import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class FeedScreen extends StatefulWidget {
@@ -21,138 +19,72 @@ class FeedScreen extends StatefulWidget {
 }
 
 class _FeedScreenState extends State<FeedScreen> {
+  final ScrollController scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<FeedViewModel>(context);
     return Scaffold(
-      appBar: AppBar(
-        elevation: 1.0,
-        backgroundColor: AppColors.white,
-        actions: [
-          IconButton(
-            onPressed: () {
-              //TODO NAV TO SEARCH
-            },
-            icon: SvgPicture.asset(
-              "assets/search.svg",
-            ),
-          ),
-          IconButton(
-            onPressed: () {
-              //TODO NAV TO NOTIFICATIONS
-            },
-            icon: SvgPicture.asset("assets/notifications.svg"),
-          ),
-        ],
-        leading: InkWell(
-          onTap: () {
-            Navigator.pushNamed(context, NavRoute.profile.name,arguments: ProfileArgs(accountType: AccountType.mine, userId: null));
-          },
-          child: CircleAvatar(
-            radius: Dimen.splashRadius15,
-            backgroundColor: Colors.transparent,
-            child: ClipOval(
-              child: Image.asset(
-                "assets/avatar_placeholder.jpg",
-                width: Dimen.width29,
-                height: Dimen.height29,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        ),
-      ),
-      body: RefreshIndicator(
-        onRefresh: viewModel.refresh,
-        child: ScrollPaginationWidget<PostCardModel>(
-          scrollController: ScrollController(),
-          onLastPage: () {},
-          fetchData: viewModel.getFeed,
-          increasePage: () {
-            viewModel.page++;
-          },
-          totalElements: viewModel.feedEntity.totalElements ?? 0,
-          content: viewModel.postsCardModel,
-          isMainScroll: true,
-          itemBuilder: (data) {
-            return Container(
-              padding: const EdgeInsets.only(
-                  left: Dimen.paddingHorizontal12,
-                  right: Dimen.paddingHorizontal13,
-                  top: Dimen.paddingVertical6),
-              child: ChangeNotifierProvider(
-            create: (_) => PostCardViewModel(),
-            child: PostCardWidget(
-                data: data,
-              onCommentsPressed: (discussionId){
-                  Navigator.pushNamed(context, NavRoute.comments.name, arguments: {'discussionId': discussionId});
-              },
-              ),
-            ));
-          },
-        ),
-      ),
-      bottomNavigationBar: BottomAppBar(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Padding(
-                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
-            IconButton(
-              onPressed: (viewModel.feedType == "home")
-                  ? () {
-                      // refresh?
-                    }
-                  : () {
-                      setState(() {
-                        viewModel.feedType = "home";
-                        viewModel.refresh();
-                      });
-                    },
-              icon: SvgPicture.asset(
-                viewModel.feedType == "home"
-                    ? "assets/home_filled.svg"
-                    : "assets/home.svg",
-              ),
-            ),
-            InkWell(
-              onTap: () {
-                Navigator.pushNamed(context, NavRoute.createPost.name);
-              },
-              child: SizedBox(
-                width: Dimen.width42,
-                height: Dimen.height42,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    SvgPicture.asset("assets/rect1.svg"),
-                    SvgPicture.asset("assets/plus.svg"),
-                  ],
-                ),
-              ),
-            ),
-            IconButton(
-              onPressed: (viewModel.feedType == "subs_feed")
-                  ? () {
-                      // refresh?
-                    }
-                  : () {
-                      setState(() {
-                        viewModel.feedType = "subs_feed";
-                        viewModel.refresh();
-                      });
-                    },
-              icon: SvgPicture.asset(
-                viewModel.feedType == "subs_feed"
-                    ? "assets/subs_feed_filled.svg"
-                    : "assets/subs_feed.svg",
-              ),
-            ),
-            const Padding(
-                padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
+      body: SafeArea(
+        child: RefreshIndicator(
+        onRefresh: viewModel.isSearchOpened ? viewModel.getSearchResult : viewModel.refresh,
+        child: CustomScrollView(
+          controller: scrollController,
+          slivers: [
+            viewModel.isSearchOpened
+                ? searchAppBar(viewModel, context, () {
+                    setState(() {
+                      viewModel.currentSearch = "";
+                      viewModel.isSearchOpened = false;
+                      viewModel.refresh();
+                    });
+                  })
+                : feedAppBar(viewModel, context, () {
+                    setState(() {
+                      viewModel.isSearchOpened = true;
+                    });
+                  }),
+            SliverList(delegate: SliverChildListDelegate ([
+              SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      ScrollPaginationWidget<PostCardModel>(
+                        scrollController: scrollController,
+                        onLastPage: () {},
+                        fetchData: viewModel.isSearchOpened ? viewModel.getSearchResult : viewModel.getFeed,
+                        increasePage: () {
+                          viewModel.page++;
+                        },
+                        totalElements: viewModel.feedEntity.totalElements ?? 0,
+                        content: viewModel.postsCardModel,
+                        isMainScroll: false,
+                        itemBuilder: (data) {
+                          return Container(
+                              padding: const EdgeInsets.only(
+                                  left: Dimen.paddingHorizontal12,
+                                  right: Dimen.paddingHorizontal13,
+                                  top: Dimen.paddingVertical6),
+                              child: ChangeNotifierProvider(
+                                create: (_) => PostCardViewModel(),
+                                child: PostCardWidget(
+                                  data: data,
+                                  onCommentsPressed: (discussionId) {
+                                    Navigator.pushNamed(context, NavRoute.comments.name,
+                                        arguments: {'discussionId': discussionId});
+                                  },
+                                ),
+                              ));
+                        },
+                      )
+                    ],
+                  ),
+                )
+            ]))
           ],
         ),
+        )
       ),
+      bottomNavigationBar: BottomNavigationAppBar(feedType: viewModel.feedType),
     );
   }
 }

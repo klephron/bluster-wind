@@ -39,10 +39,30 @@ class MainApp extends StatelessWidget {
         highlightColor: Colors.transparent,
       ),
       initialRoute: initialRoute,
+      onGenerateInitialRoutes: (_) {
+        if (initialRoute == '/auth') {
+          return [
+            MaterialPageRoute(
+              builder: (context) => ChangeNotifierProvider(
+                create: (_) => AuthorizationViewModel(),
+                child: const AuthorizationScreen(),
+              ),
+            )
+          ];
+        }
+        return [
+          MaterialPageRoute(
+            builder: (context) => ChangeNotifierProvider(
+              create: (_) => FeedViewModel(feedType: "home"),
+              child: const FeedScreen(),
+            ),
+          )
+        ];
+      },
       onUnknownRoute: (RouteSettings settings) {
         return MaterialPageRoute(
           builder: (_) => ChangeNotifierProvider(
-            create: (_) => FeedViewModel(),
+            create: (_) => FeedViewModel(feedType: "home"),
             child: const FeedScreen(),
           ),
         );
@@ -82,14 +102,18 @@ class MainApp extends StatelessWidget {
               create: (_) => CreatePostViewModel(),
               child: const CreatePostScreen(),
             ),
-        NavRoute.feed.name: (context) => ChangeNotifierProvider(
-              create: (_) => FeedViewModel(),
-              child: const FeedScreen(),
-            ),
+        NavRoute.feed.name: (context, {feedType}) {
+          final arguments = (ModalRoute.of(context)?.settings.arguments ??
+              <String, String>{}) as Map;
+          return ChangeNotifierProvider(
+            create: (_) => FeedViewModel(feedType: arguments['feedType']),
+            child: const FeedScreen(),
+          );
+        },
         NavRoute.comments.name: (context) => ChangeNotifierProvider(
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
-            ),
+            )
       },
     );
   }

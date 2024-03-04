@@ -1,4 +1,3 @@
-
 enum NavRoute {
   auth("/auth"),
   registration("/registration"),

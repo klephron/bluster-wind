@@ -12,9 +12,10 @@ class FeedEntity {
   });
 
   // обновление списка постов
-  void updateDiscussionList(FeedEntity response) {
-    totalElements = response.totalElements ?? totalElements;
-    content.addAll(response.content);
+  void updateDiscussionList(FeedEntity? response) {
+    totalElements = response?.totalElements ?? 0;
+    //content.addAll(response.content);
+    content.addAll(response?.content ?? List.empty());
   }
 
   //преобразование в PostCardModel для отображения
