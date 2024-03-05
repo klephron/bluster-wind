@@ -59,6 +59,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final viewModel = Provider.of<ProfileViewModel>(context);
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         title: Text(
           ProfileStrings.editProfile,

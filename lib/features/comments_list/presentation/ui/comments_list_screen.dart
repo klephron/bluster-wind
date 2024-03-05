@@ -12,7 +12,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class CommentsListScreen extends StatefulWidget {
-
   const CommentsListScreen({super.key});
 
   @override
@@ -41,6 +40,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
     final discussionId = ((ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map)["discussionId"];
 
     return Scaffold(
+        backgroundColor: AppColors.white,
         appBar: AppBar(
           title: Text(
             CommentsListStrings.comments,
@@ -71,7 +71,7 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
                     totalElements: viewModel.commentsModel.totalElements ?? 0,
                     content: viewModel.commentsCardModel,
                     isMainScroll: true,
-                    itemBuilder: (data) {
+                    itemBuilder: (data, index) {
                       return Container(
                           padding: const EdgeInsets.only(
                               left: 30.0, right: 28.0, top: 18.0),

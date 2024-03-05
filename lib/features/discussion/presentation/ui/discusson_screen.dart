@@ -58,6 +58,7 @@ class _DiscussionScreenState extends State<DiscussionScreen> {
     viewModel = Provider.of<DiscussionViewModel>(context);
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         title: Text(
           DiscussionStrings.survey,

@@ -38,6 +38,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final viewModel = Provider.of<ProfileViewModel>(context);
 
     return Scaffold(
+        backgroundColor: AppColors.white,
         appBar: AppBar(
             title: Text(
               widget.arguments.accountType == AccountType.mine
@@ -223,7 +224,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             viewModel.discussionsListEntity.totalElements ?? 0,
                         content: viewModel.postsCardModel,
                         isMainScroll: false,
-                        itemBuilder: (data) {
+                        itemBuilder: (data, index) {
                           return Container(
                               padding: const EdgeInsets.only(
                                   left: 13.0, right: 12.0, top: 6.0),

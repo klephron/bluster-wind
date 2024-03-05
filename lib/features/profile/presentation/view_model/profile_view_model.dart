@@ -7,7 +7,6 @@ import 'package:bluster_mobile/domain/interactors/profile_interactor_impl.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
 import 'package:bluster_mobile/features/profile/presentation/model/profile_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
-import 'package:bluster_mobile/utils/age_plural.dart';
 import 'package:flutter/material.dart';
 
 class ProfileViewModel extends ChangeNotifier {
@@ -114,25 +113,5 @@ class ProfileViewModel extends ChangeNotifier {
           notifyListeners();
         }
     );
-  }
-
-  String? getAge() {
-    try{
-      DateTime today = DateTime.now();
-      if (profileModel.birthDate == null) {
-        return null;
-      }
-      DateTime? birthDate = profileModel.birthDate;
-      int age = today.year - birthDate!.year;
-
-      if (today.month < birthDate.month ||
-          (today.month == birthDate.month && today.day < birthDate.day)) {
-        age--;
-      }
-      return age.pluralAge();
-    }
-    on Exception catch (_){
-      return null;
-    }
   }
 }

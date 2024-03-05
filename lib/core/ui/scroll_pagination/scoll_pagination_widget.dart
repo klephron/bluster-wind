@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 class ScrollPaginationWidget<T> extends StatefulWidget {
   final Function onLastPage;
   final Function fetchData;
-  final Widget Function(T) itemBuilder;
+  final Widget Function(T, int) itemBuilder;
   final Function increasePage;
   final int totalElements;
   final List<T> content;
@@ -94,7 +94,7 @@ class _ScrollPaginationWidgetState<T>
             _fetchAllowed = true;
           }
           if (index < widget.content.length) {
-            return widget.itemBuilder(widget.content[index]);
+            return widget.itemBuilder(widget.content[index], index);
           } else {
             return const Center(
               child: CircularProgressIndicator(),

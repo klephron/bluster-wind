@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/ui/gender_enum.dart';
+import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -69,7 +70,7 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                         Text(viewModel.profileModel.location ?? "",
                             style: getTheme().textTheme.bodyMedium),
                         const SizedBox(width: 5.0),
-                        Text(viewModel.getAge() ?? "",
+                        Text(DateConverter.getAge(viewModel.profileModel.birthDate) ?? "",
                             style: getTheme().textTheme.bodyMedium),
                       ],
                     ),

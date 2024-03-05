@@ -25,6 +25,7 @@ class _FeedScreenState extends State<FeedScreen> {
   Widget build(BuildContext context) {
     final viewModel = Provider.of<FeedViewModel>(context);
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         elevation: 1.0,
         backgroundColor: AppColors.white,
@@ -74,7 +75,7 @@ class _FeedScreenState extends State<FeedScreen> {
           totalElements: viewModel.feedEntity.totalElements ?? 0,
           content: viewModel.postsCardModel,
           isMainScroll: true,
-          itemBuilder: (data) {
+          itemBuilder: (data, index) {
             return Container(
               padding: const EdgeInsets.only(
                   left: Dimen.paddingHorizontal12,
