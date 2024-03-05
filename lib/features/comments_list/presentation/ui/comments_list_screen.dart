@@ -1,6 +1,6 @@
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_model.dart';
 import 'package:bluster_mobile/core/ui/comment_card/comment_card_widget.dart';
-import 'package:bluster_mobile/core/ui/scroll_pagination/scoll_pagination_widget.dart';
+import 'package:bluster_mobile/core/ui/scroll_pagination/scroll_pagination_widget.dart';
 import 'package:bluster_mobile/features/comments_list/domain/entity/comment_entity.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/comments_list/presentation/view_model/comments_list_view_model.dart';

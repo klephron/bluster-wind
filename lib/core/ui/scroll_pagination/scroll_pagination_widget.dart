@@ -74,34 +74,35 @@ class _ScrollPaginationWidgetState<T>
   @override
   Widget build(BuildContext context) {
     return NotificationListener<ScrollUpdateNotification>(
-      onNotification: (notification) {
-        if (notification.metrics.pixels >=
-            notification.metrics.maxScrollExtent - 1) {
-          _fetchData();
-        }
-        return false;
-      },
-      child: ListView.builder(
-        physics: widget.isMainScroll ? const AlwaysScrollableScrollPhysics() : const ClampingScrollPhysics(),
-        shrinkWrap: !widget.isMainScroll,
-        itemCount: widget.content.length + (_isLoading ? 1 : 0),
-        itemBuilder: (context, index) {
-          if (widget.content.length == widget.totalElements &&
-              widget.totalElements != 0) {
-            _fetchAllowed = false;
-            widget.onLastPage();
-          } else {
-            _fetchAllowed = true;
+        onNotification: (notification) {
+          if (notification.metrics.pixels >=
+              notification.metrics.maxScrollExtent - 1) {
+            _fetchData();
           }
-          if (index < widget.content.length) {
-            return widget.itemBuilder(widget.content[index], index);
-          } else {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          }
+          return false;
         },
-      ),
-    );
+        child: ListView.builder(
+          physics: widget.isMainScroll
+              ? const AlwaysScrollableScrollPhysics()
+              : const ClampingScrollPhysics(),
+          shrinkWrap: !widget.isMainScroll,
+          itemCount: widget.content.length + (_isLoading ? 1 : 0),
+          itemBuilder: (context, index) {
+            if (widget.content.length == widget.totalElements &&
+                widget.totalElements != 0) {
+              _fetchAllowed = false;
+              widget.onLastPage();
+            } else {
+              _fetchAllowed = true;
+            }
+            if (index < widget.content.length) {
+              return widget.itemBuilder(widget.content[index]);
+            } else {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+          },
+        ));
   }
 }
