@@ -35,7 +35,7 @@ class _SubscribersCardWidgetState extends State<SubscribersCardWidget> {
                 arguments: FollowersArgs(
                     followersType: FollowersTypeEnum.FOLLOWINGS,
                     userId: viewModel.profileModel.id ?? 0,
-                    followersAmount: viewModel.profileModel.followers ?? 0));
+                    followersAmount: viewModel.profileModel.followings ?? 0));
           },
           child: Row(
             children: [
@@ -73,7 +73,7 @@ class _SubscribersCardWidgetState extends State<SubscribersCardWidget> {
                 arguments: FollowersArgs(
                     followersType: FollowersTypeEnum.FOLLOWERS,
                     userId: viewModel.profileModel.id ?? 0,
-                    followersAmount: viewModel.profileModel.followings ?? 0));
+                    followersAmount: viewModel.profileModel.followers ?? 0));
           },
           child: Row(
             children: [

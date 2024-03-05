@@ -32,8 +32,7 @@ class ScrollPaginationWidget<T> extends StatefulWidget {
       _ScrollPaginationWidgetState<T>();
 }
 
-class _ScrollPaginationWidgetState<T>
-    extends State<ScrollPaginationWidget<T>> {
+class _ScrollPaginationWidgetState<T> extends State<ScrollPaginationWidget<T>> {
   bool _isLoading = false;
   bool _fetchAllowed = true;
 
@@ -96,7 +95,7 @@ class _ScrollPaginationWidgetState<T>
               _fetchAllowed = true;
             }
             if (index < widget.content.length) {
-              return widget.itemBuilder(widget.content[index]);
+              return widget.itemBuilder(widget.content[index], index);
             } else {
               return const Center(
                 child: CircularProgressIndicator(),

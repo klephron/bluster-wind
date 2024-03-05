@@ -50,6 +50,7 @@ class FollowersEntity {
           age: DateConverter.getAge(content?.birthDate),
           location: content?.location,
           gender: content?.sex,
+          isMine: content?.isMine ?? false
         ));
       }
     return userCards;
@@ -72,6 +73,7 @@ class Content {
   bool? followsYou;
   bool? isFollowed;
   AccountPrivacyEnum? accountType;
+  bool? isMine;
 
   Content(
       {this.id,
@@ -88,5 +90,6 @@ class Content {
         this.followings,
         this.followsYou,
         this.isFollowed,
-        this.accountType});
+        this.accountType,
+        this.isMine});
 }

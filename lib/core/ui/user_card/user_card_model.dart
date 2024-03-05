@@ -9,6 +9,7 @@ class UserCardModel {
   String? age;
   String? location;
   GenderEnum? gender;
+  bool isMine;
 
   UserCardModel(
       {this.userId,
@@ -18,5 +19,6 @@ class UserCardModel {
       this.lastname,
       this.age,
       this.location,
-      this.gender});
+      this.gender,
+      required this.isMine});
 }

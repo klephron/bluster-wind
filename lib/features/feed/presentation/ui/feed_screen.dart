@@ -58,7 +58,7 @@ class _FeedScreenState extends State<FeedScreen> {
                         totalElements: viewModel.feedEntity.totalElements ?? 0,
                         content: viewModel.postsCardModel,
                         isMainScroll: false,
-                        itemBuilder: (data) {
+                        itemBuilder: (data, index) {
                           return Container(
                               padding: const EdgeInsets.only(
                                   left: Dimen.paddingHorizontal12,

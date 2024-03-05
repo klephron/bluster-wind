@@ -63,6 +63,7 @@ class ContentResponse {
   bool? followsYou;
   bool? isFollowed;
   String? accountType;
+  bool? isMine;
 
   ContentResponse(
       {this.id,
@@ -79,7 +80,9 @@ class ContentResponse {
         this.followings,
         this.followsYou,
         this.isFollowed,
-        this.accountType});
+        this.accountType,
+        this.isMine
+      });
 
   ContentResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -97,6 +100,7 @@ class ContentResponse {
     followsYou = json['followsYou'];
     isFollowed = json['isFollowed'];
     accountType = json['accountType'];
+    isMine = json['isMine'];
   }
 }
 

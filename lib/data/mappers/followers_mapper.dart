@@ -39,6 +39,8 @@ extension ContentFollowersMapper on ContentResponse {
         isFollowed: isFollowed,
         accountType: accountType == AccountPrivacyEnum.PRIVATE.name
             ? AccountPrivacyEnum.PRIVATE
-            : AccountPrivacyEnum.PUBLIC);
+            : AccountPrivacyEnum.PUBLIC,
+        isMine: isMine);
+
   }
 }
