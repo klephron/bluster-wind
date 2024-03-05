@@ -3,6 +3,7 @@ package com.bluster.user.controller.mapper;
 import com.bluster.user.controller.model.AnotherUserDTO;
 import com.bluster.user.controller.model.UpdateProfileDTO;
 import com.bluster.user.controller.model.UserDTO;
+import com.bluster.user.controller.service.UserAuthService;
 import com.bluster.user.model.UserData;
 import com.bluster.user.request.LoginRequest;
 import com.bluster.user.request.RegisterRequest;
@@ -11,11 +12,16 @@ import org.modelmapper.PropertyMap;
 import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
+import java.util.Objects;
 
 @Component
 public class UserMapper extends ModelMapper {
 
-    public UserMapper() {
+    private final UserAuthService userAuthService;
+
+    public UserMapper(UserAuthService userAuthService) {
+        this.userAuthService = userAuthService;
+
         this.addMappings(new PropertyMap<RegisterRequest, UserData>() {
             @Override
             protected void configure() {
@@ -59,6 +65,10 @@ public class UserMapper extends ModelMapper {
         anotherUserDTO.setAccountType(userData.getAccountTypeId().getName().toString());
         anotherUserDTO.setFollowings((long) userData.getFollowings().size());
         anotherUserDTO.setFollowers((long) userData.getFollowers().size());
+
+        if (anotherUserDTO.getId().equals(userAuthService.getUserId())) {
+            anotherUserDTO.setMine(true);
+        }
 
         return anotherUserDTO;
     }
