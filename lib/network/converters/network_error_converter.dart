@@ -7,7 +7,7 @@ import 'package:bluster_mobile/network/errors/network_error.dart';
 import 'package:bluster_mobile/network/response/network_response.dart';
 import 'package:chopper/chopper.dart';
 class NetworkErrorConverter implements ErrorConverter {
-  final _jsonConverter = JsonConverter();
+  final _jsonConverter = const JsonConverter();
 
   @override
   FutureOr<Response> convertError<BodyType, InnerType>(Response response) async {
@@ -16,9 +16,7 @@ class NetworkErrorConverter implements ErrorConverter {
     try {
       networkResponse = NetworkResponse.fromJson(jsonResponse.body);
     }
-    catch (e) {
-
-    }
+    catch (_) {}
     log("RESPONSE: $jsonResponse");
     log("ERROR CODE: ${jsonResponse.statusCode}, BODY: ${jsonResponse.body}");
     switch (jsonResponse.statusCode) {
@@ -40,6 +38,5 @@ class NetworkErrorConverter implements ErrorConverter {
             networkResponse: networkResponse);
 
     }
-    return jsonResponse;
   }
 }

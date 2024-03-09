@@ -12,8 +12,8 @@ class RefreshTokenRequest {
   });
 
   Map<String, dynamic> toJson() => {
-    "grantType": grantType.name,
-    "clientId": clientId,
-    "refreshToken": refreshToken
+    "grant_type": grantType.name,
+    "client_id": clientId,
+    "refresh_token": refreshToken
   };
 }

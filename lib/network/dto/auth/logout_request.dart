@@ -9,7 +9,7 @@ class LogoutRequest {
   });
 
   Map<String, dynamic> toJson() => {
-    "clientId": clientId,
-    "refreshToken": refreshToken
+    "client_id": clientId,
+    "refresh_token": refreshToken
   };
 }
