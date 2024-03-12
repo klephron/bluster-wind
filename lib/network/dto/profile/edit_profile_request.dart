@@ -4,7 +4,7 @@ class EditProfileRequest {
   String? lastname;
   String? aboutMe;
   String? email;
-  double? birthDate;
+  String? birthDate;
   String? sex;
   String? location;
   String? accountType;

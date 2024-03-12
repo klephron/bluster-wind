@@ -6,7 +6,7 @@ class EditProfileEntity {
   String? lastname;
   String? aboutMe;
   String? email;
-  double? birthDate;
+  DateTime? birthDate;
   GenderEnum? sex;
   String? location;
   AccountPrivacyEnum? accountPrivacy;

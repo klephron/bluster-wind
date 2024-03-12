@@ -37,7 +37,7 @@ class DateConverter {
       String year = dateTime.year.toString();
       return '$day.$month.$year';
     }catch(e){
-      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      Logger().e('Error while converting date',error: 'Error while converting date in datetimeToString(): $e');
       return null;
     }
   }
@@ -58,7 +58,7 @@ class DateConverter {
       return DateTime(year, month, day);
     }
     catch (e){
-      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      Logger().e('Error while converting date',error: 'Error while converting date in dateStringToDatetime(): $e');
       return null;
     }
   }
@@ -69,8 +69,38 @@ class DateConverter {
       return DateTime.fromMillisecondsSinceEpoch((timestamp! * 1000).toInt());
     }
     catch(e){
-      Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      Logger().e('Error while converting date',error: 'Error while converting date in timestampToDatetime(): $e');
       return null;
+    }
+  }
+
+  ///convert DateTime to String (e.g "2023-11-04T02:40:09+03:00")
+  static String dateTimeToStringWithTimezone({required DateTime? dateTime, String hours = "00", String minutes = "00"}) {
+    try{
+      DateTime selectedDateTime = DateTime(
+        dateTime!.year,
+        dateTime.month,
+        dateTime.day,
+        int.parse(hours),
+        int.parse(minutes),
+      );
+
+      // Добавление часового пояса в виде "+03:00"
+      Duration offset = DateTime.now().timeZoneOffset;
+      String formattedDateTime = selectedDateTime.toIso8601String();
+      String offsetString =
+          '${offset.isNegative ? '-' : '+'}${offset.inHours.abs().toString().padLeft(2, '0')}:${offset.inMinutes.remainder(60).abs().toString().padLeft(1, '0')}';
+
+      formattedDateTime =
+          formattedDateTime.substring(0, formattedDateTime.length - 1) +
+              offsetString +
+              formattedDateTime.substring(formattedDateTime.length - 1);
+
+      return formattedDateTime;
+    }
+    catch(e){
+      Logger().e('Error while converting date',error: 'Error while converting date in dateTimeToStringWithTimezone(): $e');
+      return "";
     }
   }
 }

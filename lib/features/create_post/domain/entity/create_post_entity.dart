@@ -6,7 +6,7 @@ class CreatePostEntity {
   final List<PollOptions> pollOptions;
   final String discussionDesign;
   final List<PollTags> tags;
-  final String expirationPollDate;
+  final String? expirationPollDate;
 
   CreatePostEntity({
     required this.discussionTitle,
