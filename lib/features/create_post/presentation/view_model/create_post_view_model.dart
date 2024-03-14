@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/domain/interactors/create_post_interactor_impl.dart';
 import 'package:bluster_mobile/features/create_post/domain/entity/create_post_entity.dart';
 import 'package:bluster_mobile/features/create_post/presentation/model/create_post_model.dart';
@@ -49,9 +50,14 @@ class CreatePostViewModel extends ChangeNotifier {
     createPostModel.headerFilled = createPostModel.discussionTitle.isNotEmpty;
     createPostModel.descriptionFilled =
         createPostModel.discussionText.isNotEmpty;
-    createPostModel.dateFilled = DateTime.parse(_convertDateTimeToString())
-        .isAfter(
-            DateTime.now()); //проверка: выбранное время позже текущего времени
+    createPostModel.dateFilled = DateTime(
+            selectedDate.year,
+            selectedDate.month,
+            selectedDate.day,
+            int.parse(selectedHours),
+            int.parse(selectedMinutes))
+        .isAfter(DateTime
+            .now()); //проверка: выбранное время позже текущего времени*/
     createPostModel.isButtonEnabled = createPostModel.allPollOptionsFilled &&
         createPostModel.styleSelected &&
         createPostModel.hashtagsFilled &&
@@ -91,18 +97,7 @@ class CreatePostViewModel extends ChangeNotifier {
     return pollTagsList;
   }
 
-  String _convertDateTimeToString() {
-    DateTime selectedDateTime = DateTime(
-      selectedDate.year,
-      selectedDate.month,
-      selectedDate.day,
-      int.parse(selectedHours),
-      int.parse(selectedMinutes),
-    );
-    return selectedDateTime.toUtc().toIso8601String();
-  }
-
-  String _convertDiscussionDesignToString (int index){
+  String _convertDiscussionDesignToString(int index) {
     if (index >= 0 && index < DiscussionDesignColorEnum.values.length) {
       return DiscussionDesignColorEnum.values[index].name;
     } else {
@@ -110,9 +105,13 @@ class CreatePostViewModel extends ChangeNotifier {
     }
   }
 
+  String convertDate() {
+    return DateConverter.dateTimeToStringWithTimezone(
+        dateTime: selectedDate, hours: selectedHours, minutes: selectedMinutes);
+  }
+
   Future<void> createPost() async {
     final tags = _convertStringToPollTags(createPostModel.hashtags);
-
     final response = await createPostInteractorImpl.createPost(CreatePostEntity(
         discussionTitle: createPostModel.discussionTitle,
         discussionText: createPostModel.discussionText,
@@ -120,7 +119,7 @@ class CreatePostViewModel extends ChangeNotifier {
         pollOptions: createPostModel.pollOptions,
         discussionDesign: _convertDiscussionDesignToString(selectedPollStyle),
         tags: tags,
-        expirationPollDate: _convertDateTimeToString()));
+        expirationPollDate: convertDate()));
 
     response.when(left: (e) {
       // TODO: обработка ошибки
