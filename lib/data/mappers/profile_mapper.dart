@@ -1,3 +1,4 @@
+import 'package:bluster_mobile/core/utils/date_converter.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/discussions_list_response.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/discussion_list_entity.dart';
@@ -57,7 +58,7 @@ extension EditProfileEntityToRequest on EditProfileEntity {
       lastname: lastname,
       aboutMe: aboutMe,
       email: email,
-      birthDate: birthDate,
+      birthDate: DateConverter.dateTimeToStringWithTimezone(dateTime: birthDate),
       sex: sex?.name,
       location: location,
       accountType: accountPrivacy?.name

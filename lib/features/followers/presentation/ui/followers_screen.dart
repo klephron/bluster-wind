@@ -33,12 +33,12 @@ class _FollowersScreenState extends State<FollowersScreen> {
   Widget buildNoFollowersText(
       FollowersTypeEnum followersType, int followersAmount) {
     if (widget.arguments.followersType == FollowersTypeEnum.FOLLOWERS &&
-        widget.arguments.followersAmount == 0) {
+        viewModel.followersEntity.totalElements == 0) {
       return Text(FollowersStrings.noFollowers,
           style:
               getTheme().textTheme.bodySmall?.copyWith(color: AppColors.grey));
     } else if (widget.arguments.followersType == FollowersTypeEnum.FOLLOWINGS &&
-        widget.arguments.followersAmount == 0) {
+        viewModel.followersEntity.totalElements == 0) {
       return Text(FollowersStrings.noFollowings,
           style:
               getTheme().textTheme.bodyMedium?.copyWith(color: AppColors.grey));
@@ -73,40 +73,33 @@ class _FollowersScreenState extends State<FollowersScreen> {
                 ),
               ),
               SliverPadding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: Dimen.paddingHorizontal13,
-                      vertical: Dimen.paddingVertical6),
-                  sliver: SliverToBoxAdapter(
-                    child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
+                padding: const EdgeInsets.symmetric(
+                    horizontal: Dimen.paddingHorizontal13,
+                    vertical: Dimen.paddingVertical6),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                widget.arguments.followersType ==
-                                        FollowersTypeEnum.FOLLOWINGS
-                                    ? Text(FollowersStrings.youFollow,
-                                        style: getTheme().textTheme.titleMedium)
-                                    : Text(FollowersStrings.followsYou,
-                                        style:
-                                            getTheme().textTheme.titleMedium),
-                                const SizedBox(width: 5),
-                                Text(
-                                    widget.arguments.followersAmount.toString(),
-                                    style: getTheme()
-                                        .textTheme
-                                        .bodySmall
-                                        ?.copyWith(
-                                          color: AppColors.textHint,
-                                        ))
-                              ],
-                            ),
-                            buildNoFollowersText(widget.arguments.followersType,
-                                widget.arguments.followersAmount),
-                          ]),
-                    ),
-                  ),
+                            Text(widget.arguments.support,
+                                style: getTheme().textTheme.titleMedium),
+                            const SizedBox(width: 5),
+                            Text(
+                                (viewModel.followersEntity.totalElements ?? 0)
+                                    .toString(),
+                                style: getTheme().textTheme.bodySmall?.copyWith(
+                                      color: AppColors.textHint,
+                                    ))
+                          ],
+                        ),
+                        buildNoFollowersText(widget.arguments.followersType,
+                            viewModel.followersEntity.totalElements ?? 0),
+                      ]),
+                ),
+              ),
               // TODO фильтры
               SliverList(
                   delegate: SliverChildListDelegate([

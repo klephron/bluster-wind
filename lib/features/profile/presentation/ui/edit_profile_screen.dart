@@ -95,7 +95,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       lastname: lastname,
                       aboutMe: aboutMe,
                       email: email,
-                      birthDate: DateConverter.dateStringToTimestamp(birthDate),
+                      birthDate: DateConverter.dateStringToDatetime(birthDate),
                       sex: sex,
                       location: location,
                       accountPrivacy: accountPrivacy));

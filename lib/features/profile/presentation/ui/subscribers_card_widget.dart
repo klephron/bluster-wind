@@ -35,7 +35,8 @@ class _SubscribersCardWidgetState extends State<SubscribersCardWidget> {
                 arguments: FollowersArgs(
                     followersType: FollowersTypeEnum.FOLLOWINGS,
                     userId: viewModel.profileModel.id ?? 0,
-                    followersAmount: viewModel.profileModel.followings ?? 0));
+                    support: widget.accountType == AccountType.mine ? ProfileStrings.youSupport : ProfileStrings.userSupports
+                ));
           },
           child: Row(
             children: [
@@ -73,7 +74,8 @@ class _SubscribersCardWidgetState extends State<SubscribersCardWidget> {
                 arguments: FollowersArgs(
                     followersType: FollowersTypeEnum.FOLLOWERS,
                     userId: viewModel.profileModel.id ?? 0,
-                    followersAmount: viewModel.profileModel.followers ?? 0));
+                    support: widget.accountType == AccountType.mine ? ProfileStrings.youSupported : ProfileStrings.userSupported
+                ));
           },
           child: Row(
             children: [

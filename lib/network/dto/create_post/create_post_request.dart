@@ -6,7 +6,7 @@ class CreatePostRequest {
   final List<PollOptionsRequest> pollOptions;
   final String discussionDesign;
   final List<PollTagsRequest> tags;
-  final String expirationPollDate;
+  final String? expirationPollDate;
 
   CreatePostRequest({
     required this.discussionTitle,
