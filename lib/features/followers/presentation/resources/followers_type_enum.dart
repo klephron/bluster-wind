@@ -1,0 +1,4 @@
+
+enum FollowersTypeEnum{
+  FOLLOWERS, FOLLOWINGS
+}

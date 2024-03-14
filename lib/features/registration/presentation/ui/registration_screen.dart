@@ -27,6 +27,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final viewModel = Provider.of<RegistrationViewModel>(context);
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Padding(
         padding: const EdgeInsets.only(top: Dimen.paddingVertical66),
         child: ListView(

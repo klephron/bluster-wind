@@ -1,6 +1,7 @@
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/discussion_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/edit_profile_args.dart';
+import 'package:bluster_mobile/core/navigation/arguments/followers_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/utils/sp_storage.dart';
 import 'package:bluster_mobile/core/utils/token_type.dart';
@@ -14,6 +15,8 @@ import 'package:bluster_mobile/features/discussion/presentation/ui/discusson_scr
 import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
+import 'package:bluster_mobile/features/followers/presentation/ui/followers_screen.dart';
+import 'package:bluster_mobile/features/followers/presentation/view_model/followers_view_model.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/edit_profile_screen.dart';
 import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
@@ -86,6 +89,12 @@ class MainApp extends StatelessWidget {
                   create: (_) => DiscussionViewModel(),
                   child: DiscussionScreen(
                       arguments: settings.arguments as DiscussionArgs)));
+        } else if (settings.name == NavRoute.followers.name) {
+          return MaterialPageRoute(
+              builder: (_) => ChangeNotifierProvider(
+                  create: (_) => FollowersViewModel(),
+                  child: FollowersScreen(
+                      arguments: settings.arguments as FollowersArgs)));
         }
         return null;
       },

@@ -1,4 +1,5 @@
 
+import 'package:bluster_mobile/utils/age_plural.dart';
 import 'package:logger/logger.dart';
 
 class DateConverter {
@@ -70,6 +71,26 @@ class DateConverter {
     }
     catch(e){
       Logger().e('Error while converting date',error: 'Error while converting date: $e');
+      return null;
+    }
+  }
+
+  ///get age from birthdate
+  static String? getAge(DateTime? birthDate) {
+    try{
+      DateTime today = DateTime.now();
+      if (birthDate == null) {
+        return null;
+      }
+      int age = today.year - birthDate.year;
+
+      if (today.month < birthDate.month ||
+          (today.month == birthDate.month && today.day < birthDate.day)) {
+        age--;
+      }
+      return age.pluralAge();
+    }
+    on Exception catch (_){
       return null;
     }
   }

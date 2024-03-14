@@ -27,6 +27,7 @@ class _CreatePostScreen extends StatelessWidget {
     final viewModel = Provider.of<CreatePostViewModel>(context);
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         title: Text(
           CreatePostStrings.createPoll,
