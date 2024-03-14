@@ -6,7 +6,8 @@ enum NavRoute {
   profile ("/profile"),
   comments ("/comments"),
   editProfile("/edit_profile"),
-  discussion("/discussion");
+  discussion("/discussion"),
+  followers("/followers"),;
 
   final String name;
   const NavRoute(this.name);

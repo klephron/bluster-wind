@@ -23,6 +23,7 @@ class _AuthorizationScreenState extends State<AuthorizationScreen> {
     final viewModel = Provider.of<AuthorizationViewModel>(context);
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(top: Dimen.paddingVertical90),
