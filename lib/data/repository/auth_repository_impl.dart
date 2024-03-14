@@ -1,6 +1,7 @@
 import 'package:bluster_mobile/core/utils/token_type.dart';
 import 'package:bluster_mobile/data/mappers/auth_mapper.dart';
 import 'package:bluster_mobile/network/dto/auth/grant_type.dart';
+import 'package:bluster_mobile/network/dto/auth/logout_request.dart';
 import 'package:bluster_mobile/network/dto/auth/refresh_token_request.dart';
 import 'package:bluster_mobile/network/dto/auth/token_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
@@ -64,14 +65,32 @@ class AuthRepositoryImpl extends RepositoryRequest implements AuthRepository {
   }
 
   @override
-  Future<Either<DataError, void>> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<Either<DataError, bool>> logout() async{
+    final refreshToken = spStorage.getToken(TokenType.REFRESH_TOKEN);
+    if (refreshToken == null) {
+      spStorage.clearStorage();
+      return Either.left(DataError.noData());
+    }
+    final response = await request(api.logout(LogoutRequest(
+      clientId: clientId,
+      refreshToken: refreshToken,
+    ).toJson()));
+
+    return response.when(
+      left: (left) {
+        spStorage.clearStorage();
+        return Either.left(left);
+      },
+      right: (right) {
+        if (right == null) {
+          spStorage.clearStorage();
+          return Either.left(DataError.noData());
+        }
+        spStorage.clearStorage();
+        return Either.right(true);
+      },
+    );
   }
-
-
-
-
 }
 
 final authRepositoryImpl = AuthRepositoryImpl();

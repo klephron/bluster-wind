@@ -1,24 +1,32 @@
 import 'dart:async';
 
+import 'package:bluster_mobile/app/main_app.dart';
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/data/repository/auth_repository_impl.dart';
 import 'package:chopper/chopper.dart';
 import 'package:logger/logger.dart';
 
-
 class TokenUpdateAuthenticator extends Authenticator {
-  int count = 0;
+  int countRefreshAttempts = 0;
+
   @override
   FutureOr<Request?> authenticate(Request request, Response<dynamic> response,
       [Request? originalRequest]) async {
     if (response.statusCode == 401) {
-      final response = await authRepositoryImpl.refreshToken();
-      Logger().d(count);
-      return response.when(left: (left) {
-        if (count < 10) {
-          count++;
+      final refreshResponse = await authRepositoryImpl.refreshToken();
+      return refreshResponse.when(left: (left) async {
+        if (countRefreshAttempts < 5) {
+          countRefreshAttempts++;
           return request;
         } else {
-          count = 0;
+          countRefreshAttempts = 0;
+          final logoutResponse = await authRepositoryImpl.logout();
+          logoutResponse.when(left: (left) {
+            Logger().d("Error while logout on server.");
+          }, right: (left) {
+            Logger().d("Successfully logged out on server.");
+          });
+          navigatorKey.currentState?.pushNamedAndRemoveUntil(NavRoute.auth.name, (route) => false);
           return null;
         }
       }, right: (right) {
