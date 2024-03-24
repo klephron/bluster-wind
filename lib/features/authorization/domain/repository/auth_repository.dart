@@ -4,8 +4,4 @@ import 'package:bluster_mobile/features/authorization/domain/entity/auth_entity.
 
 abstract class AuthRepository {
   Future<Either<DataError, bool>> login ( LoginEntity entity );
-
-  Future<Either<DataError, bool>> refreshToken ();
-
-  Future<Either<DataError, bool>> logout ();
 }
