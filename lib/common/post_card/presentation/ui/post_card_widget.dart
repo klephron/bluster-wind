@@ -6,7 +6,7 @@ import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/navigation/arguments/discussion_args.dart';
 import 'package:bluster_mobile/core/navigation/arguments/profile_args.dart';
 import 'package:bluster_mobile/core/ui/bottom_post_settings.dart';
-import 'package:bluster_mobile/common/post_card/presentation/ui/poll_design_color_enum.dart';
+import 'package:bluster_mobile/core/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/common/post_card/domain/entity/report_discussion_entity.dart';
 import 'package:bluster_mobile/core/ui/snackbar_message.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';

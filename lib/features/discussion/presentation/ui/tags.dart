@@ -43,7 +43,7 @@ class _PostTagsState extends State<PostTags> {
 
                 left: 15),
             child: Text(
-              viewModel.discussionEntity.tags?.map((tag) => tag.title).join(' #') ?? "Нет тегов", // TODO не красиво
+              viewModel.discussionEntity.tags?.map((tag) => tag.title).join(' #') ?? "Нет тегов", // TODO не красиво + не надо передавать сюда viewModel, лучше как аргумент теги
               style: getTheme().textTheme.bodyMedium,
             ),
           ),

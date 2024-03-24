@@ -129,10 +129,10 @@ class PollOptions {
 }
 
 class VoteInfo {
-  List<PollOptions>? voteOption;
+  List<PollOptions>? voteOptions;
   bool? pollExpired;
 
-  VoteInfo({this.voteOption, this.pollExpired});
+  VoteInfo({this.voteOptions, this.pollExpired});
 }
 
 class Summary {

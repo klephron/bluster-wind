@@ -71,7 +71,7 @@ extension PollOptionsResponseToEntity on PollOptionsResponse {
 extension VoteInfoResponseToEntity on VoteInfoResponse {
   VoteInfo toEntity() {
     return VoteInfo(
-        voteOption: voteOptions?.map((option) => option.toEntity()).toList(),
+        voteOptions: voteOptions?.map((option) => option.toEntity()).toList(),
         pollExpired: pollExpired);
   }
 }

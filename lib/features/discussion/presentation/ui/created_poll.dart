@@ -1,4 +1,5 @@
 import 'package:bluster_mobile/core/ui/default_button.dart';
+import 'package:bluster_mobile/core/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/features/discussion/presentation/resources/strings.dart';
 import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -17,7 +18,6 @@ class PollWidget extends StatefulWidget {
 }
 
 class _PollWidgetState extends State<PollWidget> {
-  String? voteResult;
   int? selectedOption;
   bool voted = false;
   bool showInfo = false;
@@ -26,16 +26,33 @@ class _PollWidgetState extends State<PollWidget> {
   @override
   Widget build(BuildContext context) {
     DiscussionViewModel viewModel = Provider.of<DiscussionViewModel>(context);
+    Color color = getEnumColorFromString(
+            viewModel.discussionEntity.discussionDesign ?? "BLACK").color;
+    if (color == AppColors.moodGreen){
+      color = AppColors.green;
+    }
     if (viewModel.isPollEnded) {
       showInfo = true;
       voted = true;
       buttonText = DiscussionStrings.showResults;
     }
-
+    if (!(viewModel.discussionEntity.poll?.voteInfo?.voteOptions?.isEmpty ??
+        true)) {
+      showInfo = true;
+      voted = true;
+      buttonText = DiscussionStrings.showResults;
+      int option =
+          viewModel.discussionEntity.poll?.voteInfo?.voteOptions?.first.id ??
+              -1;
+      selectedOption = option;
+      viewModel.selectedPollOption = option;
+    }
     return Container(
       alignment: Alignment.bottomCenter,
       decoration: BoxDecoration(
-        border: Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
+        border: Border.all(
+            width: Dimen.borderWidth,
+            color: color),
         borderRadius: BorderRadius.circular(Dimen.radius5),
       ),
       padding: const EdgeInsets.all(18.0),
@@ -48,7 +65,7 @@ class _PollWidgetState extends State<PollWidget> {
                   onTap: () {
                     if (!voted) {
                       setState(() {
-                        selectedOption = i;
+                        selectedOption = widget.options[i].optionId;
                         viewModel.selectedPollOption =
                             widget.options[i].optionId;
                       });
@@ -59,7 +76,7 @@ class _PollWidgetState extends State<PollWidget> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(Dimen.radius10),
                       border: Border.all(
-                        color: selectedOption == i
+                        color: selectedOption == widget.options[i].optionId
                             ? AppColors.red
                             : AppColors.stroke,
                         width: Dimen.borderWidth,
@@ -76,9 +93,10 @@ class _PollWidgetState extends State<PollWidget> {
                               height: 16,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(20),
-                                color: selectedOption == i
-                                    ? AppColors.red
-                                    : AppColors.grey,
+                                color:
+                                    selectedOption == widget.options[i].optionId
+                                        ? AppColors.red
+                                        : AppColors.grey,
                               )),
                         ),
                         Expanded(
