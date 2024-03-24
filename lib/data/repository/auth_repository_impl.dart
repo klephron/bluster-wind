@@ -11,6 +11,7 @@ import 'package:bluster_mobile/features/authorization/domain/repository/auth_rep
 
 class AuthRepositoryImpl extends RepositoryRequest implements AuthRepository {
   final AuthApiService api = AuthApiService.create();
+
   @override
   Future<Either<DataError, bool>> login(LoginEntity entity) async {
     final response = await request(api.login(entity.toRequest().toJson()));

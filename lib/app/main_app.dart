@@ -25,6 +25,8 @@ import 'package:bluster_mobile/features/registration/presentation/ui/registratio
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
@@ -35,6 +37,7 @@ class MainApp extends StatelessWidget {
     String initialRoute =
         (token == "") ? NavRoute.auth.name : NavRoute.feed.name;
     return MaterialApp(
+      navigatorKey: navigatorKey,
       title: 'Flutter Demo',
       theme: ThemeData(
         primarySwatch: Colors.red,

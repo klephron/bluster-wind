@@ -1,4 +1,5 @@
 
+import 'package:bluster_mobile/network/authenticator/token_update_authenticator.dart';
 import 'package:bluster_mobile/network/converters/encoded_converter.dart';
 import 'package:bluster_mobile/network/converters/json_data_converter.dart';
 import 'package:bluster_mobile/network/converters/network_error_converter.dart';
@@ -21,6 +22,7 @@ final chopperClient = ChopperClient(
     HttpLoggingInterceptor()
   ],
   errorConverter: NetworkErrorConverter(),
+  authenticator: TokenUpdateAuthenticator()
 );
 
 final tokenClient = ChopperClient(
