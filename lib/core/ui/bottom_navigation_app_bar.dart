@@ -1,11 +1,12 @@
-import 'dart:developer';
 
+import 'package:bluster_mobile/core/navigation/NavRoute.dart';
+import 'package:bluster_mobile/features/feed/presentation/resources/feed_type_enum.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BottomNavigationAppBar extends StatefulWidget {
-  String feedType;
+  FeedTypeEnum feedType;
 
   BottomNavigationAppBar({Key? key, required this.feedType}) : super(key: key);
 
@@ -24,18 +25,18 @@ class _BottomNavigationAppBarState extends State<BottomNavigationAppBar> {
               padding: EdgeInsets.only(left: Dimen.paddingHorizontal97)),
           IconButton(
             onPressed: () {
-              if (widget.feedType != "home") {
-                widget.feedType = "home";
-                Navigator.pushReplacementNamed(context, '/feed', arguments: {'feedType': "home"});
+              if (widget.feedType != FeedTypeEnum.HOME) {
+                widget.feedType = FeedTypeEnum.HOME;
+                Navigator.pushReplacementNamed(context, NavRoute.feed.name, arguments: {'feedType': FeedTypeEnum.HOME});
               }
             },
             icon: SvgPicture.asset(
-              widget.feedType == "home" ? "assets/home_filled.svg" : "assets/home.svg",
+              widget.feedType == FeedTypeEnum.HOME ? "assets/home_filled.svg" : "assets/home.svg",
             ),
           ),
           InkWell(
             onTap: () {
-              Navigator.pushNamed(context, "/create_post");
+              Navigator.pushNamed(context, NavRoute.createPost.name);
             },
             child: SizedBox(
               width: Dimen.width42,
@@ -51,13 +52,13 @@ class _BottomNavigationAppBarState extends State<BottomNavigationAppBar> {
           ),
           IconButton(
             onPressed: () {
-              if (widget.feedType != "subs_feed") {
-                widget.feedType = "subs_feed";
-                Navigator.pushReplacementNamed(context, '/feed', arguments: {'feedType': "subs_feed"});
+              if (widget.feedType != FeedTypeEnum.SUBS_FEED) {
+                widget.feedType = FeedTypeEnum.SUBS_FEED;
+                Navigator.pushReplacementNamed(context, NavRoute.feed.name, arguments: {'feedType': FeedTypeEnum.SUBS_FEED});
               }
             },
             icon: SvgPicture.asset(
-              widget.feedType == "subs_feed"
+              widget.feedType == FeedTypeEnum.SUBS_FEED
                   ? "assets/subs_feed_filled.svg"
                   : "assets/subs_feed.svg",
             ),

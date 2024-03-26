@@ -13,6 +13,7 @@ import 'package:bluster_mobile/features/create_post/presentation/view_model/crea
 import 'package:bluster_mobile/features/create_post/presentation/ui/create_post_screen.dart';
 import 'package:bluster_mobile/features/discussion/presentation/ui/discusson_screen.dart';
 import 'package:bluster_mobile/features/discussion/presentation/view_model/discussion_view_model.dart';
+import 'package:bluster_mobile/features/feed/presentation/resources/feed_type_enum.dart';
 import 'package:bluster_mobile/features/feed/presentation/ui/feed_screen.dart';
 import 'package:bluster_mobile/features/feed/presentation/view_model/feed_view_model.dart';
 import 'package:bluster_mobile/features/followers/presentation/ui/followers_screen.dart';
@@ -22,6 +23,8 @@ import 'package:bluster_mobile/features/profile/presentation/ui/profile_screen.d
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_screen.dart';
 import 'package:bluster_mobile/features/registration/presentation/ui/registration_view_model.dart';
+import 'package:bluster_mobile/features/settings/presentation/ui/settings_screen.dart';
+import 'package:bluster_mobile/features/settings/presentation/view_model/settings_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -46,7 +49,7 @@ class MainApp extends StatelessWidget {
       ),
       initialRoute: initialRoute,
       onGenerateInitialRoutes: (_) {
-        if (initialRoute == '/auth') {
+        if (initialRoute == NavRoute.auth.name) {
           return [
             MaterialPageRoute(
               builder: (context) => ChangeNotifierProvider(
@@ -59,7 +62,7 @@ class MainApp extends StatelessWidget {
         return [
           MaterialPageRoute(
             builder: (context) => ChangeNotifierProvider(
-              create: (_) => FeedViewModel(feedType: "home"),
+              create: (_) => FeedViewModel(feedType: FeedTypeEnum.HOME),
               child: const FeedScreen(),
             ),
           )
@@ -68,7 +71,7 @@ class MainApp extends StatelessWidget {
       onUnknownRoute: (RouteSettings settings) {
         return MaterialPageRoute(
           builder: (_) => ChangeNotifierProvider(
-            create: (_) => FeedViewModel(feedType: "home"),
+            create: (_) => FeedViewModel(feedType: FeedTypeEnum.HOME),
             child: const FeedScreen(),
           ),
         );
@@ -125,7 +128,11 @@ class MainApp extends StatelessWidget {
         NavRoute.comments.name: (context) => ChangeNotifierProvider(
               create: (context) => CommentsListViewModel(),
               child: const CommentsListScreen(),
-            )
+            ),
+        NavRoute.settings.name: (context) => ChangeNotifierProvider(
+          create: (_) => SettingsViewModel(),
+          child: const SettingsScreen(),
+        ),
       },
     );
   }
