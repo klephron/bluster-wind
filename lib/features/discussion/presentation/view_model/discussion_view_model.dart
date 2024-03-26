@@ -23,7 +23,7 @@ class DiscussionViewModel extends ChangeNotifier {
     }, right: (right) {
       final result = right as DiscussionEntity;
       discussionEntity.updateDiscussionEntity(result);
-      if(discussionEntity.poll?.voteInfo == null || discussionEntity.poll?.voteInfo?.pollExpired == true){
+      if(discussionEntity.poll?.voteInfo?.pollExpired == true){
         isPollEnded = true;
       }
       notifyListeners();
