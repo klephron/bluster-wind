@@ -5,6 +5,7 @@ import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.
 import 'package:bluster_mobile/domain/interactors/search_interactor_impl.dart';
 import 'package:bluster_mobile/features/feed/domain/entity/feed_entity.dart';
 import 'package:bluster_mobile/domain/interactors/feed_interactor_impl.dart';
+import 'package:bluster_mobile/features/feed/presentation/resources/feed_type_enum.dart';
 import 'package:bluster_mobile/features/feed/presentation/resources/search_modes_enum.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/utils/either.dart';
@@ -18,7 +19,7 @@ class FeedViewModel extends ChangeNotifier {
   List<PostCardModel> postsCardModel = [];
 
   //feed
-  String feedType;
+  FeedTypeEnum feedType;
   int page = 0;
   int countOnPage = 8;
 
@@ -60,10 +61,10 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   Future<void> getFeed() async {
-    if (feedType != "home" && feedType != "subs_feed") {
+    if (feedType != FeedTypeEnum.HOME && feedType != FeedTypeEnum.SUBS_FEED) {
       return;
     }
-    final fun = feedType == "home"
+    final fun = feedType == FeedTypeEnum.HOME
         ? feedInteractorImpl.getHomeFeed(page, countOnPage)
         : feedInteractorImpl.getSubsFeed(page, countOnPage);
     final response = await fun;

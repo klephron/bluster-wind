@@ -58,30 +58,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             actions: <Widget>[
               if (widget.arguments.accountType == AccountType.mine)
-                IconButton(
-                  icon: SvgPicture.asset("assets/edit_icon.svg"),
-                  splashRadius: Dimen.splashRadius15,
-                  onPressed: () {
-                    Navigator.pushReplacementNamed(
-                        context, NavRoute.editProfile.name,
-                        arguments: EditProfileArgs(
-                            firstname: viewModel.profileModel.firstname,
-                            lastname: viewModel.profileModel.lastname,
-                            aboutMe: viewModel.profileModel.aboutMe,
-                            email: viewModel.profileModel.email,
-                            birthDate: viewModel.profileModel.birthDate,
-                            sex: viewModel.profileModel.sex,
-                            location: viewModel.profileModel.location,
-                            accountPrivacy:
-                                viewModel.profileModel.accountType));
-                  },
-                ),
+                Row(children: [
+                  IconButton(
+                    icon: SvgPicture.asset("assets/settings_icon.svg"),
+                    splashRadius: Dimen.splashRadius15,
+                    iconSize: Dimen.iconSize20,
+                    onPressed: () {
+                      Navigator.pushNamed(context, NavRoute.settings.name);
+                    },
+                  ),
+                  IconButton(
+                    icon: SvgPicture.asset("assets/edit_icon.svg"),
+                    splashRadius: Dimen.splashRadius15,
+                    onPressed: () {
+                      Navigator.pushReplacementNamed(
+                          context, NavRoute.editProfile.name,
+                          arguments: EditProfileArgs(
+                              firstname: viewModel.profileModel.firstname,
+                              lastname: viewModel.profileModel.lastname,
+                              aboutMe: viewModel.profileModel.aboutMe,
+                              email: viewModel.profileModel.email,
+                              birthDate: viewModel.profileModel.birthDate,
+                              sex: viewModel.profileModel.sex,
+                              location: viewModel.profileModel.location,
+                              accountPrivacy:
+                              viewModel.profileModel.accountType));
+                    },
+                  ),
+                ],)
             ]),
         body: Stack(
           children: [
             RefreshIndicator(
-              onRefresh: () => viewModel.refresh(widget.arguments.accountType,
-                  widget.arguments.userId ?? 0, true),
+              onRefresh: () =>
+                  viewModel.refresh(widget.arguments.accountType,
+                      widget.arguments.userId ?? 0, true),
               child: SingleChildScrollView(
                 controller: scrollController,
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -113,7 +124,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                                 const SizedBox(height: 5.0),
                                 Text(
-                                  viewModel.profileModel.aboutMe ?? "Поле не заполнено",
+                                  viewModel.profileModel.aboutMe ??
+                                      "Поле не заполнено",
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: AppColors.blackMainText,
                                   ),
@@ -155,7 +167,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   width: Dimen.borderWidth,
                                   color: AppColors.grey),
                               borderRadius:
-                                  BorderRadius.circular(Dimen.radius5),
+                              BorderRadius.circular(Dimen.radius5),
                             ),
                             child: const TextField(
                               decoration: InputDecoration(
@@ -213,15 +225,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ScrollPaginationWidget<PostCardModel>(
                         scrollController: scrollController,
                         onLastPage: () {},
-                        fetchData: () => viewModel.refresh(
-                            widget.arguments.accountType,
-                            widget.arguments.userId ?? 0,
-                            false),
+                        fetchData: () =>
+                            viewModel.refresh(
+                                widget.arguments.accountType,
+                                widget.arguments.userId ?? 0,
+                                false),
                         increasePage: () {
                           viewModel.page++;
                         },
                         totalElements:
-                            viewModel.discussionsListEntity.totalElements ?? 0,
+                        viewModel.discussionsListEntity.totalElements ?? 0,
                         content: viewModel.postsCardModel,
                         isMainScroll: false,
                         itemBuilder: (data, index) {
@@ -249,7 +262,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             SlidingUpPanel(
               minHeight: 0,
-              maxHeight: MediaQuery.of(context).size.height * 0.7,
+              maxHeight: MediaQuery
+                  .of(context)
+                  .size
+                  .height * 0.7,
               panel: const BottomPostSettings(),
               collapsed: Container(),
             ),
