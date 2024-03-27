@@ -1,6 +1,7 @@
 import 'package:bluster_mobile/core/ui/poll_design_color_enum.dart';
 import 'package:bluster_mobile/common/post_card/presentation/ui/post_card_model.dart';
 import 'package:bluster_mobile/core/utils/date_converter.dart';
+import 'package:bluster_mobile/core/utils/time_ago_converter.dart';
 
 class FeedEntity {
   int? totalElements;
@@ -27,7 +28,7 @@ class FeedEntity {
         userId: contentItem.userId ?? 0,
         title: contentItem.title ?? 'Unknown',
         text: contentItem.text ?? 'Unknown',
-        createdDate: DateConverter.timestampToDatetime(contentItem.createdDate),
+        createdDate: formatDateTimeAgo(DateConverter.timestampToDatetime(contentItem.createdDate)),
         commentsAmount: contentItem.countOfComments ?? 0,
         viewsAmount: contentItem.watchCount ?? 0,
         likesAmount: contentItem.countLikes ?? 0,

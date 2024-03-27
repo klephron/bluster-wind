@@ -1,5 +1,5 @@
 
-import 'package:bluster_mobile/utils/age_plural.dart';
+import 'package:bluster_mobile/core/utils/age_plural.dart';
 import 'package:logger/logger.dart';
 
 class DateConverter {
