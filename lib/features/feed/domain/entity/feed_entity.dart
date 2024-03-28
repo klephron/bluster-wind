@@ -33,7 +33,7 @@ class FeedEntity {
         viewsAmount: contentItem.watchCount ?? 0,
         likesAmount: contentItem.countLikes ?? 0,
         image: 'Image',
-        color: getEnumColorFromString(contentItem.discussionDesign ?? "BLACK"),
+        color: getEnumColorFromString(contentItem.discussionDesign ?? DiscussionDesignColorEnum.BLACK.name),
       );
     }).toList();
   }

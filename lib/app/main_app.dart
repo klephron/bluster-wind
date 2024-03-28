@@ -41,7 +41,7 @@ class MainApp extends StatelessWidget {
         (token == "") ? NavRoute.auth.name : NavRoute.feed.name;
     return MaterialApp(
       navigatorKey: navigatorKey,
-      title: 'Flutter Demo',
+      title: 'Bluster',
       theme: ThemeData(
         primarySwatch: Colors.red,
         fontFamily: 'Evolventa',
