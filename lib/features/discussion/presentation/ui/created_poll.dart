@@ -27,7 +27,7 @@ class _PollWidgetState extends State<PollWidget> {
   Widget build(BuildContext context) {
     DiscussionViewModel viewModel = Provider.of<DiscussionViewModel>(context);
     Color color = getEnumColorFromString(
-            viewModel.discussionEntity.discussionDesign ?? "BLACK").color;
+            viewModel.discussionEntity.discussionDesign ?? DiscussionDesignColorEnum.BLACK.name).color;
     if (color == AppColors.moodGreen){
       color = AppColors.green;
     }
