@@ -1,6 +1,7 @@
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/core/ui/default_button.dart';
 import 'package:bluster_mobile/features/authorization/presentation/view_model/auth_view_model.dart';
+import 'package:bluster_mobile/features/feed/presentation/resources/feed_type_enum.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/core/ui/form_field.dart';
@@ -94,7 +95,7 @@ class _AuthorizationScreenState extends State<AuthorizationScreen> {
                               if (context.mounted && viewModel.isAuth) {
                                 Navigator.pushReplacementNamed(
                                     context, NavRoute.feed.name,
-                                    arguments: {"feedType": "home"});
+                                    arguments: {"feedType": FeedTypeEnum.HOME});
                               }
                             }
                           }

@@ -119,7 +119,7 @@ class MainApp extends StatelessWidget {
             ),
         NavRoute.feed.name: (context, {feedType}) {
           final arguments = (ModalRoute.of(context)?.settings.arguments ??
-              <String, String>{}) as Map;
+              <String, FeedTypeEnum>{}) as Map;
           return ChangeNotifierProvider(
             create: (_) => FeedViewModel(feedType: arguments['feedType']),
             child: const FeedScreen(),
