@@ -84,7 +84,7 @@ class _FeedScreenState extends State<FeedScreen> {
         ),
         )
       ),
-      bottomNavigationBar: BottomNavigationAppBar(feedType: viewModel.feedType),
+      bottomNavigationBar: BottomNavigationAppBar(feedType: viewModel.feedType, onChangeType: viewModel.changeScreen,),
     );
   }
 }
