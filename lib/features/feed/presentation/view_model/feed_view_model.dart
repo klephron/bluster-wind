@@ -128,7 +128,10 @@ class FeedViewModel extends ChangeNotifier {
   }
 
   Future<void> getSearchResult() async {
-    if (currentSearch.isEmpty) return;
+    if (currentSearch.isEmpty) {
+      await refresh();
+      return;
+    }
     final fun = getSearchFun();
     final response = await fun;
     response.when(left: (left) {
