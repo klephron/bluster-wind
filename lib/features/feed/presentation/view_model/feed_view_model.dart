@@ -144,4 +144,13 @@ class FeedViewModel extends ChangeNotifier {
       notifyListeners();
     });
   }
+
+  void changeScreen(FeedTypeEnum newFeedType) {
+    feedType = newFeedType;
+    feedEntity.content.clear();
+    page = 0;
+    getFeed();
+    page++;
+    notifyListeners();
+  }
 }

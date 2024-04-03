@@ -43,6 +43,7 @@ class MainApp extends StatelessWidget {
       navigatorKey: navigatorKey,
       title: 'Bluster',
       theme: ThemeData(
+        useMaterial3: false,
         primarySwatch: Colors.red,
         fontFamily: 'Evolventa',
         highlightColor: Colors.transparent,
