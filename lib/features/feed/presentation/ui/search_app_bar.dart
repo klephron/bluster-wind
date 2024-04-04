@@ -105,6 +105,11 @@ Widget searchAppBar(FeedViewModel viewModel, BuildContext context, VoidCallback 
             searchModeWidget(viewModel, SearchModeEnum.tags),
           ],
         ),
+        Container(
+          height: Dimen.borderWidth,
+          width: double.infinity,
+          color: AppColors.stroke,
+        ),
       ],
     ),
   );

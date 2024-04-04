@@ -10,4 +10,7 @@ class FeedStrings{
     SearchModeEnum.post: "Пост",
     SearchModeEnum.tags: "Тэги",
   };
+
+  static const noPosts = "Лента дискуссий пуста";
+  static const noSubPosts = "Лента дискуссий подписок пуста";
 }
