@@ -5,7 +5,9 @@ import 'package:bluster_mobile/features/profile/presentation/view_model/profile_
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class AvatarCardWidget extends StatefulWidget {
@@ -70,7 +72,10 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
                         Text(viewModel.profileModel.location ?? "",
                             style: getTheme().textTheme.bodyMedium),
                         const SizedBox(width: 5.0),
-                        Text(DateConverter.getAge(viewModel.profileModel.birthDate) ?? "",
+                        Text(
+                            DateConverter.getAge(
+                                    viewModel.profileModel.birthDate) ??
+                                "",
                             style: getTheme().textTheme.bodyMedium),
                       ],
                     ),
@@ -117,10 +122,22 @@ class _AvatarCardWidgetState extends State<AvatarCardWidget> {
             ],
           ),
         ),
-        const CircleAvatar(
-          radius: 60.0,
-          backgroundImage: AssetImage('assets/poll_style_icon_1.png'),
-        ),
+        Container(
+          width: 120,
+          height: 120,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(60),
+          ),
+          alignment: Alignment.center,
+          child: SvgPicture.asset(
+            "assets/avatar_placeholder.svg",
+            width: 120,
+            height: 120,
+            colorFilter:
+                const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+          ),
+        )
       ],
     );
   }

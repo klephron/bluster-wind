@@ -3,6 +3,7 @@ class Dimen {
   static const radius5 = 5.0;
 
   static const iconSize20 = 20.0;
+  static const profileIconSize29 = 29.0;
 
   static const borderWidth = 0.5;
 
