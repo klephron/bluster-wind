@@ -15,6 +15,7 @@ import lombok.ToString;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
 import java.util.Set;
 
 import static com.bluster.discussion.controller.model.DiscussionCreateDTO.*;
@@ -47,7 +48,7 @@ public class DiscussionCreateDTO {
 
 
     public static final String TAGS_PROPERTY = "tags";
-    private Set<TagDTO> tags;
+    private Set<TagDTO> tags = new HashSet<>();
 
     @JsonProperty(EXPIRATION_POLL_DATE_PROPERTY)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)

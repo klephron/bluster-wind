@@ -72,9 +72,13 @@ public class DiscussionController implements DiscussionApi {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
-        discussion.getTags().addAll(request.getTags().stream()
-            .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
-            .toList());
+        if (!request.getTags().isEmpty()) {
+            discussion.getTags().addAll(
+                request.getTags().stream()
+                .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
+                .toList()
+            );
+        }
 
         DiscussionCreationInfo discussionCreationInfo = DiscussionCreationInfo.builder()
             .discussion(discussion)
@@ -99,9 +103,13 @@ public class DiscussionController implements DiscussionApi {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
-        discussion.getTags().addAll(request.getTags().stream()
-            .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
-            .toList());
+        if (!request.getTags().isEmpty()) {
+            discussion.getTags().addAll(
+                request.getTags().stream()
+                    .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
+                    .toList()
+            );
+        }
 
         PollData poll = PollData.builder()
             .title(discussion.getTitle())
@@ -140,9 +148,13 @@ public class DiscussionController implements DiscussionApi {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
-        discussion.getTags().addAll(request.getTags().stream()
-            .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
-            .toList());
+        if (!request.getTags().isEmpty()) {
+            discussion.getTags().addAll(
+                request.getTags().stream()
+                .map(tagDTO -> tagService.findByTitle(tagDTO.getTitle()))
+                .toList()
+            );
+        }
 
         PollData pollData = PollData.builder()
             .title(discussion.getTitle())
