@@ -30,31 +30,22 @@ Widget feedAppBar(FeedViewModel viewModel, BuildContext context,
       ),
     ],
     leading: InkWell(
-      onTap: () {
-        Navigator.pushNamed(context, NavRoute.profile.name,
-            arguments:
-                ProfileArgs(accountType: AccountType.mine, userId: null));
-      },
-      child: CircleAvatar(
-        radius: Dimen.splashRadius15,
-        backgroundColor: Colors.transparent,
-        child: ClipOval(
-          child: Image.asset(
-            "assets/avatar_placeholder.jpg",
-            width: Dimen.width29,
-            height: Dimen.height29,
-            fit: BoxFit.cover,
-          ),
-        ),
-      ),
-    ),
+        onTap: () {
+          Navigator.pushNamed(context, NavRoute.profile.name,
+              arguments:
+                  ProfileArgs(accountType: AccountType.mine, userId: null));
+        },
+        child: const Icon(
+          Icons.account_circle,
+          size: Dimen.profileIconSize29,
+          color: AppColors.black,
+        )),
     flexibleSpace: Align(
-          alignment: Alignment.bottomCenter,
-          child: Container(
-            height: Dimen.borderWidth,
-            width: double.infinity,
-            color: AppColors.stroke,
-          )),
-
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          height: Dimen.borderWidth,
+          width: double.infinity,
+          color: AppColors.stroke,
+        )),
   );
 }
