@@ -61,10 +61,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     onChanged: (value) {
                       setState(() {
                         viewModel.phone = value;
+                        viewModel.isPhoneValid =
+                            ValidFieldsChecker.isValidPhone(value);
                         viewModel.checkFields();
                       });
                     },
                   ),
+                  if (!viewModel.isPhoneValid && viewModel.phone.isNotEmpty)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: const EdgeInsets.only(
+                            top: Dimen.paddingVertical5,
+                            left: Dimen.paddingHorizontal28),
+                        child: Text(
+                          RegistrationStrings.invalidPhone,
+                          style: getTheme()
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(color: AppColors.red),
+                        ),
+                      ),
+                    ),
                   DataFormField(
                     hint: RegistrationStrings.nickname,
                     onChanged: (value) {

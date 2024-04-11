@@ -24,6 +24,7 @@ class RegistrationViewModel extends ChangeNotifier {
   bool isPasswordValid = false;
   bool isUserRegister = false;
   bool isBirthdayValid = false;
+  bool isPhoneValid = false;
 
   void checkFields() {
     isButtonEnabled = phone.isNotEmpty &&
@@ -37,7 +38,8 @@ class RegistrationViewModel extends ChangeNotifier {
         confirmPassword.isNotEmpty &&
         isUsernameValid &&
         isBirthdayValid &&
-        isPasswordValid;
+        isPasswordValid &&
+        isPhoneValid;
     notifyListeners();
   }
 
