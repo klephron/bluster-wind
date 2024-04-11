@@ -36,4 +36,13 @@ class ValidFieldsChecker{
       return false;
     }
   }
+
+  static bool isValidPhone(String phone){
+    try{
+      RegExp regex = RegExp(r'^\+7\d{10}$');
+      return regex.hasMatch(phone);
+    }catch(e){
+      return false;
+    }
+  }
 }
