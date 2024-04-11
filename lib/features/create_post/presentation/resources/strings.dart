@@ -6,7 +6,7 @@ class CreatePostStrings {
   static String answerChoice = "Вариант ответа";
   static String discussionDesign = "Дизайн опроса";
   static String enterTags = "Введите тэги";
-  static String yourTags = "#ВашТэг (минимум 3 тэга)";
+  static String yourTags = "#ВашТэг (максимум 3 тэга)";
   static String standart = "Стандарт";
   static String closerToNature = "Ближе к природе";
   static String sunnyMorning = "Солнечное утро";

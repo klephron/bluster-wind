@@ -4,6 +4,6 @@ import 'package:bluster_mobile/network/utils/either.dart';
 import '../entity/tag_entity.dart';
 
 abstract class TagRepository {
-  Future<Either<DataError, List<TagEntity> >> getAll ();
+  Future<Either<DataError, List<TagEntity> >> getAll();
 }
 

@@ -180,15 +180,7 @@ class _CreatePostScreen extends StatelessWidget {
                     border: InputBorder.none,
                   ),
                   onChanged: (value) {
-                    if ((viewModel.createPostModel.hashtags.isEmpty &&
-                            value.isNotEmpty) ||
-                        (viewModel.createPostModel.hashtags.isNotEmpty &&
-                            value.isEmpty)) {
-                      viewModel.createPostModel.hashtags = value;
-                      viewModel.checkFields();
-                    } else {
-                      viewModel.createPostModel.hashtags = value;
-                    }
+                    viewModel.createPostModel.hashtags = value;
                   },
                 ),
               ),

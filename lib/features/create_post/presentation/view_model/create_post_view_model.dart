@@ -46,7 +46,7 @@ class CreatePostViewModel extends ChangeNotifier {
     createPostModel.allPollOptionsFilled =
         createPostModel.pollOptions.every((field) => field.title.isNotEmpty);
     createPostModel.styleSelected = createPostModel.selectedPollStyle != -1;
-    createPostModel.hashtagsFilled = createPostModel.hashtags.isNotEmpty;
+    //createPostModel.hashtagsFilled = createPostModel.hashtags.isNotEmpty;
     createPostModel.headerFilled = createPostModel.discussionTitle.isNotEmpty;
     createPostModel.descriptionFilled =
         createPostModel.discussionText.isNotEmpty;
@@ -60,7 +60,7 @@ class CreatePostViewModel extends ChangeNotifier {
             .now()); //проверка: выбранное время позже текущего времени*/
     createPostModel.isButtonEnabled = createPostModel.allPollOptionsFilled &&
         createPostModel.styleSelected &&
-        createPostModel.hashtagsFilled &&
+        //createPostModel.hashtagsFilled && // хештеги не обязательно
         createPostModel.headerFilled &&
         createPostModel.descriptionFilled &&
         createPostModel.dateFilled;
@@ -87,7 +87,8 @@ class CreatePostViewModel extends ChangeNotifier {
     }
   }
 
-  List<PollTags> _convertStringToPollTags(String tags) {
+  List<PollTags>? _convertStringToPollTags(String tags) {
+    if(tags.isEmpty) return null;
     final List<String> words = tags.split(' ');
     final List<PollTags> pollTagsList = [];
 
