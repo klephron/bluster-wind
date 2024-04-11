@@ -10,12 +10,12 @@ public class ValidationUtils {
         return username.matches(usernamePattern);
     }
 
-    private static final String firstnamePattern = "^[a-zA-z]*$";
+    private static final String firstnamePattern = "^[a-zA-zа-яА-Я]*$";
     public static boolean validateFirstname(String firstname) {
         return firstname.matches(firstnamePattern);
     }
 
-    private static final String lastnamePattern = "^[a-zA-z]*$";
+    private static final String lastnamePattern = "^[a-zA-zа-яА-Я]*$";
     public static boolean validateLastname(String lastname) {
         return lastname.matches(lastnamePattern);
     }
