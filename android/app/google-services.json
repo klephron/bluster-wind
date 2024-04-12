@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "728996257673",
+    "project_id": "bluster-e3ef3",
+    "storage_bucket": "bluster-e3ef3.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:728996257673:android:7b1ac0eec7011c65250b58",
+        "android_client_info": {
+          "package_name": "com.example.bluster_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSc6UBfd__4xqJoOTnH_0JEmAlHMEnKoo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
