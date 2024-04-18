@@ -1,6 +1,5 @@
 FROM 'ubuntu:latest'
 
-ARG RUNNER_VERSION="2.311.0"
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt update -y && apt upgrade -y
@@ -31,6 +30,8 @@ RUN \
 RUN useradd -m runner -g docker
 
 WORKDIR /home/runner
+
+ARG RUNNER_VERSION="2.311.0"
 
 RUN curl -O -L https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz \
     && tar xzf ./actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz
