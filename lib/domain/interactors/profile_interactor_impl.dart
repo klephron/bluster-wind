@@ -1,5 +1,7 @@
 
+import 'package:bluster_mobile/data/repository/tag_repository_impl.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
+import 'package:bluster_mobile/features/tags/domain/entity/tag_entity.dart';
 import 'package:bluster_mobile/network/dto/profile/profile_response.dart';
 import 'package:bluster_mobile/network/errors/data_error.dart';
 import 'package:bluster_mobile/network/utils/either.dart';
@@ -38,7 +40,25 @@ class ProfileInteractorImpl implements ProfileInteractor{
     return await profileRepositoryImpl.editProfile(entity);
   }
 
+  @override
+  Future<Either<DataError, List<TagEntity>>> getAllTags() async{
+    return await tagRepositoryImpl.getAllTags();
+  }
 
+  @override
+  Future<Either<DataError, List<TagEntity>>> getFavoriteTags(int userId) async{
+    return await tagRepositoryImpl.getFavoriteTags(userId);
+  }
+
+  @override
+  Future<Either<DataError, bool>> addFavoriteTags(List<TagEntity> tags) async{
+    return await tagRepositoryImpl.addFavoriteTags(tags);
+  }
+
+  @override
+  Future<Either<DataError, bool>> deleteFavoriteTag(String title) async{
+    return await tagRepositoryImpl.deleteFavoriteTag(title);
+  }
 }
 
 final profileInteractorImpl = ProfileInteractorImpl();
