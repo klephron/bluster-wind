@@ -9,7 +9,7 @@ import 'package:bluster_mobile/core/utils/valid_fields_checker.dart';
 import 'package:bluster_mobile/features/profile/domain/entity/edit_profile_entity.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/account_type.dart';
 import 'package:bluster_mobile/features/profile/presentation/resources/strings.dart';
-import 'package:bluster_mobile/features/profile/presentation/ui/privacy_choice.dart';
+import 'package:bluster_mobile/features/profile/presentation/ui/privacy_choice_widget.dart';
 import 'package:bluster_mobile/core/ui/gender_choice.dart';
 import 'package:bluster_mobile/features/profile/presentation/view_model/profile_view_model.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
@@ -232,7 +232,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ),
               ),
             ),
-            PrivacyChoice(
+            PrivacyChoiceWidget(
               onPrivacySelectedCallback: (AccountPrivacyEnum privacy) {
                 accountPrivacy = privacy;
               },

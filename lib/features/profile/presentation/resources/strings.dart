@@ -7,9 +7,11 @@ class ProfileStrings{
   static String youSupport = "Вы поддерживаете";
   static String youSupported = "Вас поддерживают";
 
-  static String favouriteTags = "Любимые тэги";
+  static String favouriteTags = "Любимые теги";
+  static String favouriteTagsHint = "Ваши любимые теги (3 максимум)";
   static String posts = "Посты";
   static String yourPosts = "Ваши посты";
+  static String fieldNotFilled = "Поле не заполнено";
 
   static String byDate = "по дате";
   static String byPopularity = "по популярности";

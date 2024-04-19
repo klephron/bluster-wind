@@ -4,19 +4,19 @@ import 'package:bluster_mobile/features/profile/presentation/resources/strings.d
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 
-class PrivacyChoice extends StatefulWidget {
+class PrivacyChoiceWidget extends StatefulWidget {
   final Function onPrivacySelectedCallback;
   final AccountPrivacyEnum? alreadySelectedPrivacy;
 
-  const PrivacyChoice(
+  const PrivacyChoiceWidget(
       {Key? key, required this.onPrivacySelectedCallback, this.alreadySelectedPrivacy})
       : super(key: key);
 
   @override
-  State<PrivacyChoice> createState() => _PrivacyChoiceState();
+  State<PrivacyChoiceWidget> createState() => _PrivacyChoiceWidgetState();
 }
 
-class _PrivacyChoiceState extends State<PrivacyChoice> {
+class _PrivacyChoiceWidgetState extends State<PrivacyChoiceWidget> {
   int selectedElement = -1;
 
   @override
