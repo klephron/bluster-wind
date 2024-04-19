@@ -1,11 +1,9 @@
 
 import 'package:bluster_mobile/core/navigation/NavRoute.dart';
 import 'package:bluster_mobile/features/feed/presentation/resources/feed_type_enum.dart';
-import 'package:bluster_mobile/features/feed/presentation/resources/search_modes_enum.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'dart:developer';
 
 class BottomNavigationAppBar extends StatefulWidget {
   FeedTypeEnum feedType;

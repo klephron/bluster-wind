@@ -13,6 +13,7 @@ import 'package:bluster_mobile/features/profile/presentation/view_model/profile_
 import 'package:bluster_mobile/res/values/app_colors.dart';
 import 'package:bluster_mobile/res/values/app_theme.dart';
 import 'package:bluster_mobile/res/values/dimen.dart';
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -32,10 +33,15 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final theme = getTheme();
   final ScrollController scrollController = ScrollController();
+  late ProfileViewModel viewModel;
+
+  // ключ для вставки любимых тегов полученных с бека, без него ui не обновляется
+  final _openDropDownProgKey = GlobalKey<DropdownSearchState<String>>();
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = Provider.of<ProfileViewModel>(context);
+    viewModel = Provider.of<ProfileViewModel>(context);
+    _openDropDownProgKey.currentState?.changeSelectedItems(viewModel.oldFavoriteTags);
 
     return Scaffold(
         backgroundColor: AppColors.white,
@@ -58,41 +64,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             actions: <Widget>[
               if (widget.arguments.accountType == AccountType.mine)
-                Row(children: [
-                  IconButton(
-                    icon: SvgPicture.asset("assets/settings_icon.svg"),
-                    splashRadius: Dimen.splashRadius15,
-                    iconSize: Dimen.iconSize20,
-                    onPressed: () {
-                      Navigator.pushNamed(context, NavRoute.settings.name);
-                    },
-                  ),
-                  IconButton(
-                    icon: SvgPicture.asset("assets/edit_icon.svg"),
-                    splashRadius: Dimen.splashRadius15,
-                    onPressed: () {
-                      Navigator.pushReplacementNamed(
-                          context, NavRoute.editProfile.name,
-                          arguments: EditProfileArgs(
-                              firstname: viewModel.profileModel.firstname,
-                              lastname: viewModel.profileModel.lastname,
-                              aboutMe: viewModel.profileModel.aboutMe,
-                              email: viewModel.profileModel.email,
-                              birthDate: viewModel.profileModel.birthDate,
-                              sex: viewModel.profileModel.sex,
-                              location: viewModel.profileModel.location,
-                              accountPrivacy:
-                              viewModel.profileModel.accountType));
-                    },
-                  ),
-                ],)
+                Row(
+                  children: [
+                    IconButton(
+                      icon: SvgPicture.asset("assets/settings_icon.svg"),
+                      splashRadius: Dimen.splashRadius15,
+                      iconSize: Dimen.iconSize20,
+                      onPressed: () {
+                        Navigator.pushNamed(context, NavRoute.settings.name);
+                      },
+                    ),
+                    IconButton(
+                      icon: SvgPicture.asset("assets/edit_icon.svg"),
+                      splashRadius: Dimen.splashRadius15,
+                      onPressed: () {
+                        Navigator.pushReplacementNamed(
+                            context, NavRoute.editProfile.name,
+                            arguments: EditProfileArgs(
+                                firstname: viewModel.profileModel.firstname,
+                                lastname: viewModel.profileModel.lastname,
+                                aboutMe: viewModel.profileModel.aboutMe,
+                                email: viewModel.profileModel.email,
+                                birthDate: viewModel.profileModel.birthDate,
+                                sex: viewModel.profileModel.sex,
+                                location: viewModel.profileModel.location,
+                                accountPrivacy:
+                                    viewModel.profileModel.accountType));
+                      },
+                    ),
+                  ],
+                )
             ]),
         body: Stack(
           children: [
             RefreshIndicator(
-              onRefresh: () =>
-                  viewModel.refresh(widget.arguments.accountType,
-                      widget.arguments.userId ?? 0, true),
+              onRefresh: () => viewModel.refresh(widget.arguments.accountType,
+                  widget.arguments.userId ?? 0, true),
               child: SingleChildScrollView(
                 controller: scrollController,
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -125,7 +132,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 const SizedBox(height: 5.0),
                                 Text(
                                   viewModel.profileModel.aboutMe ??
-                                      "Поле не заполнено",
+                                      ProfileStrings.fieldNotFilled,
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: AppColors.blackMainText,
                                   ),
@@ -167,16 +174,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   width: Dimen.borderWidth,
                                   color: AppColors.grey),
                               borderRadius:
-                              BorderRadius.circular(Dimen.radius5),
+                                  BorderRadius.circular(Dimen.radius5),
                             ),
-                            child: const TextField(
-                              decoration: InputDecoration(
-                                hintText: "#Одежда #Свидание #ВзаимоПомощь",
-                                //Todo теги
-                                hintStyle: TextStyle(color: AppColors.black),
-                                border: InputBorder.none,
+                            child: DropdownSearch<String>.multiSelection(
+                              key: _openDropDownProgKey,
+                              selectedItems: viewModel.oldFavoriteTags,
+                              items: viewModel.allTags,
+                              enabled: widget.arguments.accountType == AccountType.mine,
+                              onChanged: (value) => {
+                                viewModel.updateTags(value)
+                              },
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                  hintText: ProfileStrings.favouriteTagsHint,
+                                  border: InputBorder.none,
+                                ),
                               ),
-                              readOnly: true,
+                              popupProps: PopupPropsMultiSelection.menu(
+                                  isFilterOnline: true,
+                                  searchDelay: const Duration(milliseconds: 10),
+                                  disabledItemFn: (String tag) {
+                                    if(viewModel.oldFavoriteTags.length >= 3 && !viewModel.oldFavoriteTags.contains(tag)){
+                                      return true;
+                                    }
+                                    return false;
+                                  },
+                                  showSelectedItems: true,
+                                  showSearchBox: true
+                              ),
                             ),
                           ),
                           const SizedBox(height: 16),
@@ -225,16 +250,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ScrollPaginationWidget<PostCardModel>(
                         scrollController: scrollController,
                         onLastPage: () {},
-                        fetchData: () =>
-                            viewModel.refresh(
-                                widget.arguments.accountType,
-                                widget.arguments.userId ?? 0,
-                                false),
+                        fetchData: () => viewModel.refresh(
+                            widget.arguments.accountType,
+                            widget.arguments.userId ?? 0,
+                            false),
                         increasePage: () {
                           viewModel.page++;
                         },
                         totalElements:
-                        viewModel.discussionsListEntity.totalElements ?? 0,
+                            viewModel.discussionsListEntity.totalElements ?? 0,
                         content: viewModel.postsCardModel,
                         isMainScroll: false,
                         itemBuilder: (data, index) {
@@ -262,10 +286,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             SlidingUpPanel(
               minHeight: 0,
-              maxHeight: MediaQuery
-                  .of(context)
-                  .size
-                  .height * 0.7,
+              maxHeight: MediaQuery.of(context).size.height * 0.7,
               panel: const BottomPostSettings(),
               collapsed: Container(),
             ),

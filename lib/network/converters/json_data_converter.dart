@@ -46,7 +46,7 @@ class JsonDataConverter implements Converter {
       convertedBody = _decode<Item>(networkResponse.data);
     }
     catch (e) {
-      convertedBody = _decode<Item>(jsonResponse.body);
+      convertedBody = _decode<Item>(jsonResponse.bodyString);
     }
 
     return jsonResponse.copyWith<ResultType>(body: convertedBody);
