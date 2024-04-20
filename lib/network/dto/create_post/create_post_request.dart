@@ -5,7 +5,7 @@ class CreatePostRequest {
   //final String pollTitle;
   final List<PollOptionsRequest> pollOptions;
   final String discussionDesign;
-  final List<PollTagsRequest> tags;
+  final List<PollTagsRequest?>? tags;
   final String? expirationPollDate;
 
   CreatePostRequest({
@@ -14,19 +14,26 @@ class CreatePostRequest {
     //required this.pollTitle,
     required this.pollOptions,
     required this.discussionDesign,
-    required this.tags,
+    this.tags,
     required this.expirationPollDate
   });
 
-  Map<String, dynamic> toJson() => {
-    "discussionTitle": discussionTitle,
-    "discussionText": discussionText,
-    //"pollTitle": pollTitle,
-    "pollOptions": List<dynamic>.from(pollOptions.map((x) => x.toJson())),
-    "discussionDesign": discussionDesign,
-    "tags": List<dynamic>.from(tags.map((x) => x.toJson())),
-    "expirationPollDate": expirationPollDate,
-  };
+  Map<String, dynamic> toJson() {
+    Map<String, dynamic> json = {
+      "discussionTitle": discussionTitle,
+      "discussionText": discussionText,
+      //"pollTitle": pollTitle,
+      "pollOptions": List<dynamic>.from(pollOptions.map((x) => x.toJson())),
+      "discussionDesign": discussionDesign,
+      "expirationPollDate": expirationPollDate,
+    };
+
+    if (tags != null) {
+      json["tags"] = List<dynamic>.from(tags!.map((x) => x!.toJson()));
+    }
+
+    return json;
+  }
 }
 
 class PollTagsRequest {

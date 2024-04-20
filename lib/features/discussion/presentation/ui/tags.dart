@@ -14,7 +14,6 @@ class PostTags extends StatefulWidget {
 }
 
 class _PostTagsState extends State<PostTags> {
-
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<DiscussionViewModel>(context);
@@ -33,17 +32,19 @@ class _PostTagsState extends State<PostTags> {
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            border: Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
+            border:
+                Border.all(width: Dimen.borderWidth, color: AppColors.stroke),
             borderRadius: BorderRadius.circular(Dimen.radius10),
           ),
           child: Padding(
             padding: const EdgeInsets.only(
-                top: Dimen.height13,
-                bottom: Dimen.height13,
-
-                left: 15),
+                top: Dimen.height13, bottom: Dimen.height13, left: 15),
             child: Text(
-              viewModel.discussionEntity.tags?.map((tag) => tag.title).join(' #') ?? "Нет тегов", // TODO не красиво + не надо передавать сюда viewModel, лучше как аргумент теги
+              viewModel.discussionEntity.tags != null &&
+                      viewModel.discussionEntity.tags!.isNotEmpty
+                  ? '#${viewModel.discussionEntity.tags!.map((tag) => tag.title).join(' #')}'
+                  : 'Нет тегов',
+              // TODO не красиво + не надо передавать сюда viewModel, лучше как аргумент теги
               style: getTheme().textTheme.bodyMedium,
             ),
           ),

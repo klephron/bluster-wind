@@ -1,10 +1,13 @@
 import 'package:bluster_mobile/core/utils/date_converter.dart';
+import 'package:bluster_mobile/core/utils/error_type.dart';
 import 'package:bluster_mobile/domain/interactors/create_post_interactor_impl.dart';
 import 'package:bluster_mobile/features/create_post/domain/entity/create_post_entity.dart';
 import 'package:bluster_mobile/features/create_post/presentation/model/create_post_model.dart';
 import 'package:bluster_mobile/core/ui/poll_design_color_enum.dart';
+import 'package:bluster_mobile/features/tags/domain/entity/tag_entity.dart';
 import 'package:bluster_mobile/res/values/app_colors.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 
 class CreatePostViewModel extends ChangeNotifier {
   final CreatePostModel createPostModel = CreatePostModel();
@@ -14,6 +17,11 @@ class CreatePostViewModel extends ChangeNotifier {
   int currentOptionId = 2;
   bool timePickerOpened = false;
   bool isSuccess = false;
+  bool isError = false;
+  String errorMessage = "";
+
+  List<String> allTags = [];
+  List<String> selectedTags = [];
 
   set selectedPollStyle(index) {
     createPostModel.selectedPollStyle = index;
@@ -46,7 +54,6 @@ class CreatePostViewModel extends ChangeNotifier {
     createPostModel.allPollOptionsFilled =
         createPostModel.pollOptions.every((field) => field.title.isNotEmpty);
     createPostModel.styleSelected = createPostModel.selectedPollStyle != -1;
-    createPostModel.hashtagsFilled = createPostModel.hashtags.isNotEmpty;
     createPostModel.headerFilled = createPostModel.discussionTitle.isNotEmpty;
     createPostModel.descriptionFilled =
         createPostModel.discussionText.isNotEmpty;
@@ -60,7 +67,6 @@ class CreatePostViewModel extends ChangeNotifier {
             .now()); //проверка: выбранное время позже текущего времени*/
     createPostModel.isButtonEnabled = createPostModel.allPollOptionsFilled &&
         createPostModel.styleSelected &&
-        createPostModel.hashtagsFilled &&
         createPostModel.headerFilled &&
         createPostModel.descriptionFilled &&
         createPostModel.dateFilled;
@@ -87,16 +93,6 @@ class CreatePostViewModel extends ChangeNotifier {
     }
   }
 
-  List<PollTags> _convertStringToPollTags(String tags) {
-    final List<String> words = tags.split(' ');
-    final List<PollTags> pollTagsList = [];
-
-    for (final word in words) {
-      pollTagsList.add(PollTags(title: word));
-    }
-    return pollTagsList;
-  }
-
   String _convertDiscussionDesignToString(int index) {
     if (index >= 0 && index < DiscussionDesignColorEnum.values.length) {
       return DiscussionDesignColorEnum.values[index].name;
@@ -111,20 +107,39 @@ class CreatePostViewModel extends ChangeNotifier {
   }
 
   Future<void> createPost() async {
-    final tags = _convertStringToPollTags(createPostModel.hashtags);
     final response = await createPostInteractorImpl.createPost(CreatePostEntity(
         discussionTitle: createPostModel.discussionTitle,
         discussionText: createPostModel.discussionText,
         pollTitle: createPostModel.discussionTitle,
         pollOptions: createPostModel.pollOptions,
         discussionDesign: _convertDiscussionDesignToString(selectedPollStyle),
-        tags: tags,
+        tags: selectedTags.map((tag) => PollTags(title: tag)).toList(),
         expirationPollDate: convertDate()));
 
-    response.when(left: (e) {
-      // TODO: обработка ошибки
+    response.when(left:(left) {
+      Logger().e("Error while creating post: $left");
+      isError = true;
+      errorMessage = getErrorType(left);
+      notifyListeners();
     }, right: (right) {
+      isError = false;
       isSuccess = true;
     });
+  }
+
+  Future<void> getAllTags() async{
+    allTags.clear();
+    final response = await createPostInteractorImpl.getAllTags();
+    response.when(
+        left: (left) {
+          Logger().e("Error while getting tags: $left");
+        },
+        right: (right){
+          Logger().d("Successful got tags.");
+          final res = right as List<TagEntity>;
+          allTags.addAll(res.map((tag) => tag.title).toList());
+          notifyListeners();
+        }
+    );
   }
 }

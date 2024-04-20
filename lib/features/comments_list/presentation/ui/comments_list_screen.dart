@@ -61,27 +61,39 @@ class _CommentsListScreenState extends State<CommentsListScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async => viewModel.refresh(discussionId),
-                child: ScrollPaginationWidget<CommentCardModel>(
-                    scrollController: ScrollController(),
-                    onLastPage: () {},
-                    fetchData: () => viewModel.getComments(discussionId),
-                    increasePage: () {
-                      viewModel.page++;
-                    },
-                    totalElements: viewModel.commentsModel.totalElements ?? 0,
-                    content: viewModel.commentsCardModel,
-                    isMainScroll: true,
-                    itemBuilder: (data, index) {
-                      return Container(
-                          padding: const EdgeInsets.only(
-                              left: 30.0, right: 28.0, top: 18.0),
-                          child: CommentCardWidget(
-                            data: data,
-                            onReplyPressed: (commentId) {
-                              viewModel.commentIdToReply = commentId;
-                            },
-                          ));
-                    }),
+                child: Stack(
+                  children: [
+                    ScrollPaginationWidget<CommentCardModel>(
+                        scrollController: ScrollController(),
+                        onLastPage: () {},
+                        fetchData: () => viewModel.getComments(discussionId),
+                        increasePage: () {
+                          viewModel.page++;
+                        },
+                        totalElements: viewModel.commentsModel.totalElements ?? 0,
+                        content: viewModel.commentsCardModel,
+                        isMainScroll: true,
+                        itemBuilder: (data, index) {
+                          return Container(
+                              padding: const EdgeInsets.only(
+                                  left: 30.0, right: 28.0, top: 18.0),
+                              child: CommentCardWidget(
+                                data: data,
+                                onReplyPressed: (commentId) {
+                                  viewModel.commentIdToReply = commentId;
+                                },
+                              ));
+                        }),
+                    if (viewModel.commentsModel.totalElements == 0)
+                      Center(
+                        child: Text(CommentsListStrings.noComments,
+                            style: getTheme()
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: AppColors.grey)),
+                      ),
+                  ],
+                ),
               ),
             ),
 
