@@ -113,7 +113,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   ),
                   DataFormField(
                     hint: RegistrationStrings.birthDate,
-                    inputType: TextInputType.datetime,
+                    inputType: const TextInputType.numberWithOptions(decimal: true),
                     onChanged: (value) {
                       setState(() {
                         viewModel.isBirthdayValid =

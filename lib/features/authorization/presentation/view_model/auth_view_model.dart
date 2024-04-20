@@ -1,5 +1,5 @@
 
-import 'package:bluster_mobile/network/errors/data_error.dart';
+import 'package:bluster_mobile/core/utils/error_type.dart';
 import 'package:bluster_mobile/domain/interactors/auth_interactor_impl.dart';
 import 'package:bluster_mobile/features/authorization/domain/entity/auth_entity.dart';
 import 'package:flutter/cupertino.dart';
@@ -23,19 +23,9 @@ class AuthorizationViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  String getErrorType(DataError? e) {
-    String errorType = e?.when(
-      noData: () => "Нет данных",
-      network: (_, ne) => "${ne?.message}",
-      other: (_, __) => "Неизвестная ошибка",
-    ) ??
-        "";
-    return errorType;
-  }
-
   Future<void> login() async {
     final response = await authInteractorImpl
-        .login(LoginEntity(username: loginString, password: passwordString));
+        .login(LoginEntity(username: loginString.trim(), password: passwordString.trim()));
     response.when(
         left: (left) {
           errorMessage = getErrorType(left);

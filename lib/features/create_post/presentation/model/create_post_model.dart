@@ -12,7 +12,6 @@ class CreatePostModel {
   int selectedPollStyle;
   String discussionTitle;
   String discussionText;
-  String hashtags;
   List<PollOptions> pollOptions;
 
   CreatePostModel(
@@ -26,7 +25,6 @@ class CreatePostModel {
       this.selectedPollStyle = -1,
       this.discussionTitle = "",
       this.discussionText = "",
-      this.hashtags = "",
       List<PollOptions>? pollOptions})
       : pollOptions =
             pollOptions ?? [PollOptions(id: 0, title: ""), PollOptions(id: 1, title: "")];

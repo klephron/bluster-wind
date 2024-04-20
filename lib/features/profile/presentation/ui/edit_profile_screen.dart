@@ -174,7 +174,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             DataFormField(
               hint: ProfileStrings.birthDate,
               text: birthDate?.toString() ?? "",
-              inputType: TextInputType.datetime,
+              inputType: const TextInputType.numberWithOptions(decimal: true),
               onChanged: (value) {
                 birthDate = value;
                 setState(() {
