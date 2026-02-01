@@ -1,0 +1,15 @@
+@import url("shared/ui/fonts/fontFaces.css") layer(base);
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h2 {
+    @apply text-[18px] text-base1 mb-1;
+  }
+
+  p {
+    @apply text-[14px];
+  }
+}
