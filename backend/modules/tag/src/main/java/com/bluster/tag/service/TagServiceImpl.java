@@ -1,0 +1,68 @@
+package com.bluster.tag.service;
+
+import com.bluster.tag.exception.TagAlreadyExistsException;
+import com.bluster.tag.exception.TagNotFoundException;
+import com.bluster.tag.model.TagData;
+import com.bluster.tag.repository.TagRepository;
+import com.bluster.tag.service.api.TagService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Map;
+
+@Service
+@RequiredArgsConstructor
+public class TagServiceImpl implements TagService {
+
+    private static final String REDIS_TAG_KEY = "tag";
+    private final RedisTemplate<String, String> redisTemplate;
+    private final TagRepository tagRepository;
+
+    @Override
+    @Transactional
+    public List<TagData> getAllTags() {
+        Map<Object, Object> entries = redisTemplate.opsForHash().entries(REDIS_TAG_KEY);
+        if (!entries.isEmpty()) {
+            return entries.values().stream()
+                .map(String.class::cast)
+                .map(title -> TagData.builder()
+                    .title(title)
+                    .build())
+                .toList();
+        } else {
+            return tagRepository.findAll();
+        }
+    }
+
+    @Override
+    @Transactional
+    @Cacheable(value = REDIS_TAG_KEY, key = "#title", sync = true)
+    public TagData findByTitle(String title) {
+        return tagRepository.findByTitle(title).orElseThrow(() -> new TagNotFoundException(title));
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = REDIS_TAG_KEY, allEntries = true)
+    public void createTag(TagData tag) {
+        if (tagRepository.findByTitle(tag.getTitle()).isPresent()) {
+            throw new TagAlreadyExistsException();
+        }
+        TagData savedTag = tagRepository.save(tag);
+        redisTemplate.opsForHash().put(REDIS_TAG_KEY, savedTag.getId().toString(), savedTag.getTitle());
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = REDIS_TAG_KEY, allEntries = true)
+    public void deleteTag(String title) {
+        TagData data = tagRepository.findByTitle(title).orElseThrow(() -> new TagNotFoundException(title));
+        tagRepository.deleteById(data.getId());
+        redisTemplate.opsForHash().delete(REDIS_TAG_KEY, data.getId().toString());
+    }
+}

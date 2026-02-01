@@ -1,0 +1,30 @@
+name: Development force restart
+
+on: workflow_dispatch
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    env:
+      env_path: ${{ vars.ENV_PATH }}
+      project_path: ${{ vars.PROJECT_PATH }}
+
+    steps:
+      - name: Run SSH commands
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script_stop: true
+          script: |-
+            cd ${{ env.project_path }}
+            git pull -f https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }} ${{github.ref_name}}:${{github.ref_name}}
+            git checkout ${{ github.ref_name }}
+            source ./scripts/export_env.sh ${{ env.env_path }}
+            source ./scripts/compose_incl.sh
+            ${DOCKER_COMPOSE} down --volumes
+            ${DOCKER_COMPOSE} up -d
+

@@ -1,0 +1,65 @@
+spring:
+  cache:
+    type: redis
+
+  datasource:
+    url: jdbc:postgresql://${BL_APP_POSTGRES_HOST}:${BL_APP_POSTGRES_PORT}/${BL_APP_POSTGRES_DATABASE}
+    username: ${BL_APP_POSTGRES_USERNAME}
+    password: ${BL_APP_POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate.ddl-auto: none
+    show-sql: true
+  data:
+    redis:
+      host: ${BL_APP_REDIS_HOST}
+      port: ${BL_APP_REDIS_PORT}
+    mongodb:
+      database: ${BL_APP_MONGO_DATABASE:db_backend}
+      username: ${BL_APP_MONGO_USERNAME}
+      password: ${BL_APP_MONGO_PASSWORD}
+      authentication-database: ${BL_APP_MONGO_AUTH_DATABASE}
+      host: ${BL_APP_MONGO_HOST}
+      port: ${BL_APP_MONGO_PORT}
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: bluster-rest-api
+            authorization-grant-type: authorization_code
+            scope: openid
+
+        provider:
+          keycloak:
+            issuer-uri: ${BL_APP_OAUTH_CLIENT_KEYCLOAK_ISSUER_URI:http://keycloak:8080/realms/bluster_realm}
+            user-name-attribute: preferred_username
+
+      resourceserver:
+        jwt:
+          issuer-uri: ${BL_APP_OAUTH_RESOURCESERVER_JWT_ISSUER_URI:http://keycloak:8080/realms/bluster_realm}
+          jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+
+springdoc:
+  api-docs:
+    path: "/api-docs"
+  swagger-ui:
+    # disable-swagger-default-url: true
+    path: "/swagger-ui"
+    # operationsSorter : method
+
+hs-server:
+  security:
+    jwt:
+      secret-key: ${BL_APP_JWT_SECRET_KEY}
+      expiration: ${BL_APP_JWT_EXPIRATION}
+      refresh-expiration: ${BL_APP_JWT_REFRESH_EXPIRATION}
+
+server:
+  port: ${BL_APP_PORT}

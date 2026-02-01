@@ -1,0 +1,25 @@
+services:
+  runner:
+    build:
+      context: .
+      dockerfile: action-runner.dockerfile
+      args:
+        RUNNER_VERSION: ${RUNNER_VERSION}
+    environment:
+      RUNNER_REPO: ${RUNNER_REPO}
+      RUNNER_ACCESS_TOKEN: ${RUNNER_ACCESS_TOKEN}
+      RUNNER_REGISTRY_LOGIN: ${RUNNER_REGISTRY_LOGIN}
+      RUNNER_REGISTRY_PASSWORD: ${RUNNER_REGISTRY_PASSWORD}
+    runtime: sysbox-runc
+    networks:
+      - registry-network
+    volumes:
+      - '${SSL_PATH}/certs/mount:/etc/docker/certs.d/'
+    # deploy:
+    #   mode: replicated
+    #   replicas: 1
+
+networks:
+  registry-network:
+    name: ${REGISTRY_NETWORK}
+    external: true

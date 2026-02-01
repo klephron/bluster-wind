@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-firstname-lastname-aboutme
+      author: EgorK
+      changes:
+        - addColumn:
+            tableName: user
+            columns:
+              - column:
+                  name: firstname
+                  type: varchar(255)
+              - column:
+                  name: lastname
+                  type: varchar(255)
+              - column:
+                  name: about_me
+                  type: TEXT

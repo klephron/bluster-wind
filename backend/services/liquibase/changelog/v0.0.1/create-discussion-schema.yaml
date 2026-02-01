@@ -1,0 +1,186 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-discussion-schema
+      author: gmotrich
+      changes:
+        - createTable:
+            tableName: discussion
+            columns:
+              - column:
+                  name: discussion_id
+                  type: BIGSERIAL
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+              - column:
+                  name: text
+                  type: TEXT
+              - column:
+                  name: design
+                  type: varchar(50)
+              - column:
+                  name: created_date
+                  type: TIMESTAMP
+              - column:
+                  name: updated_date
+                  type: TIMESTAMP
+              - column:
+                  name: deleted_date
+                  type: TIMESTAMP
+              - column:
+                  name: watch_count
+                  type: INT
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: false
+              - column:
+                  name: poll_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_discussion_user
+
+        - createTable:
+            tableName: discussion_comment
+            columns:
+              - column:
+                  name: disc_comm_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: discussion_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: text
+                  type: TEXT
+              - column:
+                  name: parent_comm_id
+                  type: BIGINT
+              - column:
+                  name: date_created
+                  type: TIMESTAMP
+              - column:
+                  name: status
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+                    unique: false
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_comment
+            baseColumnNames: discussion_id
+            referencedTableName: discussion
+            referencedColumnNames: discussion_id
+            constraintName: fk_discussion_comment_discussion
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_comment
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_discussion_comment_user
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_comment
+            baseColumnNames: parent_comm_id
+            referencedTableName: discussion_comment
+            referencedColumnNames: disc_comm_id
+            constraintName: fk_discussion_comment_parent_comm
+            onDelete: CASCADE # todo
+
+        - createTable:
+            tableName: discussion_comment_reaction
+            columns:
+              - column:
+                  name: disc_comm_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: reaction
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_comment_reaction
+            baseColumnNames: disc_comm_id
+            referencedTableName: discussion_comment
+            referencedColumnNames: disc_comm_id
+            constraintName: fk_discussion_comment_reaction_discussion_comment
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_comment_reaction
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_discussion_comment_reaction_user
+            onDelete: CASCADE
+
+        - createTable:
+            tableName: discussion_reaction
+            columns:
+              - column:
+                  name: discussion_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: reaction
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_reaction
+            baseColumnNames: discussion_id
+            referencedTableName: discussion
+            referencedColumnNames: discussion_id
+            constraintName: fk_discussion_reaction_discussion
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion_reaction
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_discussion_reaction_user
+            onDelete: CASCADE

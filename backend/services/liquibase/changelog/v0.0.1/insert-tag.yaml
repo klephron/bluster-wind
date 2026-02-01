@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-tag
+      author: gmotrich
+      changes:
+        - insert:
+            tableName: tag
+            columns:
+              - column:
+                  name: title
+                  value: "life"
+        - insert:
+            tableName: tag
+            columns:
+              - column:
+                  name: title
+                  value: "death"
+        - insert:
+            tableName: tag
+            columns:
+              - column:
+                  name: title
+                  value: "frontkekw"

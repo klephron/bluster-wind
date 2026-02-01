@@ -1,0 +1,158 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-poll-schema
+      author: gmotrich
+      changes:
+        - createTable:
+            tableName: poll
+            columns:
+              - column:
+                  name: poll_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: false
+              - column:
+                  name: expiration_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: poll_expiration_id
+                  type: BIGINT
+
+        - addForeignKeyConstraint:
+            baseTableName: discussion
+            baseColumnNames: poll_id
+            referencedTableName: poll
+            referencedColumnNames: poll_id
+            constraintName: fk_discussion_poll
+
+        - addForeignKeyConstraint:
+            baseTableName: poll
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_poll_user
+
+        - createTable:
+            tableName: poll_expiration
+            columns:
+              - column:
+                  name: poll_expiration_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: cause
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+                    unique: false
+              - column:
+                  name: expired_date
+                  type: TIMESTAMP
+
+        - addForeignKeyConstraint:
+            baseTableName: poll
+            baseColumnNames: poll_expiration_id
+            referencedTableName: poll_expiration
+            referencedColumnNames: poll_expiration_id
+            constraintName: fk_poll_poll_expiration
+
+        - createTable:
+            tableName: poll_page
+            columns:
+              - column:
+                  name: poll_page_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: poll_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_page
+            baseColumnNames: poll_id
+            referencedTableName: poll
+            referencedColumnNames: poll_id
+            constraintName: fk_poll_page_poll
+            onDelete: CASCADE
+
+        - createTable:
+            tableName: poll_option
+            columns:
+              - column:
+                  name: poll_option_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+              - column:
+                  name: poll_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: poll_page_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_option
+            baseColumnNames: poll_page_id
+            referencedTableName: poll_page
+            referencedColumnNames: poll_page_id
+            constraintName: fk_poll_option_poll_page
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_option
+            baseColumnNames: poll_id
+            referencedTableName: poll
+            referencedColumnNames: poll_id
+            constraintName: fk_poll_option_poll
+            onDelete: CASCADE
+
+        - createTable:
+            tableName: poll_vote
+            columns:
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: poll_option_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_vote
+            baseColumnNames: user_id
+            referencedTableName: user
+            referencedColumnNames: user_id
+            constraintName: fk_poll_vote_user
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: poll_vote
+            baseColumnNames: poll_option_id
+            referencedTableName: poll_option
+            referencedColumnNames: poll_option_id
+            constraintName: fk_discussion_reaction_user
+            onDelete: CASCADE

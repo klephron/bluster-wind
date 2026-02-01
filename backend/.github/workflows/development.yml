@@ -1,0 +1,67 @@
+name: Development
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+jobs:
+  namer:
+    runs-on: self-hosted
+
+    outputs:
+      tag: ${{ steps.name.outputs.tag }}
+      repository: ${{ github.event.repository.name }}
+
+    steps:
+      - name: Get repository name & branch name
+        id: name
+        run: |
+          branch=${{ github.head_ref || github.ref_name }}
+          tag=$( [ "$branch" == "${{ github.event.repository.default_branch }}" ] && echo "latest" || echo "${branch////-}" )
+          echo "tag=$tag"
+          echo "tag=${tag}" >> $GITHUB_OUTPUT
+
+  build-push:
+    needs: namer
+
+    uses: ./.github/workflows/common.yml
+
+    with:
+      image: ${{ needs.namer.outputs.repository }}
+      tag: ${{ needs.namer.outputs.tag }}
+
+    secrets: inherit
+
+  deploy:
+    runs-on: self-hosted
+
+    needs:
+      - namer
+      - build-push
+
+    if: github.ref_name == "${{ github.event.repository.default_branch }}"
+
+    env:
+      env_path: ${{ vars.ENV_PATH }}
+      project_path: ${{ vars.PROJECT_PATH }}
+
+    steps:
+      - name: Run SSH commands
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script_stop: true
+          script: |
+            cd ${{ env.project_path }}
+            git pull -f https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_PASSWORD }}@github.com/${{ github.repository }} ${branch}:${branch}
+            git checkout ${branch}
+            source ./scripts/export_env.sh ${{ env.env_path }}
+            source ./scripts/compose_incl.sh
+            ${DOCKER_COMPOSE} pull
+            ${DOCKER_COMPOSE} up -d
+

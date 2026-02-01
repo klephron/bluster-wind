@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.1.4</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <groupId>com.bluster</groupId>
+    <artifactId>bluster-backend</artifactId>
+    <version>${revision}</version>
+    <name>bluster-backend</name>
+
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>modules</module>
+        <module>application</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <revision>0.1.${buildNumber}</revision>
+        <buildNumber>0</buildNumber>
+        <lombok.version>1.18.20</lombok.version>
+        <mapstruct.version>1.5.0.RC1</mapstruct.version>
+        <log4j.version>2.12.1</log4j.version>
+        <springdoc.version>2.2.0</springdoc.version>
+        <postgres.version>42.6.0</postgres.version>
+        <liquibase.version>4.24.0</liquibase.version>
+        <modelMapper.version>3.1.1</modelMapper.version>
+        <jjwt.version>0.11.5</jjwt.version>
+        <testcontainers.version>1.19.1</testcontainers.version>
+        <redis.version>5.0.2</redis.version>
+        <api.docs.url>http://localhost:8097/api-docs</api.docs.url>
+        <springdoc.openapi.maven.plugin.version>1.4</springdoc.openapi.maven.plugin.version>
+        <springdoc.openapi.webmvc.core.version>1.7.0</springdoc.openapi.webmvc.core.version>
+        <spring.boot.maven.plugin.version>3.1.5</spring.boot.maven.plugin.version>
+    </properties>
+
+    <dependencies>
+
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <optional>true</optional>
+                <version>${lombok.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>
